@@ -156,6 +156,8 @@ export const RemotionRoot: React.FC = () => (
           els: [{s: 0.2, k: 'card', x: 70, y: 470, w: 940, size: 50, text: 'The mayor will [address] the problem.', marks: [{s: 0.7, text: '', label: '다루다', c: 'blue'}]},
             {s: 1.2, k: 'circle', x: 300, y: 1030, r: 150, text: '주소', c: 'red'}, {s: 1.5, k: 'text', x: 0, y: 985, text: 'vs', size: 72, center: true},
             {s: 1.8, k: 'circle', x: 780, y: 1030, r: 150, text: '다루다\n연설하다', c: 'blue'}] as GrEl[]}} />))}
+    <Composition id="VocabCoverDark" component={Cover} fps={30} width={1080} height={1920} durationInFrames={1}
+      defaultProps={{dark: true, lines: ['영단어 아무리 외워도', '점수 안 오르는 이유', '{이걸 안해서}입니다'], uniform: true, bg: 'cover_vocab_bg.jpg'}} />
     <Composition id="Rp10CoverDark" component={Cover} fps={30} width={1080} height={1920} durationInFrames={1}
       defaultProps={{dark: true, lines: ['예비고1', '고등 {1등급} 받는', '영어 공부법'], uniform: true, bg: 'cover_rp10_bg.jpg'}} />
     {(['curve', 'ring', 'tap'] as const).map((v) => <Composition key={v} id={`Fol${v}`} component={Gr} fps={30} width={1080} height={1920} durationInFrames={90}
