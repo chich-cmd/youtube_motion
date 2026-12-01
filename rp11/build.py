@@ -48,7 +48,7 @@ heads = [{'s': 0, 'head': ''}, {'s': v2, 'step': '#맨 앞에 나올 때', 'head
 E = []; Z = []
 def add(**k): E.append(k)
 # hook: big centered title instead of captions
-add(s=0.0, e=v2, k='text', x=0, y=520, text='to부정사 ving\n문법없이 해석\n{한방에 뚫는법!}', size=118, center=True)
+add(s=0.0, e=v2, k='text', x=0, y=520, text='to.v, ving\n문법 없이\n{해석 한 방에 뚫는 법}', size=92, center=True)
 # front rule
 EX1 = at('무슨', 'v2')
 add(s=at('뒤에랑', 'v2'), e=EX1, k='text', x=0, y=440, text='뒤에랑 {이을 준비}만!', size=88, center=True)
