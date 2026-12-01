@@ -162,6 +162,12 @@ export const RemotionRoot: React.FC = () => (
         chunks: [{s: 0.45, d: 1.9, text: 'To learn a new language,', gloss: '새로운 언어를 배울 건데…'}, {s: 2.4, d: 1.6, text: 'I decided', gloss: '아, 결심했다고'},
           {s: 4.7, d: 1.4, text: 'to watch movies', gloss: '영화를 보기로'}, {s: 6.3, d: 0.8, text: 'without subtitles.', gloss: '자막 없이'}] as HlChunk[],
         lines: [{s: 0.4, e: 2.4, text: '새로운 언어를 배울 건데'}, {s: 2.4, e: 4.7, text: '아 {결심했다고}'}, {s: 4.7, e: 8, text: '영화를 보기로 자막 없이'}]}} />)}
+    {([['T1', {bg: '#000', c: '#16FEE8', key: '#4DA8FF'}], ['T2', {bg: '#000', c: '#7FD8FF', key: '#2F7BFF'}], ['T3', {bg: '#DDF0FF', c: '#0E1A3B', key: '#2352E8'}]] as [string, {bg: string; c: string; key: string}][]).map(([id, ts]) =>
+      <Composition key={id} id={`Hl${id}`} component={Hl} fps={30} width={1080} height={1920} durationInFrames={240}
+        defaultProps={{look: 'A', top: '문법 없이 해석\n{한 방에 뚫는 법}', topStyle: ts, label: '맨 앞에 나올 때',
+          chunks: [{s: 0.45, d: 1.9, text: 'To learn a new language,', gloss: '새로운 언어를 배울 건데…'}, {s: 2.4, d: 1.6, text: 'I decided', gloss: '아, 결심했다고'},
+            {s: 4.7, d: 1.4, text: 'to watch movies', gloss: '영화를 보기로'}, {s: 6.3, d: 0.8, text: 'without subtitles.', gloss: '자막 없이'}] as HlChunk[],
+          lines: [{s: 4.7, e: 8, text: '영화를 보기로 자막 없이'}]}} />)}
     <Composition id="VocabCoverDark" component={Cover} fps={30} width={1080} height={1920} durationInFrames={1}
       defaultProps={{dark: true, lines: ['영단어 아무리 외워도', '점수 안 오르는 이유', '{이걸 안해서}입니다'], uniform: true, bg: 'cover_vocab_bg.jpg'}} />
     <Composition id="Rp10CoverDark" component={Cover} fps={30} width={1080} height={1920} durationInFrames={1}

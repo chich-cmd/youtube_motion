@@ -6,14 +6,14 @@ import '../fonts';
 
 /** Chunk-reading scene: each sentence chunk gets a highlighter sweep paced to the narration, with its Korean gloss. Three looks. */
 export type HlChunk = {s: number; d: number; text: string; gloss: string; c?: string};
-export type HlProps = {look: 'A' | 'B' | 'C'; top: string; label: string; chunks: HlChunk[]; lines: {s: number; e: number; text: string}[]; audio?: string};
+export type HlProps = {look: 'A' | 'B' | 'C'; top: string; topStyle?: {bg: string; c: string; key: string}; label: string; chunks: HlChunk[]; lines: {s: number; e: number; text: string}[]; audio?: string};
 const BLUE = '#2352E8';
 const HL = ['rgba(255,226,0,0.55)', 'rgba(120,200,255,0.55)', 'rgba(255,150,190,0.5)', 'rgba(140,230,150,0.55)'];
 const rows = (t: string, key: string) => t.split('\n').map((r, i) => (
   <div key={i}>{r.split(/(\{[^}]+\})/).filter(Boolean).map((p, j) => p.startsWith('{') ? <span key={j} style={{color: key}}>{p.slice(1, -1)}</span> : <React.Fragment key={j}>{p}</React.Fragment>)}</div>));
 const em = (s: string) => [...s.replace(/[{}]/g, '')].reduce((a, c) => a + (/[ -~]/.test(c) ? 0.55 : 1), 0);
 
-export const Hl: React.FC<HlProps> = ({look, top, label, chunks, lines, audio}) => {
+export const Hl: React.FC<HlProps> = ({look, top, topStyle = {bg: '#000', c: '#16FEE8', key: '#EBFF0D'}, label, chunks, lines, audio}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = f / fps;
@@ -30,8 +30,8 @@ export const Hl: React.FC<HlProps> = ({look, top, label, chunks, lines, audio}) 
   return (
     <AbsoluteFill style={{...bg, fontFamily: FONT}}>
       {audio ? <Audio src={staticFile(audio)} /> : null}
-      <div style={{position: 'absolute', top: 0, left: 0, right: 0, height: 300, background: '#000', display: 'flex', alignItems: 'center', justifyContent: 'center', paddingTop: 30,
-        textAlign: 'center', fontFamily: DISPLAY.gothic, fontWeight: 800, fontSize: 80, lineHeight: 1.2, color: '#16FEE8'}}><div>{rows(top, '#EBFF0D')}</div></div>
+      <div style={{position: 'absolute', top: 0, left: 0, right: 0, height: 300, background: topStyle.bg, display: 'flex', alignItems: 'center', justifyContent: 'center', paddingTop: 30,
+        textAlign: 'center', fontFamily: DISPLAY.gothic, fontWeight: 800, fontSize: 88, lineHeight: 1.2, color: topStyle.c}}><div>{rows(top, topStyle.key)}</div></div>
       <div style={{position: 'absolute', top: 350, left: 0, right: 0, display: 'flex', justifyContent: 'center'}}>
         <div style={{background: '#fff', border: '3px solid #DDE2EC', borderRadius: 18, padding: '10px 40px', fontWeight: 900, fontSize: 52, color: BLUE}}>{label}</div></div>
 
