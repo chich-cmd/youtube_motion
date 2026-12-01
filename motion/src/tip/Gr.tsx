@@ -20,7 +20,7 @@ export type GrEl =
   | {s: number; e?: number; k: 'point'; x: number; y: number; label?: string; v?: 'arrow' | 'curve' | 'ring' | 'tap' | 'line'}
   | {s: number; e?: number; k: 'igcard'; y: number; avatar: string; name: string; bio: string; stats: [string, string][]}
   | {s: number; e?: number; k: 'hlcard'; y: number; chunks: {s: number; d: number; text: string; gloss: string}[]}
-  | {s: number; e?: number; k: 'focus'; y: number; text: string; sub?: string; rows: {s: number; mark: 'x' | 'o'; text: string}[]}
+  | {s: number; e?: number; k: 'focus'; y: number; text: string; sub?: string; rows: {s: number; mark: 'x' | 'o' | 'arrow'; text: string}[]}
   | {s: number; e?: number; k: 'emoji'; x: number; y: number; size?: number; name: string; rot?: number}
   | {s: number; e?: number; k: 'tick'; x: number; y: number; size: number; type: 'x' | 'check'; c?: C};
 export type GrProps = {theme?: GrTheme; top: string; step?: string; head: string; heads?: {s: number; step?: string; head: string}[]; audio?: string; zooms?: {s: number; e: number; z: number; x: number; y: number}[]; els: GrEl[]; lines: {s: number; e: number; text: string}[]};
@@ -186,10 +186,10 @@ export const Gr: React.FC<GrProps> = ({theme = DEF, top, step: step0, head: head
               {e.rows.filter((r) => t >= r.s).map((r, j) => {
                 const kr = pop(r.s), col = r.mark === 'x' ? PAL.red.bd : BLUE;
                 return <div key={j} style={{display: 'flex', alignItems: 'center', gap: 22, fontWeight: 900, fontSize: 54, color: '#111', opacity: Math.min(1, kr * 1.4), transform: `translateY(${(1 - kr) * 14}px)`}}>
-                  <svg viewBox="0 0 100 100" width={64} height={64}>{r.mark === 'x'
+                  {r.mark === 'arrow' ? <span style={{color: BLUE, fontSize: 50}}>→</span> : <svg viewBox="0 0 100 100" width={64} height={64}>{r.mark === 'x'
                     ? <path d="M18 18 L82 82 M82 18 L18 82" stroke={col} strokeWidth={14} strokeLinecap="round" />
-                    : <circle cx="50" cy="50" r="36" stroke={col} strokeWidth={13} fill="none" />}</svg>
-                  <span style={{textDecoration: r.mark === 'x' ? 'line-through' : 'none', textDecorationColor: col, textDecorationThickness: 6, color: r.mark === 'x' ? '#8A93A6' : '#111'}}>{r.text}</span>
+                    : <circle cx="50" cy="50" r="36" stroke={col} strokeWidth={13} fill="none" />}</svg>}
+                  <span style={{textDecoration: r.mark === 'x' ? 'line-through' : 'none', textDecorationColor: col, textDecorationThickness: 6, color: r.mark === 'x' ? '#8A93A6' : r.mark === 'arrow' ? BLUE : '#111', fontSize: r.mark === 'arrow' ? 48 : undefined}}>{r.text}</span>
                 </div>;
               })}
             </div>

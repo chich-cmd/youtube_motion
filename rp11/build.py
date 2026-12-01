@@ -57,9 +57,9 @@ add(s=at('하는구나', 'v2'), e=EX1, k='circle', x=205, y=800, r=150, text='~�
 add(s=at('건데', 'v2'), e=EX1, k='circle', x=540, y=800, r=150, text='~할\n건데', c='blue')
 add(s=at('하는데', 'v2'), e=EX1, k='circle', x=875, y=800, r=150, text='~하는데', c='blue')
 # emphasis on the first chunk while explaining 'take the chunk as it is'
-add(s=at('저', 'v3'), e=at('새로운', 'v3') - 0.1, k='focus', y=520, text='To learn a new language,', sub='이 덩어리 통째로!',
-    rows=[{'s': at('덩어리를', 'v3'), 'mark': 'x', 'text': '문법 (부사? 명사?)'}, {'s': at('받아들이라는', 'v3'), 'mark': 'o', 'text': '덩어리 내용 그대로 이해'}])
-Z.append({'s': at('저', 'v3'), 'e': at('새로운', 'v3') - 0.3, 'z': 1.04, 'x': 540, 'y': 800})
+add(s=at('저', 'v3'), e=ex('아', 'v3') - 0.15, k='focus', y=520, text='To learn a new language,', sub='이 덩어리 통째로!',
+    rows=[{'s': at('덩어리를', 'v3'), 'mark': 'x', 'text': '문법 (부사? 명사?)'}, {'s': at('받아들이라는', 'v3'), 'mark': 'o', 'text': '덩어리 내용 그대로 이해'}, {'s': at('새로운', 'v3'), 'mark': 'arrow', 'text': '새로운 언어를 배우는 (상황이)구나~'}])
+Z.append({'s': at('저', 'v3'), 'e': ex('아', 'v3') - 0.4, 'z': 1.04, 'x': 540, 'y': 800})
 # example 1
 ch = lambda a, b, text, gloss: {'s': a, 'd': round(max(0.5, min(1.6, b - a - 0.1)), 2), 'text': text, 'gloss': gloss}
 a1, a2, a3, a4 = at('새로운', 'v3'), ex('아', 'v3'), at('영화를', 'v3'), at('자막', 'v3')
@@ -97,7 +97,7 @@ for e in E:
     if e['k'] == 'hlcard': ev += [['swipe', c['s']] for c in e['chunks']]
     elif e['k'] == 'tick': ev.append(['tick', e['s']])
     elif e['k'] == 'emoji': ev.append(['ding', e['s']])
-    elif e['k'] == 'focus': ev += [['whoosh', e['s'] - 0.1], ['swipe', e['s'] + 0.25]] + [['tick' if r['mark'] == 'x' else 'pop', r['s']] for r in e['rows']]
+    elif e['k'] == 'focus': ev += [['whoosh', e['s'] - 0.1], ['swipe', e['s'] + 0.25]] + [['tick' if r['mark'] == 'x' else 'pop', r['s']] for r in e['rows'] if r['mark'] != 'arrow']
     elif e['k'] in ('circle', 'text'): ev.append(['pop', e['s']])
     elif e['k'] == 'follow': ev += [['pop', e['s']], ['tick', e['tap']]]
 json.dump(sorted(ev, key=lambda x: x[1]), open('sfx.json', 'w'))
