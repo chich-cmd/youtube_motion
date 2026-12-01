@@ -11,7 +11,7 @@ type C = 'red' | 'blue' | 'gray';
 // paper grain: fractal noise tile
 const GRAIN = `url("data:image/svg+xml;utf8,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.35  0 0 0 0 0.3  0 0 0 0 0.25  0 0 0 0.09 0"/></filter><rect width="400" height="400" filter="url(#n)"/></svg>')}")`;
 export type GrEl =
-  | {s: number; e?: number; k: 'circle'; x: number; y: number; r: number; text: string; c: C; sign?: '+' | '-'}
+  | {s: number; e?: number; k: 'circle'; x: number; y: number; r: number; text: string; c: C; sign?: '+' | '-'; spot?: [number, number]}
   | {s: number; e?: number; k: 'text'; x: number; y: number; text: string; size?: number; color?: string; center?: boolean}
   | {s: number; e?: number; k: 'card'; x: number; y: number; w: number; text: string; size?: number; marks?: {s: number; text: string; label: string; c: C}[]}
   | {s: number; e?: number; k: 'img'; x: number; y: number; w: number; src: string; cap?: string; rad?: number}
@@ -21,12 +21,12 @@ export type GrEl =
   | {s: number; e?: number; k: 'igcard'; y: number; avatar: string; name: string; bio: string; stats: [string, string][]}
   | {s: number; e?: number; k: 'emoji'; x: number; y: number; size?: number; name: string; rot?: number}
   | {s: number; e?: number; k: 'tick'; x: number; y: number; size: number; type: 'x' | 'check'; c?: C};
-export type GrProps = {theme?: GrTheme; top: string; step?: string; head: string; heads?: {s: number; step?: string; head: string}[]; audio?: string; els: GrEl[]; lines: {s: number; e: number; text: string}[]};
+export type GrProps = {theme?: GrTheme; top: string; step?: string; head: string; heads?: {s: number; step?: string; head: string}[]; audio?: string; zooms?: {s: number; e: number; z: number; x: number; y: number}[]; els: GrEl[]; lines: {s: number; e: number; text: string}[]};
 const rows = (t: string, key: string) => t.split('\n').map((r, i) => (
   <div key={i}>{r.split(/(\{[^}]+\})/).filter(Boolean).map((p, j) => p.startsWith('{') ? <span key={j} style={{color: key}}>{p.slice(1, -1)}</span> : <React.Fragment key={j}>{p}</React.Fragment>)}</div>));
 const em = (s: string) => [...s.replace(/[{}]/g, '')].reduce((a, c) => a + (/[ -~]/.test(c) ? 0.55 : 1), 0);
 
-export const Gr: React.FC<GrProps> = ({theme = DEF, top, step: step0, head: head0, heads, audio, els, lines}) => {
+export const Gr: React.FC<GrProps> = ({theme = DEF, top, step: step0, head: head0, heads, audio, zooms = [], els, lines}) => {
   const BLUE = theme.main;
   const PAL = {red: {bd: theme.sub, bg: theme.subBg, ink: theme.sub}, blue: {bd: theme.main, bg: theme.mainBg, ink: theme.main}, gray: {bd: '#9AA3B5', bg: '#F1F3F7', ink: '#4A5468'}};
   const f = useCurrentFrame();
@@ -57,12 +57,14 @@ export const Gr: React.FC<GrProps> = ({theme = DEF, top, step: step0, head: head
         <div style={{fontWeight: 900, fontSize: Math.min(68, (step ? 700 : 940) / em(head)), color: '#111', letterSpacing: -1.5, whiteSpace: 'nowrap'}}>{rows(head, BLUE)}</div>
       </div>
       )}
-      <div style={{position: 'absolute', inset: 0, transform: 'translateY(60px)'}}>{els.filter((e) => t >= e.s && (e.e === undefined || t < e.e)).map((e, i) => {
+      {(() => null)()}<div style={{position: 'absolute', inset: 0, transformOrigin: `${(zooms.find((q) => t >= q.s - 0.4 && t < q.e + 0.4) ?? {x: 540}).x}px ${(zooms.find((q) => t >= q.s - 0.4 && t < q.e + 0.4) ?? {y: 900}).y}px`, transform: `translateY(60px) scale(${(() => { const q = zooms.find((z) => t >= z.s - 0.4 && t < z.e + 0.4); if (!q) return 1; const a = Math.min(1, (t - q.s + 0.4) / 0.4, (q.e + 0.4 - t) / 0.4); return 1 + (q.z - 1) * a; })()})`}}>{els.filter((e) => t >= e.s && (e.e === undefined || t < e.e)).map((e, i) => {
         const k = pop(e.s);
         const o = Math.min(1, k * 1.4);
         if (e.k === 'circle') {
           const p = PAL[e.c];
-          return <div key={i} style={{position: 'absolute', left: e.x - e.r, top: e.y - e.r, width: e.r * 2, height: e.r * 2, transform: `scale(${0.6 + 0.4 * k})`, opacity: o}}>
+          const sa = e.spot && t >= e.spot[0] - 0.3 && t < e.spot[1] + 0.3 ? Math.min(1, (t - e.spot[0] + 0.3) / 0.3, (e.spot[1] + 0.3 - t) / 0.3) : 0;
+          return <div key={i} style={{position: 'absolute', left: e.x - e.r, top: e.y - e.r, width: e.r * 2, height: e.r * 2, transform: `scale(${(0.6 + 0.4 * k) * (1 + 0.12 * sa)})`, opacity: o, zIndex: sa > 0 ? 10 : 'auto',
+            borderRadius: '50%', boxShadow: sa > 0 ? `0 0 0 3000px rgba(10,14,30,${0.55 * sa})` : 'none'}}>
             <div style={{width: '100%', height: '100%', borderRadius: '50%', background: p.bg, border: `6px solid ${p.bd}`,
               display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', fontFamily: DISPLAY.gothic, fontWeight: 800, fontSize: Math.min(64, (e.r * 1.6) / Math.max(...e.text.split('\n').map(em))), color: p.ink, lineHeight: 1.15}}>{rows(e.text, '#111')}</div>
             {e.sign ? <div style={{position: 'absolute', left: e.r - 32, top: e.r * 2 + 16, width: 64, height: 64, borderRadius: '50%', background: p.bg, border: `4px solid #111`, fontWeight: 900, fontSize: 52, lineHeight: '56px', textAlign: 'center', color: '#111'}}>{e.sign === '+' ? '+' : '−'}</div> : null}
@@ -206,7 +208,7 @@ export const Gr: React.FC<GrProps> = ({theme = DEF, top, step: step0, head: head
           })}
         </div>;
       })}</div>
-      {l ? <div style={{position: 'absolute', left: 0, right: 0, top: 1470, display: 'flex', justifyContent: 'center'}}>
+      {l ? <div style={{position: 'absolute', left: 0, right: 0, top: 1470, display: 'flex', justifyContent: 'center', zIndex: 20}}>
         <div style={{background: '#111', color: '#fff', fontWeight: 800, fontSize: Math.min(62, 930 / Math.max(...l.text.split('\n').map(em))), lineHeight: 1.3, textAlign: 'center', padding: '14px 34px', whiteSpace: 'nowrap', letterSpacing: -1}}>{rows(l.text, '#FFD84D')}</div></div> : null}
       <div style={{position: 'absolute', bottom: 150, left: 0, right: 0, textAlign: 'center', fontFamily: DISPLAY.gothic, fontWeight: 800, fontSize: 52, color: BLUE}}>누보영어</div>
     </AbsoluteFill>
