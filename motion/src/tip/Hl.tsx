@@ -1,19 +1,19 @@
 import React from 'react';
-import {AbsoluteFill, Audio, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Audio, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {FONT} from '../theme';
 import {DISPLAY} from '../fonts';
 import '../fonts';
 
 /** Chunk-reading scene: each sentence chunk gets a highlighter sweep paced to the narration, with its Korean gloss. Three looks. */
 export type HlChunk = {s: number; d: number; text: string; gloss: string; c?: string};
-export type HlProps = {look: 'A' | 'B' | 'C'; top: string; topStyle?: {bg: string; c: string; key: string}; label: string; chunks: HlChunk[]; lines: {s: number; e: number; text: string}[]; audio?: string};
+export type HlProps = {look: 'A' | 'B' | 'C'; top: string; topStyle?: {bg: string; c: string; key: string}; label: string; chunks: HlChunk[]; lines: {s: number; e: number; text: string}[]; audio?: string; emojis?: {s: number; name: string; x: number; y: number; size?: number; rot?: number}[]};
 const BLUE = '#2352E8';
 const HL = ['rgba(255,226,0,0.55)', 'rgba(120,200,255,0.55)', 'rgba(255,150,190,0.5)', 'rgba(140,230,150,0.55)'];
 const rows = (t: string, key: string) => t.split('\n').map((r, i) => (
   <div key={i}>{r.split(/(\{[^}]+\})/).filter(Boolean).map((p, j) => p.startsWith('{') ? <span key={j} style={{color: key}}>{p.slice(1, -1)}</span> : <React.Fragment key={j}>{p}</React.Fragment>)}</div>));
 const em = (s: string) => [...s.replace(/[{}]/g, '')].reduce((a, c) => a + (/[ -~]/.test(c) ? 0.55 : 1), 0);
 
-export const Hl: React.FC<HlProps> = ({look, top, topStyle = {bg: '#000', c: '#16FEE8', key: '#EBFF0D'}, label, chunks, lines, audio}) => {
+export const Hl: React.FC<HlProps> = ({look, top, topStyle = {bg: '#000', c: '#16FEE8', key: '#EBFF0D'}, label, chunks, lines, audio, emojis = []}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = f / fps;
@@ -76,6 +76,10 @@ export const Hl: React.FC<HlProps> = ({look, top, topStyle = {bg: '#000', c: '#1
         </div>
       ) : null}
 
+      {emojis.filter((m) => t >= m.s).map((m, i) => {
+        const k = pop(m.s), z = m.size ?? 140, bob = Math.sin((t - m.s) * 3) * 6;
+        return <Img key={i} src={staticFile(`emoji/${m.name}.png`)} style={{position: 'absolute', left: m.x - z / 2, top: m.y - z / 2 + bob, width: z, height: z, transform: `scale(${Math.min(1.15, k * 1.15)}) rotate(${m.rot ?? 0}deg)`}} />;
+      })}
       {l ? <div style={{position: 'absolute', left: 0, right: 0, top: 1470, display: 'flex', justifyContent: 'center'}}>
         <div style={{background: '#111', color: '#fff', fontWeight: 800, fontSize: Math.min(62, 930 / em(l.text)), padding: '14px 34px', whiteSpace: 'nowrap', letterSpacing: -1}}>{rows(l.text, '#FFD84D')}</div></div> : null}
       <div style={{position: 'absolute', bottom: 150, left: 0, right: 0, textAlign: 'center', fontFamily: DISPLAY.gothic, fontWeight: 800, fontSize: 52, color: BLUE}}>누보영어</div>

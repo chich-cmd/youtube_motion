@@ -19,6 +19,7 @@ export type GrEl =
   | {s: number; e?: number; k: 'follow'; y: number; tap: number; avatar: string; name: string; sub: string}
   | {s: number; e?: number; k: 'point'; x: number; y: number; label?: string; v?: 'arrow' | 'curve' | 'ring' | 'tap' | 'line'}
   | {s: number; e?: number; k: 'igcard'; y: number; avatar: string; name: string; bio: string; stats: [string, string][]}
+  | {s: number; e?: number; k: 'emoji'; x: number; y: number; size?: number; name: string; rot?: number}
   | {s: number; e?: number; k: 'tick'; x: number; y: number; size: number; type: 'x' | 'check'; c?: C};
 export type GrProps = {theme?: GrTheme; top: string; step?: string; head: string; heads?: {s: number; step?: string; head: string}[]; audio?: string; els: GrEl[]; lines: {s: number; e: number; text: string}[]};
 const rows = (t: string, key: string) => t.split('\n').map((r, i) => (
@@ -167,6 +168,11 @@ export const Gr: React.FC<GrProps> = ({theme = DEF, top, step: step0, head: head
           return <svg key={i} width={340} height={130} viewBox="0 0 340 130" style={{position: 'absolute', left: e.x + b + (1 - Math.min(1, k)) * 300, top: e.y - 65, opacity: o, overflow: 'visible'}}>
             <path d="M4 65 L100 4 L100 40 L336 40 L336 90 L100 90 L100 126 Z" fill="#FFE600" stroke="#111" strokeWidth={9} strokeLinejoin="round" />
           </svg>;
+        }
+        if (e.k === 'emoji') {
+          const z = e.size ?? 140, bob = Math.sin((t - e.s) * 3) * 6;
+          return <Img key={i} src={staticFile(`emoji/${e.name}.png`)} style={{position: 'absolute', left: e.x - z / 2, top: e.y - z / 2 + bob, width: z, height: z,
+            transform: `scale(${Math.min(1.15, k * 1.15)}) rotate(${e.rot ?? 0}deg)`, opacity: o}} />;
         }
         if (e.k === 'tick') {
           // hand-drawn check / cross, stroke drawn on at its timing
