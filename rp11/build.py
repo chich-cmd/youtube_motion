@@ -40,7 +40,6 @@ for j, c in enumerate(lines):
         if k in t: t = t.replace(k, '{' + k + '}', 1); break
     nxt = lines[j + 1][0][0] if j + 1 < len(lines) else TOT
     out.append({'s': round(c[0][0], 3), 'e': round(nxt if nxt - c[-1][1] < 0.6 else c[-1][1] + 0.35, 3), 'text': t})
-out = [l for l in out if l['s'] >= st('v2') - 0.05]   # no captions during the hook title
 # ---- scenes
 v2, v3, v4, v6, v7, v8, v9 = [st(k) for k in ['v2', 'v3', 'v4', 'v6', 'v7', 'v8', 'v9']]
 heads = [{'s': 0, 'head': ''}, {'s': v2, 'step': '#맨 앞에 나올 때', 'head': ''}, {'s': v6, 'step': '#중간에 나올 때', 'head': ''},
@@ -48,7 +47,7 @@ heads = [{'s': 0, 'head': ''}, {'s': v2, 'step': '#맨 앞에 나올 때', 'head
 E = []; Z = []
 def add(**k): E.append(k)
 # hook: big centered title instead of captions
-add(s=0.0, e=v2, k='text', x=0, y=520, text='to.v, ving\n문법 없이\n{해석 한 방에 뚫는 법}', size=92, center=True)
+add(s=0.0, e=v2, k='text', x=0, y=520, text='문법 없이\n{해석 한 방에 뚫는법}', size=100, center=True)
 # front rule
 EX1 = at('무슨', 'v2')
 add(s=at('뒤에랑', 'v2'), e=EX1, k='text', x=0, y=440, text='뒤에랑 {이을 준비}만!', size=88, center=True)
