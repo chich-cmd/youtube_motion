@@ -40,20 +40,15 @@ for j, c in enumerate(lines):
         if k in t: t = t.replace(k, '{' + k + '}', 1); break
     nxt = lines[j + 1][0][0] if j + 1 < len(lines) else TOT
     out.append({'s': round(c[0][0], 3), 'e': round(nxt if nxt - c[-1][1] < 0.6 else c[-1][1] + 0.35, 3), 'text': t})
+out = [l for l in out if l['s'] >= st('v2') - 0.05]   # no captions during the hook title
 # ---- scenes
 v2, v3, v4, v6, v7, v8, v9 = [st(k) for k in ['v2', 'v3', 'v4', 'v6', 'v7', 'v8', 'v9']]
 heads = [{'s': 0, 'head': ''}, {'s': v2, 'step': '#맨 앞에 나올 때', 'head': ''}, {'s': v6, 'step': '#중간에 나올 때', 'head': ''},
          {'s': v7, 'step': '#한 번에 정리', 'head': ''}, {'s': at('단', 'v8'), 'head': ''}]
 E = []; Z = []
 def add(**k): E.append(k)
-# hook
-add(s=at('to부정사나', 'v1'), e=v2, k='text', x=0, y=400, text='to.v · ing 나오면', size=84, center=True)
-add(s=at('명사인지', 'v1'), e=v2, k='circle', x=210, y=740, r=135, text='명사?', c='gray')
-add(s=at('형용사인지', 'v1'), e=v2, k='circle', x=540, y=740, r=135, text='형용사?', c='gray')
-add(s=at('부사인지', 'v1'), e=v2, k='circle', x=870, y=740, r=135, text='부사?', c='gray')
-for n, x in enumerate([210, 540, 870]): add(s=round(at('문법', 'v1') + n * 0.15, 2), e=v2, k='tick', x=x, y=740, size=200, type='x')
-add(s=at('뚫는', 'v1'), e=v2, k='text', x=0, y=960, text='{덩어리}째 받아들이기!', size=88, center=True)
-Z.append({'s': at('뚫는', 'v1'), 'e': v2 - 0.2, 'z': 1.08, 'x': 540, 'y': 900})
+# hook: big centered title instead of captions
+add(s=0.0, e=v2, k='text', x=0, y=520, text='to부정사 ving\n문법없이 해석\n{한방에 뚫는법!}', size=118, center=True)
 # front rule
 EX1 = at('무슨', 'v2')
 add(s=at('뒤에랑', 'v2'), e=EX1, k='text', x=0, y=440, text='뒤에랑 {이을 준비}만!', size=88, center=True)
