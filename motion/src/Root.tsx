@@ -28,6 +28,7 @@ import {SeriesCover} from './tip/SeriesCover';
 import {LongForm, LFMark} from './tip/LongForm';
 import {Rp9Long} from './tip/Rp9Long';
 import {Thumb} from './tip/Thumb';
+import {Hl, HlChunk} from './tip/Hl';
 import {Mg, MgScene} from './tip/Mg';
 import {Mg2} from './tip/Mg2';
 import {Gr, GrEl, GrTheme} from './tip/Gr';
@@ -156,6 +157,11 @@ export const RemotionRoot: React.FC = () => (
           els: [{s: 0.2, k: 'card', x: 70, y: 470, w: 940, size: 50, text: 'The mayor will [address] the problem.', marks: [{s: 0.7, text: '', label: '다루다', c: 'blue'}]},
             {s: 1.2, k: 'circle', x: 300, y: 1030, r: 150, text: '주소', c: 'red'}, {s: 1.5, k: 'text', x: 0, y: 985, text: 'vs', size: 72, center: true},
             {s: 1.8, k: 'circle', x: 780, y: 1030, r: 150, text: '다루다\n연설하다', c: 'blue'}] as GrEl[]}} />))}
+    {(['A', 'B', 'C'] as const).map((k) => <Composition key={k} id={`Hl${k}`} component={Hl} fps={30} width={1080} height={1920} durationInFrames={240}
+      defaultProps={{look: k, top: 'to.v · ing 나와도\n{문법 없이 한 방에 해석}', label: '맨 앞에 나올 때', audio: 'rp11_sample.m4a',
+        chunks: [{s: 0.45, d: 1.9, text: 'To learn a new language,', gloss: '새로운 언어를 배울 건데…'}, {s: 2.4, d: 1.6, text: 'I decided', gloss: '아, 결심했다고'},
+          {s: 4.7, d: 1.4, text: 'to watch movies', gloss: '영화를 보기로'}, {s: 6.3, d: 0.8, text: 'without subtitles.', gloss: '자막 없이'}] as HlChunk[],
+        lines: [{s: 0.4, e: 2.4, text: '새로운 언어를 배울 건데'}, {s: 2.4, e: 4.7, text: '아 {결심했다고}'}, {s: 4.7, e: 8, text: '영화를 보기로 자막 없이'}]}} />)}
     <Composition id="VocabCoverDark" component={Cover} fps={30} width={1080} height={1920} durationInFrames={1}
       defaultProps={{dark: true, lines: ['영단어 아무리 외워도', '점수 안 오르는 이유', '{이걸 안해서}입니다'], uniform: true, bg: 'cover_vocab_bg.jpg'}} />
     <Composition id="Rp10CoverDark" component={Cover} fps={30} width={1080} height={1920} durationInFrames={1}
