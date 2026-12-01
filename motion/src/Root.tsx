@@ -168,6 +168,34 @@ export const RemotionRoot: React.FC = () => (
           chunks: [{s: 0.45, d: 1.9, text: 'To learn a new language,', gloss: '새로운 언어를 배울 건데…'}, {s: 2.4, d: 1.6, text: 'I decided', gloss: '아, 결심했다고'},
             {s: 4.7, d: 1.4, text: 'to watch movies', gloss: '영화를 보기로'}, {s: 6.3, d: 0.8, text: 'without subtitles.', gloss: '자막 없이'}] as HlChunk[],
           lines: [{s: 4.7, e: 8, text: '영화를 보기로 자막 없이'}]}} />)}
+    {([
+      ['P1', '맨 앞에 나올 때', [['To learn a new language,', '새로운 언어를 배울 건데…'], ['I decided', '아, 결심했다고'], ['to watch movies', '영화를 보기로'], ['without subtitles.', '자막 없이']], '영화를 보기로 자막 없이'],
+      ['P2', '맨 앞에 나올 때', [['Walking along the river', '강을 따라 걷는데…'], ['every morning,', '매일 아침'], ['she enjoys listening', '아, 그녀는 듣는 거 좋아한다고'], ['to her favorite music.', '좋아하는 음악을']], '그냥 걸으면서 음악 듣는다는 거'],
+      ['P3', '중간에 나올 때', [['Many students', '많은 학생들이'], ['find it difficult', '어렵다고 생각하는데'], ['to understand long sentences.', '아, 긴 문장 이해하는 거를']], '아 {긴 문장 이해하는 거}를'],
+    ] as [string, string, [string, string][], string][]).map(([id, label, ch, cap]) =>
+      <Composition key={id} id={`Hl${id}`} component={Hl} fps={30} width={1080} height={1920} durationInFrames={150}
+        defaultProps={{look: 'A', top: '문법 없이 해석\n{한 방에 뚫는 법}', label, chunks: ch.map(([text, gloss], i) => ({s: 0.2 + i * 0.9, d: 0.8, text, gloss})) as HlChunk[],
+          lines: [{s: 0, e: 5, text: cap}]}} />)}
+    <Composition id="GrE1" component={Gr} fps={30} width={1080} height={1920} durationInFrames={150}
+      defaultProps={{top: '문법 없이 해석\n{한 방에 뚫는 법}', head: '', lines: [{s: 0, e: 5, text: '쌤이 문법 없이 해석 {한 방에} 뚫는 법'}],
+        els: [{s: 0, k: 'text', x: 0, y: 400, text: 'to.v · ing 나오면', size: 84, center: true},
+          {s: 0.3, k: 'circle', x: 210, y: 740, r: 135, text: '명사?', c: 'gray'}, {s: 0.5, k: 'circle', x: 540, y: 740, r: 135, text: '형용사?', c: 'gray'}, {s: 0.7, k: 'circle', x: 870, y: 740, r: 135, text: '부사?', c: 'gray'},
+          {s: 1.0, k: 'tick', x: 210, y: 740, size: 200, type: 'x'}, {s: 1.15, k: 'tick', x: 540, y: 740, size: 200, type: 'x'}, {s: 1.3, k: 'tick', x: 870, y: 740, size: 200, type: 'x'}, {s: 1.6, k: 'text', x: 0, y: 960, text: '{덩어리}째 받아들이기!', size: 88, center: true}] as GrEl[]}} />
+    <Composition id="GrE2" component={Gr} fps={30} width={1080} height={1920} durationInFrames={150}
+      defaultProps={{top: '문법 없이 해석\n{한 방에 뚫는 법}', step: '#맨 앞에 나올 때', head: '', lines: [{s: 0, e: 5, text: '뒤에랑 {이을 준비}만 하세요'}],
+        els: [{s: 0, k: 'text', x: 0, y: 440, text: '뒤에랑 {이을 준비}만!', size: 88, center: true},
+          {s: 0.4, k: 'circle', x: 205, y: 800, r: 150, text: '~하는\n구나', c: 'blue'}, {s: 0.7, k: 'circle', x: 540, y: 800, r: 150, text: '~할\n건데', c: 'blue'}, {s: 1.0, k: 'circle', x: 875, y: 800, r: 150, text: '~하는데', c: 'blue'},
+          {s: 1.4, k: 'text', x: 0, y: 1030, text: '끊지 말고 {계속 연결}', size: 72, center: true}] as GrEl[]}} />
+    <Composition id="GrE3" component={Gr} fps={30} width={1080} height={1920} durationInFrames={150}
+      defaultProps={{top: '문법 없이 해석\n{한 방에 뚫는 법}', step: '#중간에 나올 때', head: '', lines: [{s: 0, e: 5, text: '앞말에 {답변하듯이} 이어 해석'}],
+        els: [{s: 0, k: 'text', x: 0, y: 440, text: '앞말에 {답변하듯이}!', size: 88, center: true},
+          {s: 0.4, k: 'circle', x: 290, y: 800, r: 170, text: '아~\n하는 걸', c: 'red'}, {s: 0.8, k: 'circle', x: 790, y: 800, r: 170, text: '아~\n한다고', c: 'red'},
+          {s: 1.3, k: 'text', x: 0, y: 1050, text: '질문 → {답변} 느낌으로', size: 72, center: true}] as GrEl[]}} />
+    <Composition id="GrE4" component={Gr} fps={30} width={1080} height={1920} durationInFrames={150}
+      defaultProps={{top: '문법 없이 해석\n{한 방에 뚫는 법}', step: '#한 번에 정리', head: '', lines: [{s: 0, e: 5, text: '핵심은 {덩어리 내용}을 받아들이는 것'}],
+        els: [{s: 0, k: 'text', x: 0, y: 420, text: '핵심 = {덩어리} 받아들이기', size: 76, center: true},
+          {s: 0.4, k: 'circle', x: 230, y: 760, r: 150, text: '맨 앞', c: 'blue'}, {s: 0.6, k: 'text', x: 420, y: 700, text: '~하는데\n~할 건데', size: 64, color: '#2352E8'},
+          {s: 0.9, k: 'circle', x: 230, y: 1080, r: 150, text: '중간', c: 'red'}, {s: 1.1, k: 'text', x: 420, y: 1020, text: '아~ 하는 걸\n아~ 한다고', size: 64, color: '#E0473E'}] as GrEl[]}} />
     <Composition id="VocabCoverDark" component={Cover} fps={30} width={1080} height={1920} durationInFrames={1}
       defaultProps={{dark: true, lines: ['영단어 아무리 외워도', '점수 안 오르는 이유', '{이걸 안해서}입니다'], uniform: true, bg: 'cover_vocab_bg.jpg'}} />
     <Composition id="Rp10CoverDark" component={Cover} fps={30} width={1080} height={1920} durationInFrames={1}
