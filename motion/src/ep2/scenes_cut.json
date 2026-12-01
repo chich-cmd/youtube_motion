@@ -1,0 +1,1341 @@
+{
+ "scenes": [
+  {
+   "type": "title",
+   "start": 0.0,
+   "end": 8.186,
+   "kicker": "노베이스 영어 공부법",
+   "title": "딱 한 달로 역전하는 영어 공부법",
+   "sub": "6모 4등급 → 수능 영어 100점",
+   "subAt": 2.0
+  },
+  {
+   "type": "notice",
+   "start": 8.186,
+   "end": 15.186,
+   "insert": 7.0,
+   "badge": "안내",
+   "lines": [
+    "이 영상은 재업로드용이라 한 달 버전이기 때문에",
+    "더 짧은 압축 루틴은 영상 마지막 부분에 삽입했습니다.",
+    "일단 공부법 설명을 듣고, 해당 공부법대로 압축 루틴으로 공부해보세요."
+   ],
+   "accentLine": 2
+  },
+  {
+   "type": "ratio",
+   "start": 15.186,
+   "end": 26.444,
+   "heading": "노베이스 공부 비중",
+   "parts": [
+    {
+     "t": 22.811,
+     "label": "단어",
+     "value": 4
+    },
+    {
+     "t": 23.244,
+     "label": "해석",
+     "value": 5
+    },
+    {
+     "t": 24.122,
+     "label": "듣기",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "type": "quote",
+   "start": 26.444,
+   "end": 45.63,
+   "lines": [
+    "노베이스는 문제풀이 X",
+    "단어 · 해석부터 잡으세요"
+   ],
+   "marks": [
+    "문제풀이 X",
+    "단어 · 해석부터"
+   ],
+   "markAt": 39.111
+  },
+  {
+   "type": "section",
+   "start": 45.63,
+   "end": 49.667,
+   "index": "01",
+   "title": "단어",
+   "sub": "매일 책 읽듯이"
+  },
+  {
+   "type": "list",
+   "start": 49.667,
+   "end": 72.0,
+   "heading": "단어장 고르는 법",
+   "items": [
+    {
+     "t": 54.222,
+     "text": "서점에서 마음에 드는 단어장 고르기",
+     "badge": "1"
+    },
+    {
+     "t": 57.0,
+     "text": "중간을 펼쳐서 모르는 단어 3개 이상",
+     "sub": "→ 그 단어장 선택",
+     "badge": "2"
+    },
+    {
+     "t": 63.222,
+     "text": "구매가 어렵다면: 워드마스터",
+     "sub": "고등 · 4등급 이상은 수능",
+     "badge": "★",
+     "accent": true
+    }
+   ]
+  },
+  {
+   "type": "list",
+   "start": 72.0,
+   "end": 85.37,
+   "heading": "원래 베스트는 예문 반복 읽기",
+   "items": [
+    {
+     "t": 77.37,
+     "text": "노베이스는 예문 해석이 어려울 수 있음",
+     "badge": "!"
+    },
+    {
+     "t": 81.037,
+     "text": "단어에 익숙해지는 게 더 중요",
+     "sub": "그래서 다른 방법을 씁니다",
+     "badge": "→",
+     "accent": true
+    }
+   ]
+  },
+  {
+   "type": "compare",
+   "start": 85.37,
+   "end": 109.37,
+   "heading": "매일 단어를 책 읽듯이 읽기",
+   "left": {
+    "t": 96.592,
+    "title": "하루 50개 완벽 암기",
+    "items": [
+     "누적 복습 안 하면 다 날아감"
+    ]
+   },
+   "right": {
+    "t": 87.703,
+    "title": "매일 단어장 통으로 읽기",
+    "items": [
+     "자연스러운 누적 복습",
+     "가장 빨리 많은 양을 익힘"
+    ],
+    "good": true
+   }
+  },
+  {
+   "type": "plan",
+   "start": 109.37,
+   "end": 143.926,
+   "label": "단어",
+   "heading": "1주차 1일 (첫날)",
+   "rows": [
+    {
+     "t": 113.481,
+     "when": "아침",
+     "what": "1–2000번 뜻 가리고 분류",
+     "sub": "2초 안에 뜻이 떠오르면 지우기 · 첫날은 약 2시간"
+    },
+    {
+     "t": 127.0,
+     "when": "밤",
+     "what": "공부 끝나기 20분 전, 남은 단어 읽기",
+     "sub": "영단어 → 발음 → 뜻",
+     "accent": true
+    }
+   ]
+  },
+  {
+   "type": "wordcard",
+   "start": 143.926,
+   "end": 156.481,
+   "label": "단어",
+   "heading": "예시: 뜻을 가리고 2초",
+   "cards": [
+    {
+     "t": 144.259,
+     "en": "exact",
+     "ko": "정확한",
+     "revealAt": 148.259,
+     "mark": "check",
+     "markAt": 150.481
+    },
+    {
+     "t": 151.814,
+     "en": "elaborate",
+     "ko": "정교한",
+     "mark": "q",
+     "markAt": 153.481
+    }
+   ],
+   "note": {
+    "t": 154.037,
+    "text": "안 떠오르면 그냥 넘어가기"
+   }
+  },
+  {
+   "type": "list",
+   "start": 156.481,
+   "end": 187.259,
+   "label": "단어",
+   "heading": "읽는 순서: 생김새 → 발음 → 뜻",
+   "items": [
+    {
+     "t": 156.68099999999998,
+     "text": "단어의 생김새를 눈에 박기",
+     "sub": "대문자 · 소문자만 달라도 인식 속도가 달라져요",
+     "badge": "1"
+    },
+    {
+     "t": 172.037,
+     "text": "속으로 발음해 보기",
+     "badge": "2"
+    },
+    {
+     "t": 175.592,
+     "text": "뜻은 뇌에 집어넣듯 강조",
+     "sub": "exact, '정확한' — 그래, 얜 정확한 거야",
+     "badge": "3",
+     "accent": true
+    }
+   ]
+  },
+  {
+   "type": "plan",
+   "start": 187.259,
+   "end": 212.481,
+   "label": "단어",
+   "heading": "1주차 2–7일",
+   "rows": [
+    {
+     "t": 191.926,
+     "when": "아침",
+     "what": "공부 시작할 때: 영단어 → 발음 → 뜻",
+     "sub": "지운 단어는 빼고 읽기"
+    },
+    {
+     "t": 202.703,
+     "when": "밤",
+     "what": "끝나기 20–30분 전: 똑같이 한 번 더"
+    },
+    {
+     "t": 211.148,
+     "when": "하루 2번",
+     "what": "일주일 반복",
+     "accent": true
+    }
+   ]
+  },
+  {
+   "type": "stat",
+   "start": 212.481,
+   "end": 223.926,
+   "label": "단어",
+   "value": "80",
+   "unit": "%",
+   "caption": "한 달 뒤, 단어장의 80%가 머릿속에",
+   "countFrom": 0
+  },
+  {
+   "type": "plan",
+   "start": 223.926,
+   "end": 246.186,
+   "label": "단어",
+   "heading": "2주차",
+   "rows": [
+    {
+     "t": 224.12599999999998,
+     "when": "1일",
+     "what": "남은 단어만 뜻 가리고 읽기",
+     "sub": "2초 안에 떠오르면 또 지우기"
+    },
+    {
+     "t": 240.592,
+     "when": "왜?",
+     "what": "외워진 단어를 지워 공부 시간 단축",
+     "accent": true
+    },
+    {
+     "t": 242.592,
+     "when": "2–7일",
+     "what": "1주차와 똑같이 반복"
+    }
+   ]
+  },
+  {
+   "type": "plan",
+   "start": 246.186,
+   "end": 270.63,
+   "label": "단어",
+   "heading": "3주차 1일은 특별해요",
+   "rows": [
+    {
+     "t": 248.186,
+     "when": "1일",
+     "what": "1–2000번 전부 다시 읽기",
+     "sub": "지운 단어도 포함 — 누적 복습",
+     "accent": true
+    },
+    {
+     "t": 261.074,
+     "when": "판정",
+     "what": "안 떠오르면 다시 암기 목록, 떠오르면 지우기"
+    },
+    {
+     "t": 268.074,
+     "when": "2–7일",
+     "what": "전주와 똑같이"
+    }
+   ]
+  },
+  {
+   "type": "plan",
+   "start": 270.63,
+   "end": 278.074,
+   "label": "단어",
+   "heading": "한 달 루틴 정리",
+   "rows": [
+    {
+     "t": 270.83,
+     "when": "1주차",
+     "what": "분류 + 하루 2번 읽기"
+    },
+    {
+     "t": 271.074,
+     "when": "2주차",
+     "what": "남은 단어 재분류"
+    },
+    {
+     "t": 271.408,
+     "when": "3주차",
+     "what": "전체 다시 (복습)"
+    },
+    {
+     "t": 272.297,
+     "when": "4주차",
+     "what": "2주차와 똑같이",
+     "accent": true
+    }
+   ]
+  },
+  {
+   "type": "stat",
+   "start": 278.074,
+   "end": 287.926,
+   "label": "단어",
+   "value": "5–10",
+   "unit": "분",
+   "caption": "한 달 더 하면, 1회독에 5~10분"
+  },
+  {
+   "type": "quote",
+   "start": 287.926,
+   "end": 299.481,
+   "label": "단어",
+   "lines": [
+    "단어장은 노베이스일 때만",
+    "빠르게 많은 단어를 눈에 익히는 용도"
+   ],
+   "marks": [
+    "노베이스일 때만"
+   ],
+   "markAt": 293.037
+  },
+  {
+   "type": "section",
+   "start": 299.481,
+   "end": 309.148,
+   "index": "02",
+   "title": "문법",
+   "sub": "첫 일주일은 문법만"
+  },
+  {
+   "type": "list",
+   "start": 309.148,
+   "end": 330.481,
+   "label": "문법",
+   "heading": "문법은 해석을 잘하려고 배운다",
+   "columns": 2,
+   "items": [
+    {
+     "t": 313.037,
+     "text": "품사",
+     "badge": "1"
+    },
+    {
+     "t": 313.659,
+     "text": "구",
+     "badge": "2"
+    },
+    {
+     "t": 314.126,
+     "text": "절",
+     "badge": "3"
+    },
+    {
+     "t": 314.503,
+     "text": "형식",
+     "badge": "4"
+    },
+    {
+     "t": 325.814,
+     "text": "이름만 아는 건 개념이 아니에요",
+     "badge": "!",
+     "accent": true
+    }
+   ]
+  },
+  {
+   "type": "list",
+   "start": 330.481,
+   "end": 355.667,
+   "label": "문법",
+   "heading": "셀프 테스트",
+   "items": [
+    {
+     "t": 332.814,
+     "text": "to부정사 용법이 뭐가 있죠?",
+     "badge": "Q1",
+     "tags": [
+      "50% 막힘"
+     ],
+     "hl": [
+      {
+       "t": 345.814,
+       "until": 348.481,
+       "text": "50% 막힘"
+      }
+     ]
+    },
+    {
+     "t": 341.814,
+     "text": "명사 · 형용사 · 부사적 용법, 어떻게 구별해?",
+     "badge": "Q2",
+     "tags": [
+      "40% 막힘"
+     ],
+     "hl": [
+      {
+       "t": 346.481,
+       "until": 348.481,
+       "text": "40% 막힘"
+      }
+     ]
+    },
+    {
+     "t": 350.481,
+     "text": "하나라도 막혔다면 → 문법 공부 필수",
+     "badge": "!",
+     "accent": true
+    }
+   ]
+  },
+  {
+   "type": "list",
+   "start": 355.667,
+   "end": 373.444,
+   "label": "문법",
+   "heading": "추천: EBS 정승익 쌤 영문법",
+   "items": [
+    {
+     "t": 362.556,
+     "text": "무료",
+     "sub": "EBS니까",
+     "badge": "1"
+    },
+    {
+     "t": 364.0,
+     "text": "15강으로 짧아요",
+     "badge": "2"
+    },
+    {
+     "t": 368.0,
+     "text": "기초 영문법 위주",
+     "sub": "구문책 문법 용어를 다 알아듣게 돼요",
+     "badge": "3",
+     "accent": true
+    }
+   ]
+  },
+  {
+   "type": "plan",
+   "start": 373.444,
+   "end": 378.037,
+   "label": "문법",
+   "heading": "주차별 병행",
+   "rows": [
+    {
+     "t": 373.644,
+     "when": "1주차",
+     "what": "단어 + 문법"
+    },
+    {
+     "t": 375.0,
+     "when": "2주차~",
+     "what": "단어 + 해석",
+     "accent": true
+    }
+   ]
+  },
+  {
+   "type": "section",
+   "start": 378.037,
+   "end": 384.889,
+   "index": "03",
+   "title": "해석",
+   "sub": "1순위 목표 = 문장 나누기"
+  },
+  {
+   "type": "quote",
+   "start": 384.889,
+   "end": 394.778,
+   "label": "해석",
+   "lines": [
+    "해석이 어려운 건 문장이 길어서",
+    "긴 문장을 쉬운 덩어리로 나누기"
+   ],
+   "marks": [
+    "쉬운 덩어리"
+   ],
+   "markAt": 392.0
+  },
+  {
+   "type": "list",
+   "start": 394.778,
+   "end": 462.148,
+   "label": "해석",
+   "heading": "문장 나누는 기준",
+   "items": [
+    {
+     "t": 396.889,
+     "text": "주어 S · 동사 V 표시",
+     "sub": "주어가 길면 동사 앞에서도 /",
+     "badge": "1"
+    },
+    {
+     "t": 412.556,
+     "text": "전치사 앞에서 끊기",
+     "sub": "to, for, with, in, on, at, as … (of는 제외해도 OK)",
+     "badge": "2",
+     "hl": [
+      {
+       "t": 442.0,
+       "until": 450.926,
+       "text": "(of는 제외해도 OK)"
+      }
+     ]
+    },
+    {
+     "t": 451.926,
+     "text": "명사 뒤 준동사 앞에서 끊기",
+     "sub": "to부정사 · ing(현재분사) · p.p.(과거분사)",
+     "badge": "3",
+     "accent": true
+    }
+   ]
+  },
+  {
+   "type": "passage",
+   "start": 462.148,
+   "end": 476.481,
+   "label": "해석",
+   "heading": "p.p. + 전치사는 세트",
+   "size": 60,
+   "text": "an abusive measure targeted at small business owners",
+   "marks": [
+    {
+     "t": 464.926,
+     "kind": "underline",
+     "from": 3,
+     "to": 3,
+     "color": "blue"
+    },
+    {
+     "t": 466.37,
+     "kind": "label",
+     "at": 4,
+     "text": "전치사",
+     "color": "blue"
+    },
+    {
+     "t": 471.592,
+     "kind": "slash",
+     "after": 2,
+     "markAt": 475.481
+    },
+    {
+     "t": 472.259,
+     "kind": "highlight",
+     "from": 3,
+     "to": 7
+    },
+    {
+     "t": 469.148,
+     "kind": "noslash",
+     "after": 3,
+     "markAt": 473.148
+    }
+   ],
+   "notes": [
+    {
+     "t": 464.926,
+     "text": "과거분사 = 동사 + ed"
+    },
+    {
+     "t": 471.592,
+     "text": "명사 뒤 p.p. 앞에서 끊기"
+    },
+    {
+     "t": 473.148,
+     "text": "p.p.와 전치사 사이는 끊지 않기",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "type": "list",
+   "start": 476.481,
+   "end": 516.333,
+   "label": "해석",
+   "heading": "문장 나누는 기준 (계속)",
+   "items": [
+    {
+     "t": 476.681,
+     "text": "접속사절은 괄호 ( )",
+     "sub": "that / which + 주어 + 동사 = 문장 속 문장",
+     "badge": "4"
+    },
+    {
+     "t": 500.814,
+     "text": "문장 부호에서 분리",
+     "sub": "콜론 : · 세미콜론 ; · 콤마 , · 하이픈 - → '즉'",
+     "badge": "5",
+     "accent": true
+    }
+   ]
+  },
+  {
+   "type": "passage",
+   "start": 516.333,
+   "end": 534.926,
+   "label": "해석",
+   "heading": "단, 나열형은 끊지 않기",
+   "size": 80,
+   "text": "A, B, C and D",
+   "marks": [
+    {
+     "t": 526.0,
+     "kind": "circle",
+     "from": 0,
+     "to": 3
+    },
+    {
+     "t": 530.556,
+     "kind": "noslash",
+     "after": 0,
+     "markAt": 531.852
+    },
+    {
+     "t": 530.556,
+     "kind": "noslash",
+     "after": 1,
+     "markAt": 531.852,
+     "quiet": true
+    }
+   ],
+   "notes": [
+    {
+     "t": 528.222,
+     "text": "A, B, C 그리고 D = 세트 단어"
+    },
+    {
+     "t": 532.408,
+     "text": "한 번에 해석 → 끊지 않기",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "type": "passage",
+   "start": 534.926,
+   "end": 553.333,
+   "label": "해석",
+   "heading": "먼저 직접 끊어보세요",
+   "text": "Despite framing the estate tax as an abusive measure targeted at small business owners and family farms, proponents of terminating the estate tax are attempting to shelter the assets of extremely wealthy constituents.",
+   "marks": [],
+   "notes": [
+    {
+     "t": 547.667,
+     "text": "일시정지 → 캡처 → 스스로 끊기"
+    },
+    {
+     "t": 551.556,
+     "text": "다 끊었으면 다시 재생",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "type": "passage",
+   "start": 553.333,
+   "end": 663.297,
+   "label": "해석",
+   "heading": "문장 나누기 시연",
+   "text": "Despite framing the estate tax as an abusive measure targeted at small business owners and family farms, proponents of terminating the estate tax are attempting to shelter the assets of extremely wealthy constituents.",
+   "marks": [
+    {
+     "t": 555.444,
+     "kind": "circle",
+     "from": 0,
+     "to": 0,
+     "color": "blue"
+    },
+    {
+     "t": 562.556,
+     "kind": "underline",
+     "from": 1,
+     "to": 1,
+     "color": "blue"
+    },
+    {
+     "t": 573.111,
+     "kind": "slash",
+     "after": 4
+    },
+    {
+     "t": 573.444,
+     "kind": "label",
+     "at": 5,
+     "text": "전치사",
+     "until": 643.37
+    },
+    {
+     "t": 577.667,
+     "kind": "underline",
+     "from": 9,
+     "to": 9
+    },
+    {
+     "t": 585.778,
+     "kind": "slash",
+     "after": 8
+    },
+    {
+     "t": 592.444,
+     "kind": "highlight",
+     "from": 9,
+     "to": 13,
+     "until": 611.889
+    },
+    {
+     "t": 614.667,
+     "kind": "slash",
+     "after": 16
+    },
+    {
+     "t": 617.814,
+     "kind": "underline",
+     "from": 18,
+     "to": 18,
+     "color": "blue"
+    },
+    {
+     "t": 621.926,
+     "kind": "label",
+     "at": 17,
+     "text": "S",
+     "until": 643.37
+    },
+    {
+     "t": 623.259,
+     "kind": "label",
+     "at": 23,
+     "text": "V",
+     "until": 643.37
+    },
+    {
+     "t": 625.481,
+     "kind": "slash",
+     "after": 22
+    },
+    {
+     "t": 628.222,
+     "kind": "underline",
+     "from": 24,
+     "to": 24,
+     "color": "blue"
+    },
+    {
+     "t": 633.0,
+     "kind": "underline",
+     "from": 25,
+     "to": 25,
+     "color": "blue"
+    },
+    {
+     "t": 644.037,
+     "kind": "label",
+     "at": 0,
+     "text": "1",
+     "color": "blue"
+    },
+    {
+     "t": 644.259,
+     "kind": "label",
+     "at": 5,
+     "text": "2",
+     "color": "blue"
+    },
+    {
+     "t": 645.37,
+     "kind": "label",
+     "at": 9,
+     "text": "3",
+     "color": "blue"
+    },
+    {
+     "t": 645.926,
+     "kind": "label",
+     "at": 17,
+     "text": "4",
+     "color": "blue"
+    },
+    {
+     "t": 646.408,
+     "kind": "label",
+     "at": 23,
+     "text": "5",
+     "color": "blue"
+    },
+    {
+     "t": 556.111,
+     "until": 561.222,
+     "kind": "label",
+     "at": 0,
+     "text": "전치사",
+     "color": "blue"
+    },
+    {
+     "t": 563.333,
+     "kind": "noslash",
+     "after": 0,
+     "markAt": 565.222
+    },
+    {
+     "t": 568.0,
+     "until": 571.222,
+     "kind": "highlight",
+     "from": 0,
+     "to": 1
+    },
+    {
+     "t": 583.444,
+     "kind": "underline",
+     "from": 8,
+     "to": 8,
+     "color": "blue"
+    },
+    {
+     "t": 584.667,
+     "until": 590.556,
+     "kind": "label",
+     "at": 8,
+     "text": "명사",
+     "color": "blue"
+    },
+    {
+     "t": 589.0,
+     "kind": "noslash",
+     "after": 9,
+     "markAt": 593.556
+    },
+    {
+     "t": 612.333,
+     "until": 616.074,
+     "kind": "circle",
+     "from": 16,
+     "to": 16
+    },
+    {
+     "t": 619.037,
+     "kind": "underline",
+     "from": 19,
+     "to": 19,
+     "color": "blue"
+    },
+    {
+     "t": 628.333,
+     "kind": "noslash",
+     "after": 23,
+     "markAt": 629.667
+    },
+    {
+     "t": 633.111,
+     "kind": "noslash",
+     "after": 24,
+     "markAt": 635.556
+    },
+    {
+     "t": 649.741,
+     "until": 650.408,
+     "kind": "highlight",
+     "from": 0,
+     "to": 4
+    },
+    {
+     "t": 650.408,
+     "until": 651.297,
+     "kind": "highlight",
+     "from": 5,
+     "to": 8
+    },
+    {
+     "t": 651.341,
+     "until": 651.963,
+     "kind": "highlight",
+     "from": 9,
+     "to": 16
+    },
+    {
+     "t": 652.03,
+     "until": 652.741,
+     "kind": "highlight",
+     "from": 17,
+     "to": 22
+    },
+    {
+     "t": 652.83,
+     "until": 653.963,
+     "kind": "highlight",
+     "from": 23,
+     "to": 32
+    },
+    {
+     "t": 655.852,
+     "until": 660.408,
+     "kind": "highlight",
+     "from": 23,
+     "to": 32
+    },
+    {
+     "t": 657.852,
+     "until": 660.408,
+     "kind": "circle",
+     "from": 25,
+     "to": 25
+    }
+   ],
+   "notes": [
+    {
+     "t": 559.222,
+     "text": "문장 맨 앞 전치사는 안 끊어도 OK"
+    },
+    {
+     "t": 568.0,
+     "text": "framing: 전치사 뒤 ing → 안 끊기"
+    },
+    {
+     "t": 573.111,
+     "text": "as = 전치사 → 앞에서 /"
+    },
+    {
+     "t": 584.667,
+     "text": "measure(명사) 뒤 p.p. → /"
+    },
+    {
+     "t": 612.333,
+     "text": "콤마(문장 부호) → /"
+    },
+    {
+     "t": 624.37,
+     "text": "주어가 길어서 동사 앞 /"
+    },
+    {
+     "t": 646.741,
+     "text": "5개의 덩어리로 나눠 해석",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "type": "list",
+   "start": 663.297,
+   "end": 687.481,
+   "label": "해석",
+   "heading": "해석 패턴을 의식하기",
+   "items": [
+    {
+     "t": 674.703,
+     "text": "전치사 + ing",
+     "sub": "어떻게 해석할까?",
+     "badge": "1"
+    },
+    {
+     "t": 677.703,
+     "text": "명사 + 접속사절",
+     "badge": "2"
+    },
+    {
+     "t": 680.148,
+     "text": "명사 + p.p.(과거분사)",
+     "badge": "3"
+    },
+    {
+     "t": 682.481,
+     "text": "의식하면 해석의 틀이 빠르게 잡혀요",
+     "badge": "→",
+     "accent": true
+    }
+   ]
+  },
+  {
+   "type": "quote",
+   "start": 687.481,
+   "end": 716.889,
+   "label": "해석",
+   "lines": [
+    "나오는 패턴은 계속 나온다",
+    "2주면 단어만 알면 해석 가능",
+    "패턴 단권화 노트 만들기"
+   ],
+   "marks": [
+    "2주",
+    "패턴 단권화 노트"
+   ],
+   "markAt": 689.037
+  },
+  {
+   "type": "passage",
+   "start": 716.889,
+   "end": 764.814,
+   "label": "해석",
+   "heading": "덩어리 1",
+   "text": "Despite framing the estate tax / as an abusive measure / targeted at small business owners and family farms, / proponents of terminating the estate tax / are attempting to shelter the assets of extremely wealthy constituents.",
+   "marks": [
+    {
+     "t": 720.556,
+     "kind": "highlight",
+     "from": 0,
+     "to": 4
+    },
+    {
+     "t": 746.889,
+     "until": 749.592,
+     "kind": "underline",
+     "from": 1,
+     "to": 1,
+     "color": "red"
+    }
+   ],
+   "notes": [
+    {
+     "t": 726.186,
+     "text": "덩어리 마지막 단어에서 앞으로"
+    },
+    {
+     "t": 731.333,
+     "text": "패턴: 전치사 + ing → ~하는 것 + 전치사"
+    },
+    {
+     "t": 742.852,
+     "text": "Despite ~에도 불구하고 · frame 규정짓다 · estate tax 재산세"
+    },
+    {
+     "t": 756.186,
+     "text": "재산세를 규정 지음에도 불구하고",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "type": "passage",
+   "start": 764.814,
+   "end": 810.703,
+   "label": "해석",
+   "heading": "덩어리 2",
+   "text": "Despite framing the estate tax / as an abusive measure / targeted at small business owners and family farms, / proponents of terminating the estate tax / are attempting to shelter the assets of extremely wealthy constituents.",
+   "marks": [
+    {
+     "t": 765.014,
+     "kind": "highlight",
+     "from": 6,
+     "to": 9
+    }
+   ],
+   "notes": [
+    {
+     "t": 766.703,
+     "text": "앞 덩어리와 의미를 계속 연결"
+    },
+    {
+     "t": 780.592,
+     "text": "as ~로서 · abusive measure 남용적인 조치"
+    },
+    {
+     "t": 789.037,
+     "text": "남용적인 조치로서",
+     "color": "red"
+    },
+    {
+     "t": 796.926,
+     "text": "→ 재산세가 안 좋은 거구나!"
+    }
+   ]
+  },
+  {
+   "type": "passage",
+   "start": 810.703,
+   "end": 850.592,
+   "label": "해석",
+   "heading": "덩어리 3",
+   "text": "Despite framing the estate tax / as an abusive measure / targeted at small business owners and family farms, / proponents of terminating the estate tax / are attempting to shelter the assets of extremely wealthy constituents.",
+   "marks": [
+    {
+     "t": 810.903,
+     "kind": "highlight",
+     "from": 11,
+     "to": 18
+    },
+    {
+     "t": 817.148,
+     "until": 821.148,
+     "kind": "underline",
+     "from": 9,
+     "to": 9,
+     "color": "blue"
+    },
+    {
+     "t": 819.37,
+     "until": 821.148,
+     "kind": "underline",
+     "from": 11,
+     "to": 11,
+     "color": "red"
+    }
+   ],
+   "notes": [
+    {
+     "t": 813.186,
+     "text": "패턴: 명사 + p.p. → ~된 (명사)"
+    },
+    {
+     "t": 821.259,
+     "text": "target 목표로 하다 · small business owners 소상공인 · family farms 가족 경영 농장"
+    },
+    {
+     "t": 829.111,
+     "text": "가족 경영 농장과 소상공인에게 목표가 된",
+     "color": "red"
+    },
+    {
+     "t": 841.481,
+     "text": "→ 재산세는 작은 사람들에게 안 좋다"
+    }
+   ]
+  },
+  {
+   "type": "passage",
+   "start": 850.592,
+   "end": 873.186,
+   "label": "해석",
+   "heading": "덩어리 4",
+   "text": "Despite framing the estate tax / as an abusive measure / targeted at small business owners and family farms, / proponents of terminating the estate tax / are attempting to shelter the assets of extremely wealthy constituents.",
+   "marks": [
+    {
+     "t": 850.792,
+     "kind": "highlight",
+     "from": 20,
+     "to": 25
+    }
+   ],
+   "notes": [
+    {
+     "t": 853.074,
+     "text": "패턴: 전치사 + ing (덩어리 1과 같음)"
+    },
+    {
+     "t": 861.556,
+     "text": "proponent 지지자 · terminate 종결시키다"
+    },
+    {
+     "t": 867.703,
+     "text": "재산세를 종결시키는 것의 지지자들은",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "type": "passage",
+   "start": 873.186,
+   "end": 916.297,
+   "label": "해석",
+   "heading": "덩어리 5",
+   "text": "Despite framing the estate tax / as an abusive measure / targeted at small business owners and family farms, / proponents of terminating the estate tax / are attempting to shelter the assets of extremely wealthy constituents.",
+   "marks": [
+    {
+     "t": 873.3860000000001,
+     "kind": "highlight",
+     "from": 27,
+     "to": 36
+    }
+   ],
+   "notes": [
+    {
+     "t": 878.148,
+     "text": "패턴: 동사 + to부정사 → ~하려고 ~하다"
+    },
+    {
+     "t": 883.222,
+     "text": "attempt 시도하다 · shelter 보호하다 · assets 자산 · wealthy 부유한 · constituent 주민"
+    },
+    {
+     "t": 887.444,
+     "text": "극도로 부유한 주민들의 자산을 보호하려고 시도하는 중이다",
+     "color": "red"
+    },
+    {
+     "t": 907.63,
+     "text": "→ 재산세가 없어지면 부자가 이득!"
+    }
+   ]
+  },
+  {
+   "type": "quote",
+   "start": 916.297,
+   "end": 931.889,
+   "label": "해석",
+   "lines": [
+    "1. 해석하기 쉬운 덩어리로 나누기",
+    "2. 덩어리 속 해석 패턴 알기"
+   ],
+   "marks": [
+    "덩어리로 나누기",
+    "해석 패턴"
+   ],
+   "markAt": 926.778
+  },
+  {
+   "type": "stat",
+   "start": 931.889,
+   "end": 954.0,
+   "label": "해석",
+   "value": "1–1.5",
+   "unit": "시간",
+   "caption": "해석 연습 시간 (최저가 급한 고3은 2시간까지)"
+  },
+  {
+   "type": "plan",
+   "start": 954.0,
+   "end": 965.0,
+   "label": "",
+   "insert": 11.0,
+   "heading": "수능 D-17 압축 루틴 ① 단어 · 문법",
+   "badge": "📸 캡처해서 따라하세요",
+   "rows": [
+    {
+     "t": 954.6,
+     "tag": "단어",
+     "when": "D-17",
+     "what": "아는 단어 / 모르는 단어 분류",
+     "sub": "1~2000번 뜻을 가리고, 2초 안에 뜻이 떠오르면 지우기"
+    },
+    {
+     "t": 955.8,
+     "tag": "단어",
+     "when": "D-16 ~ D-8",
+     "what": "모르는 단어 중심으로 암기",
+     "sub": "남은 단어만 아침·밤 2번씩 읽기 (영단어 → 발음 → 뜻)"
+    },
+    {
+     "t": 957.0,
+     "tag": "단어",
+     "when": "D-7 ~ D-2",
+     "what": "전체 단어 매일 2번씩 훑기",
+     "sub": "지운 단어까지 포함 · 까먹은 단어는 다시 표시해서 암기"
+    },
+    {
+     "t": 958.2,
+     "tag": "문법",
+     "when": "D-17 ~ D-15",
+     "what": "문장 해석 강의 하루 2강",
+     "sub": "EBS 정승익의 6시간 안에 끝내는 문장 해석 (총 6강)"
+    }
+   ]
+  },
+  {
+   "type": "plan",
+   "start": 965.0,
+   "end": 976.0,
+   "label": "",
+   "insert": 11.0,
+   "heading": "수능 D-17 압축 루틴 ② 해석 · D-1",
+   "badge": "📸 캡처해서 따라하세요",
+   "rows": [
+    {
+     "t": 965.6,
+     "tag": "해석",
+     "when": "D-14 ~ D-5",
+     "what": "문장 나누기 + 해석 패턴 연습",
+     "sub": "하루 1.5~2시간 · S/V 표시, 전치사 앞, 명사 뒤 준동사 앞, 접속사절 괄호, 문장 부호"
+    },
+    {
+     "t": 966.8,
+     "tag": "해석",
+     "when": "매일",
+     "what": "해석 패턴 노트 만들기",
+     "sub": "새로 본 해석 패턴은 바로 노트에 정리하고 반복해서 보기"
+    },
+    {
+     "t": 968.0,
+     "tag": "해석",
+     "when": "D-4 ~ D-2",
+     "what": "기출 지문에 적용해보기",
+     "sub": "실제 수능 기출 문장으로 끊고 → 덩어리 순서대로 해석"
+    },
+    {
+     "t": 969.2,
+     "when": "D-1",
+     "what": "새로운 건 하지 않기",
+     "sub": "패턴 노트 훑기 + 남은 단어 한 번 읽기",
+     "accent": true
+    }
+   ]
+  },
+  {
+   "type": "title",
+   "start": 976.0,
+   "end": 984.445,
+   "kicker": "다음 영상",
+   "title": "듣기 · 해석 · 독해 연습법",
+   "sub": "구독과 좋아요 부탁드려요",
+   "subAt": 981.26
+  }
+ ],
+ "chapters": [
+  {
+   "title": "01 단어",
+   "start": 45.63
+  },
+  {
+   "title": "02 문법",
+   "start": 299.481
+  },
+  {
+   "title": "03 해석",
+   "start": 378.037
+  }
+ ],
+ "total": 984.445
+}
