@@ -19,6 +19,7 @@ export type GrEl =
   | {s: number; e?: number; k: 'follow'; y: number; tap: number; avatar: string; name: string; sub: string}
   | {s: number; e?: number; k: 'point'; x: number; y: number; label?: string; v?: 'arrow' | 'curve' | 'ring' | 'tap' | 'line'}
   | {s: number; e?: number; k: 'igcard'; y: number; avatar: string; name: string; bio: string; stats: [string, string][]}
+  | {s: number; e?: number; k: 'hlcard'; y: number; chunks: {s: number; d: number; text: string; gloss: string}[]}
   | {s: number; e?: number; k: 'emoji'; x: number; y: number; size?: number; name: string; rot?: number}
   | {s: number; e?: number; k: 'tick'; x: number; y: number; size: number; type: 'x' | 'check'; c?: C};
 export type GrProps = {theme?: GrTheme; top: string; step?: string; head: string; heads?: {s: number; step?: string; head: string}[]; audio?: string; zooms?: {s: number; e: number; z: number; x: number; y: number}[]; els: GrEl[]; lines: {s: number; e: number; text: string}[]};
@@ -170,6 +171,21 @@ export const Gr: React.FC<GrProps> = ({theme = DEF, top, step: step0, head: head
           return <svg key={i} width={340} height={130} viewBox="0 0 340 130" style={{position: 'absolute', left: e.x + b + (1 - Math.min(1, k)) * 300, top: e.y - 65, opacity: o, overflow: 'visible'}}>
             <path d="M4 65 L100 4 L100 40 L336 40 L336 90 L100 90 L100 126 Z" fill="#FFE600" stroke="#111" strokeWidth={9} strokeLinejoin="round" />
           </svg>;
+        }
+        if (e.k === 'hlcard') {
+          // sentence card: highlighter sweep per chunk paced to the narration, gloss under each chunk
+          const HLC = ['rgba(255,226,0,0.55)', 'rgba(120,200,255,0.55)', 'rgba(255,150,190,0.5)', 'rgba(140,230,150,0.55)'];
+          return <div key={i} style={{position: 'absolute', top: e.y, left: 60, right: 60, background: '#fff', border: '3px solid #DDE2EC', borderRadius: 24, padding: '40px 36px 30px',
+            display: 'flex', flexWrap: 'wrap', columnGap: 18, rowGap: 26, opacity: o, transform: `translateY(${(1 - Math.min(1, k)) * 30}px)`}}>
+            {e.chunks.map((c, j) => {
+              const sw = Math.max(0, Math.min(1, (t - c.s) / c.d)), gs = c.s + c.d * 0.6, kg = pop(gs);
+              return <div key={j} style={{display: 'flex', flexDirection: 'column', alignItems: 'flex-start'}}>
+                <span style={{fontFamily: 'Georgia, "Times New Roman", serif', fontSize: 54, color: '#111', lineHeight: 1.35, padding: '0 6px', borderRadius: 6,
+                  backgroundImage: `linear-gradient(${HLC[j % 4]}, ${HLC[j % 4]})`, backgroundRepeat: 'no-repeat', backgroundSize: `${sw * 100}% 72%`, backgroundPosition: '0 85%'}}>{c.text}</span>
+                <span style={{marginTop: 8, marginLeft: 4, fontWeight: 800, fontSize: 34, color: BLUE, opacity: t >= gs ? Math.min(1, kg * 1.4) : 0, transform: `translateY(${(1 - kg) * 10}px)`}}>{c.gloss}</span>
+              </div>;
+            })}
+          </div>;
         }
         if (e.k === 'emoji') {
           const z = e.size ?? 140, bob = Math.sin((t - e.s) * 3) * 6;

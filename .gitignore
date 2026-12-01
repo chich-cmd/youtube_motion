@@ -108,3 +108,5 @@ motion/public/rp9*.mp4
 /motion/public/nouve_profile.jpg
 /rp11/src/
 /motion/public/rp11_sample.m4a
+/rp11/*.wav
+/motion/public/rp11_voice.m4a

@@ -33,6 +33,7 @@ import {Mg, MgScene} from './tip/Mg';
 import {Mg2} from './tip/Mg2';
 import {Gr, GrEl, GrTheme} from './tip/Gr';
 import rp10 from './tip/rp10.json';
+import rp11 from './tip/rp11.json';
 import rp9 from './tip/rp9.json';
 import rp9r from './tip/rp9r.json';
 import rp9vo from './tip/rp9vo.json';
@@ -176,7 +177,6 @@ export const RemotionRoot: React.FC = () => (
       <Composition key={id} id={`Hl${id}`} component={Hl} fps={30} width={1080} height={1920} durationInFrames={150}
         defaultProps={{look: 'A', top: '문법 없이 해석\n{한 방에 뚫는 법}', label, chunks: ch.map(([text, gloss], i) => ({s: 0.2 + i * 0.9, d: 0.8, text, gloss})) as HlChunk[],
           emojis: id === 'P1' ? [{s: 3.4, name: 'bulb', x: 940, y: 860}] : id === 'P2' ? [{s: 3.4, name: 'bulb', x: 940, y: 1000}] : [{s: 2.6, name: 'bulb', x: 940, y: 860}],
-          focus: id === 'P1' ? [{s: 1.0, e: 9, i: 1}] : id === 'P3' ? [{s: 1.0, e: 9, i: 2}] : [],
           lines: [{s: 0, e: 5, text: cap}]}} />)}
     <Composition id="GrE1" component={Gr} fps={30} width={1080} height={1920} durationInFrames={150}
       defaultProps={{zooms: [{s: 1.6, e: 9, z: 1.1, x: 540, y: 900}], top: '문법 없이 해석\n{한 방에 뚫는 법}', head: '', lines: [{s: 0, e: 5, text: '쌤이 문법 없이 해석 {한 방에} 뚫는 법'}],
@@ -206,6 +206,8 @@ export const RemotionRoot: React.FC = () => (
       defaultProps={{top: '예비고1 고등학생 때\n{1등급 맞는 영어 공부법}', head: '앞으로 올라올 {꿀팁}', lines: [{s: 0, e: 3, text: '준비하고 싶으면 쌤 {팔로우해!}'}],
         els: [{s: 0, k: 'text', x: 0, y: 520, text: '고등영어 준비는', size: 72, center: true}, {s: 0, k: 'follow', y: 660, tap: 9, avatar: 'nouve_avatar.png', name: 'nou.ve', sub: '누보영어 · 고등영어 꿀팁'},
           {s: 0.2, k: 'point', x: 560, y: 1560, v}] as GrEl[]}} />)}
+    <Composition id="Rp11Reel" component={Gr} fps={30} width={1080} height={1920} durationInFrames={Math.round(rp11.total * 30)}
+      defaultProps={{top: '문법 없이 해석\n{한 방에 뚫는 법}', head: '', heads: rp11.heads, audio: 'rp11_voice.m4a', els: rp11.els as GrEl[], zooms: rp11.zooms, lines: rp11.lines}} />
     <Composition id="Rp10Reel" component={Gr} fps={30} width={1080} height={1920} durationInFrames={Math.round(rp10.total * 30)}
       defaultProps={{top: '예비고1 고등학생 때\n{1등급 맞는 영어 공부법}', head: '', heads: rp10.heads, audio: 'rp10_voice.m4a', els: rp10.els as GrEl[], lines: rp10.lines}} />
     <Composition id="Gr1" component={Gr} fps={30} width={1080} height={1920} durationInFrames={150}
