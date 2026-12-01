@@ -12,6 +12,9 @@ W = [w for w in W if w[2]]
 def at(sub, clip, k=0):
     c = [w[0] for w in W if w[3] == clip and sub in w[2]]
     return round(c[k], 2)
+def ex(word, clip, k=0):   # exact word match (punctuation stripped)
+    c = [w[0] for w in W if w[3] == clip and w[2].strip(',.?!') == word]
+    return round(c[k], 2)
 def st(clip): return [w[0] for w in W if w[3] == clip][0]
 # ---- captions: teacher's own line breaks, aligned to word times by character matching; ' /' = stacked lines
 import difflib
@@ -53,15 +56,19 @@ add(s=at('뒤에랑', 'v2'), e=EX1, k='text', x=0, y=440, text='뒤에랑 {이�
 add(s=at('하는구나', 'v2'), e=EX1, k='circle', x=205, y=800, r=150, text='~하는\n구나', c='blue')
 add(s=at('건데', 'v2'), e=EX1, k='circle', x=540, y=800, r=150, text='~할\n건데', c='blue')
 add(s=at('하는데', 'v2'), e=EX1, k='circle', x=875, y=800, r=150, text='~하는데', c='blue')
+# emphasis on the first chunk while explaining 'take the chunk as it is'
+add(s=at('저', 'v3'), e=at('새로운', 'v3') - 0.1, k='focus', y=520, text='To learn a new language,', sub='이 덩어리 통째로!',
+    rows=[{'s': at('덩어리를', 'v3'), 'mark': 'x', 'text': '문법 (부사? 명사?)'}, {'s': at('받아들이라는', 'v3'), 'mark': 'o', 'text': '덩어리 내용 그대로 이해'}])
+Z.append({'s': at('저', 'v3'), 'e': at('새로운', 'v3') - 0.3, 'z': 1.04, 'x': 540, 'y': 800})
 # example 1
 ch = lambda a, b, text, gloss: {'s': a, 'd': round(max(0.5, min(1.6, b - a - 0.1)), 2), 'text': text, 'gloss': gloss}
-a1, a2, a3, a4 = at('새로운', 'v3'), at('아', 'v3'), at('영화를', 'v3'), at('자막', 'v3')
+a1, a2, a3, a4 = at('새로운', 'v3'), ex('아', 'v3'), at('영화를', 'v3'), at('자막', 'v3')
 add(s=EX1, e=v4, k='hlcard', y=430, chunks=[ch(a1, a2, 'To learn a new language,', '새로운 언어를 배울 건데…'), ch(a2, a3, 'I decided', '아, 결심했다고'),
     ch(a3, a4, 'to watch movies', '영화를 보기로'), ch(a4, a4 + 1.0, 'without subtitles.', '자막 없이')])
 add(s=at('이해가', 'v3'), e=at('문법대로', 'v3'), k='emoji', name='bulb', x=540, y=880, size=150)
 add(s=at('문법대로', 'v3'), e=v4, k='text', x=0, y=900, text='뚝뚝 끊지 말고\n{이어지는 느낌}으로', size=76, center=True)
 # example 2
-b1, b2, b3, b4 = at('강을', 'v4'), at('매일', 'v4'), at('아', 'v4'), at('favorite', 'v4')
+b1, b2, b3, b4 = at('강을', 'v4'), at('매일', 'v4'), ex('아', 'v4'), at('favorite', 'v4')
 add(s=at('자', 'v4'), e=v6, k='hlcard', y=430, chunks=[ch(b1, b2, 'Walking along the river', '강을 따라 걷는데…'), ch(b2, b3, 'every morning,', '매일 아침'),
     ch(b3, b4, 'she enjoys listening', '아, 그녀는 듣는 거 좋아한다고'), ch(b4, b4 + 1.2, 'to her favorite music.', '좋아하는 음악을')])
 add(s=at('이해가', 'v4'), e=v6, k='emoji', name='bulb', x=540, y=1010, size=150)
@@ -71,7 +78,7 @@ add(s=at('답변하듯이', 'v6'), e=EX3, k='text', x=0, y=440, text='앞말에 
 add(s=at('하는', 'v6'), e=EX3, k='circle', x=290, y=800, r=170, text='아~\n하는 걸', c='red')
 add(s=at('한다고', 'v6'), e=EX3, k='circle', x=790, y=800, r=170, text='아~\n한다고', c='red', spot=[at('한다고', 'v6'), EX3 - 0.3])
 # example 3
-c1, c2, c3 = at('많은', 'v6'), at('어렵다고', 'v6'), at('아,', 'v6', 2)
+c1, c2, c3 = at('많은', 'v6'), at('어렵다고', 'v6'), ex('아', 'v6', 2)
 add(s=EX3, e=v7, k='hlcard', y=430, chunks=[ch(c1, c2, 'Many students', '많은 학생들이'), ch(c2, c3, 'find it difficult', '어렵다고 생각하는데'),
     ch(c3, c3 + 1.6, 'to understand long sentences.', '아, 긴 문장 이해하는 거를')])
 # summary
@@ -90,6 +97,7 @@ for e in E:
     if e['k'] == 'hlcard': ev += [['swipe', c['s']] for c in e['chunks']]
     elif e['k'] == 'tick': ev.append(['tick', e['s']])
     elif e['k'] == 'emoji': ev.append(['ding', e['s']])
+    elif e['k'] == 'focus': ev += [['whoosh', e['s'] - 0.1], ['swipe', e['s'] + 0.25]] + [['tick' if r['mark'] == 'x' else 'pop', r['s']] for r in e['rows']]
     elif e['k'] in ('circle', 'text'): ev.append(['pop', e['s']])
     elif e['k'] == 'follow': ev += [['pop', e['s']], ['tick', e['tap']]]
 json.dump(sorted(ev, key=lambda x: x[1]), open('sfx.json', 'w'))

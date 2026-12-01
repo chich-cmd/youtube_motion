@@ -20,6 +20,7 @@ export type GrEl =
   | {s: number; e?: number; k: 'point'; x: number; y: number; label?: string; v?: 'arrow' | 'curve' | 'ring' | 'tap' | 'line'}
   | {s: number; e?: number; k: 'igcard'; y: number; avatar: string; name: string; bio: string; stats: [string, string][]}
   | {s: number; e?: number; k: 'hlcard'; y: number; chunks: {s: number; d: number; text: string; gloss: string}[]}
+  | {s: number; e?: number; k: 'focus'; y: number; text: string; sub?: string; rows: {s: number; mark: 'x' | 'o'; text: string}[]}
   | {s: number; e?: number; k: 'emoji'; x: number; y: number; size?: number; name: string; rot?: number}
   | {s: number; e?: number; k: 'tick'; x: number; y: number; size: number; type: 'x' | 'check'; c?: C};
 export type GrProps = {theme?: GrTheme; top: string; step?: string; head: string; heads?: {s: number; step?: string; head: string}[]; audio?: string; zooms?: {s: number; e: number; z: number; x: number; y: number}[]; els: GrEl[]; lines: {s: number; e: number; text: string}[]};
@@ -171,6 +172,28 @@ export const Gr: React.FC<GrProps> = ({theme = DEF, top, step: step0, head: head
           return <svg key={i} width={340} height={130} viewBox="0 0 340 130" style={{position: 'absolute', left: e.x + b + (1 - Math.min(1, k)) * 300, top: e.y - 65, opacity: o, overflow: 'visible'}}>
             <path d="M4 65 L100 4 L100 40 L336 40 L336 90 L100 90 L100 126 Z" fill="#FFE600" stroke="#111" strokeWidth={9} strokeLinejoin="round" />
           </svg>;
+        }
+        if (e.k === 'focus') {
+          // emphasis: dim everything, show one chunk big with a highlighter sweep, then symbol rows (✕ / ○)
+          const sw = Math.max(0, Math.min(1, (t - e.s - 0.25) / 0.7));
+          const fade = e.e !== undefined ? Math.min(1, (e.e - t) / 0.25) : 1;
+          return <div key={i} style={{position: 'absolute', left: 50, right: 50, top: e.y, zIndex: 15, background: '#fff', borderRadius: 30, padding: '46px 40px 48px',
+            boxShadow: `0 0 0 3000px rgba(10,14,30,${0.6 * Math.min(1, k) * fade})`, opacity: Math.min(1, k * 1.4) * fade, transform: `scale(${0.85 + 0.15 * Math.min(1, k)})`, textAlign: 'center'}}>
+            {e.sub ? <div style={{fontWeight: 900, fontSize: 40, color: BLUE, marginBottom: 18}}>{e.sub}</div> : null}
+            <span style={{fontFamily: 'Georgia, "Times New Roman", serif', fontSize: 80, color: '#111', padding: '0 12px', borderRadius: 8,
+              backgroundImage: 'linear-gradient(rgba(255,226,0,0.6), rgba(255,226,0,0.6))', backgroundRepeat: 'no-repeat', backgroundSize: `${sw * 100}% 74%`, backgroundPosition: '0 85%'}}>{e.text}</span>
+            <div style={{marginTop: 46, display: 'flex', flexDirection: 'column', gap: 22, alignItems: 'center'}}>
+              {e.rows.filter((r) => t >= r.s).map((r, j) => {
+                const kr = pop(r.s), col = r.mark === 'x' ? PAL.red.bd : BLUE;
+                return <div key={j} style={{display: 'flex', alignItems: 'center', gap: 22, fontWeight: 900, fontSize: 54, color: '#111', opacity: Math.min(1, kr * 1.4), transform: `translateY(${(1 - kr) * 14}px)`}}>
+                  <svg viewBox="0 0 100 100" width={64} height={64}>{r.mark === 'x'
+                    ? <path d="M18 18 L82 82 M82 18 L18 82" stroke={col} strokeWidth={14} strokeLinecap="round" />
+                    : <circle cx="50" cy="50" r="36" stroke={col} strokeWidth={13} fill="none" />}</svg>
+                  <span style={{textDecoration: r.mark === 'x' ? 'line-through' : 'none', textDecorationColor: col, textDecorationThickness: 6, color: r.mark === 'x' ? '#8A93A6' : '#111'}}>{r.text}</span>
+                </div>;
+              })}
+            </div>
+          </div>;
         }
         if (e.k === 'hlcard') {
           // sentence card: highlighter sweep per chunk paced to the narration, gloss under each chunk
