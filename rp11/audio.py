@@ -1,11 +1,11 @@
 """Concatenate voice clips (v5 dropped: duplicate of v6 start), shrink pauses >0.4s to 0.3s, word times on the new timeline."""
 import json, subprocess, numpy as np
 SR = 48000; tr = json.load(open('tr.json'))
-ORDER = ['v1', 'v2', 'v3', 'v4', 'v6', 'v7', 'v8', 'v9']
+ORDER = [('v1', 99), ('v2', 99), ('v3', 99), ('v4', 99), ('v6', 99), ('v7', 99), ('v8', 5.7), ('v9', 99)]   # v8 cut before '단 완전 노베이스는…'
 out, words, t0 = [], [], 0.0
-for k in ORDER:
+for k, tmax in ORDER:
     x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f'src/{k}.m4a', '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout, np.float32)
-    ws = [w for s in tr[k] for w in s['w']]
+    ws = [w for s in tr[k] for w in s['w'] if w[0] < tmax]
     segs = []
     for w in ws:
         if segs and w[0] - segs[-1][1] < 0.4: segs[-1][1] = w[1]

@@ -13,37 +13,36 @@ def at(sub, clip, k=0):
     c = [w[0] for w in W if w[3] == clip and sub in w[2]]
     return round(c[k], 2)
 def st(clip): return [w[0] for w in W if w[3] == clip][0]
-# ---- captions: sentence -> balanced chunks <= 16 chars
-KEY = ['to부정사', 'ing', '문법 없이', '한 방에', '이을 준비', '덩어리', '결심했다고', '이해가', '이어지는', '답변하듯이', '핵심은', '연결하기', '노베이스', '끊기 기준', '팔로우!']
-sents, cur = [], []
-for w in W:
-    if cur and (w[3] != cur[-1][3] or w[0] - cur[-1][1] > 0.5): sents.append(cur); cur = []
-    cur.append(w)
-    if re.search(r'[.?!]$', w[2]): sents.append(cur); cur = []
-if cur: sents.append(cur)
-txt = lambda c: re.sub(r'[.,]', '', ' '.join(x[2] for x in c)).strip()
-MAXC = 16; lines = []
-for c0 in sents:
-    chunks = [c0]
-    while any(len(txt(c)) > MAXC and len(c) > 1 for c in chunks):
-        nc = []
-        for c in chunks:
-            L = len(txt(c))
-            if L <= MAXC or len(c) < 2: nc.append(c); continue
-            i = min(range(1, len(c)), key=lambda i: abs(len(' '.join(x[2] for x in c[:i])) - L / 2)); nc += [c[:i], c[i:]]
-        chunks = nc
-    lines += chunks
+# ---- captions: teacher's own line breaks, aligned to word times by character matching; ' /' = stacked lines
+import difflib
+norm = lambda x: re.sub(r'[^0-9A-Za-z가-힣]', '', x)
+cs, ci = '', []
+for j, w in enumerate(W):
+    n = norm(w[2]); cs += n; ci += [j] * len(n)
+UL = [l.strip() for l in open('user_lines.txt') if l.strip()]
+us = ''.join(norm(l) for l in UL)
+m = {}
+for blk in difflib.SequenceMatcher(None, us, cs, autojunk=False).get_matching_blocks():
+    for q in range(blk.size): m[blk.a + q] = blk.b + q
+starts, pos = [], 0
+for l in UL:
+    q = pos
+    while q not in m and q < len(us): q += 1
+    starts.append(W[ci[m[q]]][0] if q in m else None); pos += len(norm(l))
+KEY = ['to부정사', '문법 없이', '한 방에', '이을 준비', '덩어리', '결심했다고', '이해가', '이어지는', '답변하듯이', '연결하기', '팔로우!']
 out = []
-for j, c in enumerate(lines):
-    t = txt(c).replace(' ~ ', ' ~').replace('~ ', '~')
+for j, l in enumerate(UL):
+    s0_ = starts[j]; nxt = starts[j + 1] if j + 1 < len(UL) else TOT
+    last = [w for w in W if s0_ <= w[0] < nxt]
+    e = nxt if last and nxt - last[-1][1] < 0.6 else (last[-1][1] + 0.35 if last else nxt)
+    t = re.sub(r'\s*/\s*', '\n', l)
     for k in KEY:
         if k in t: t = t.replace(k, '{' + k + '}', 1); break
-    nxt = lines[j + 1][0][0] if j + 1 < len(lines) else TOT
-    out.append({'s': round(c[0][0], 3), 'e': round(nxt if nxt - c[-1][1] < 0.6 else c[-1][1] + 0.35, 3), 'text': t})
+    out.append({'s': round(s0_, 3), 'e': round(e, 3), 'text': t})
 # ---- scenes
 v2, v3, v4, v6, v7, v8, v9 = [st(k) for k in ['v2', 'v3', 'v4', 'v6', 'v7', 'v8', 'v9']]
 heads = [{'s': 0, 'head': ''}, {'s': v2, 'step': '#맨 앞에 나올 때', 'head': ''}, {'s': v6, 'step': '#중간에 나올 때', 'head': ''},
-         {'s': v7, 'step': '#한 번에 정리', 'head': ''}, {'s': at('단', 'v8'), 'head': ''}]
+         {'s': v7, 'step': '#한 번에 정리', 'head': ''}]
 E = []; Z = []
 def add(**k): E.append(k)
 # hook: big centered title instead of captions
@@ -76,14 +75,11 @@ c1, c2, c3 = at('많은', 'v6'), at('어렵다고', 'v6'), at('아,', 'v6', 2)
 add(s=EX3, e=v7, k='hlcard', y=430, chunks=[ch(c1, c2, 'Many students', '많은 학생들이'), ch(c2, c3, 'find it difficult', '어렵다고 생각하는데'),
     ch(c3, c3 + 1.6, 'to understand long sentences.', '아, 긴 문장 이해하는 거를')])
 # summary
-add(s=at('핵심은', 'v7'), e=at('단', 'v8'), k='text', x=0, y=420, text='핵심 = {덩어리} 받아들이기', size=76, center=True)
-add(s=at('앞에', 'v7'), e=at('단', 'v8'), k='circle', x=230, y=760, r=150, text='맨 앞', c='blue')
-add(s=at('하는구나', 'v7'), e=at('단', 'v8'), k='text', x=420, y=680, text='~하는구나\n~하는데\n~할 건데', size=60, color='#2352E8')
-add(s=at('중간에', 'v7'), e=at('단', 'v8'), k='circle', x=230, y=1080, r=150, text='중간', c='red')
-add(s=at('하는걸', 'v7'), e=at('단', 'v8'), k='text', x=420, y=1020, text='아~ 하는 걸\n아~ 한다고', size=64, color='#E0473E')
-# next-video teaser
-add(s=at('노베이스는', 'v8'), e=v9, k='text', x=0, y=560, text='완전 {노베이스}라면?', size=88, center=True)
-add(s=at('끊기', 'v8'), e=v9, k='text', x=0, y=760, text='{덩어리 끊기 기준}\n다음 영상에서!', size=80, center=True)
+add(s=at('핵심은', 'v7'), e=v9, k='text', x=0, y=420, text='핵심 = {덩어리} 받아들이기', size=76, center=True)
+add(s=at('앞에', 'v7'), e=v9, k='circle', x=230, y=760, r=150, text='맨 앞', c='blue')
+add(s=at('하는구나', 'v7'), e=v9, k='text', x=420, y=680, text='~하는구나\n~하는데\n~할 건데', size=60, color='#2352E8')
+add(s=at('중간에', 'v7'), e=v9, k='circle', x=230, y=1080, r=150, text='중간', c='red')
+add(s=at('하는걸', 'v7'), e=v9, k='text', x=420, y=1020, text='아~ 하는 걸\n아~ 한다고', size=64, color='#E0473E')
 # outro
 add(s=v9, k='text', x=0, y=520, text='고등 영어 잘하고 싶으면', size=72, center=True)
 add(s=v9, k='follow', y=660, tap=at('팔로우!', 'v9'), avatar='nouve_avatar.png', name='nou.ve', sub='수능영어·고등영어·노베이스 전문')
