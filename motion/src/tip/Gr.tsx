@@ -22,7 +22,7 @@ export type GrEl =
   | {s: number; e?: number; k: 'hlcard'; y: number; chunks: {s: number; d: number; text: string; gloss: string}[]}
   | {s: number; e?: number; k: 'focus'; y: number; text: string; sub?: string; rows: {s: number; mark: 'x' | 'o' | 'arrow'; text: string}[]}
   | {s: number; e?: number; k: 'pat'; y: number; items: {s: number; text: string}[]; mean: string; ms: number}
-  | {s: number; e?: number; k: 'hltext'; y: number; size: number; lines: {s: number; d: number; text: string}[]}
+  | {s: number; e?: number; k: 'hltext'; y: number; size: number; lines: {s: number; d: number; text: string; emoji?: string; es?: number}[]}
   | {s: number; e?: number; k: 'tip'; y: number; text: string}
   | {s: number; e?: number; k: 'emoji'; x: number; y: number; size?: number; name: string; rot?: number}
   | {s: number; e?: number; k: 'tick'; x: number; y: number; size: number; type: 'x' | 'check'; c?: C};
@@ -181,8 +181,12 @@ export const Gr: React.FC<GrProps> = ({theme = DEF, top, step: step0, head: head
           return <div key={i} style={{position: 'absolute', top: e.y, left: 0, right: 0, textAlign: 'center', opacity: o, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14}}>
             {e.lines.map((ln, j) => {
               const sw = Math.max(0, Math.min(1, (t - ln.s) / ln.d));
-              return <span key={j} style={{fontFamily: DISPLAY.gothic, fontWeight: 800, fontSize: e.size, color: '#111', lineHeight: 1.15, padding: '0 10px',
-                backgroundImage: 'linear-gradient(rgba(255,226,0,0.6), rgba(255,226,0,0.6))', backgroundRepeat: 'no-repeat', backgroundSize: `${sw * 100}% 45%`, backgroundPosition: '0 88%'}}>{rows(ln.text, BLUE)}</span>;
+              const ke = ln.emoji && ln.es !== undefined && t >= ln.es ? pop(ln.es) : 0;
+              return <div key={j} style={{display: 'flex', alignItems: 'center', gap: 6}}>
+                <span style={{fontFamily: DISPLAY.gothic, fontWeight: 800, fontSize: e.size, color: '#111', lineHeight: 1.15, padding: '0 10px',
+                  backgroundImage: 'linear-gradient(rgba(255,226,0,0.6), rgba(255,226,0,0.6))', backgroundRepeat: 'no-repeat', backgroundSize: `${sw * 100}% 45%`, backgroundPosition: '0 88%'}}>{rows(ln.text, BLUE)}</span>
+                {ln.emoji ? <Img src={staticFile(`emoji/${ln.emoji}.png`)} style={{width: e.size * 1.15, height: e.size * 1.15, opacity: Math.min(1, ke * 1.5), transform: `scale(${Math.min(1.15, ke * 1.15)})`}} /> : null}
+              </div>;
             })}
           </div>;
         }

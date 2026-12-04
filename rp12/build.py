@@ -56,8 +56,7 @@ ch = lambda a, b, text, gloss: {'s': a, 'd': round(max(0.5, min(1.4, b - a - 0.1
 # hook
 # first 3s: big centered hook line
 add(s=0.0, e=at('It') - 0.05, k='hltext', y=600, size=84, lines=[{'s': 0.0, 'd': round(at('3등급도') - 0.05, 2), 'text': '이 문장 이렇게 해석하면'},
-    {'s': at('3등급도'), 'd': round(at('어렵습니다') + 0.7 - at('3등급도'), 2), 'text': '{3등급}도 어렵습니다'}])
-add(s=at('어렵습니다') + 0.75, e=at('It') - 0.05, k='emoji', name='crying', x=540, y=930, size=170)
+    {'s': at('3등급도'), 'd': round(at('어렵습니다') + 0.7 - at('3등급도'), 2), 'text': '{3등급}도 어렵습니다', 'emoji': 'crying', 'es': round(at('어렵습니다') + 0.75, 2)}])
 add(s=at('It'), e=S1, k='hlcard', y=430, chunks=[{'s': at('It'), 'd': 1.0, 'text': 'It is no wonder that ~', 'gloss': ''}])
 add(s=at('그것은'), e=S1, k='text', x=0, y=720, text='그것은 궁금하지 않다…\nthat 이하가?', size=72, center=True, color='#8A93A6')
 add(s=at('아이'), e=S1, k='tick', x=540, y=790, size=260, type='x')
@@ -106,7 +105,7 @@ for e in E:
     if e['k'] == 'hlcard': ev += [['swipe', c['s']] for c in e['chunks']]
     elif e['k'] == 'tick': ev.append(['tick', e['s']])
     elif e['k'] == 'emoji': ev.append(['pop' if e['name'] == 'crying' else 'ding', e['s']])
-    elif e['k'] == 'hltext': ev += [['swipe', ln['s']] for ln in e['lines']]
+    elif e['k'] == 'hltext': ev += [['swipe', ln['s']] for ln in e['lines']] + [['pop', ln['es']] for ln in e['lines'] if ln.get('es')]
     elif e['k'] == 'pat': ev += [['pop', it['s']] for it in e['items']] + [['ding', e['ms']]]
     elif e['k'] in ('circle', 'text'): ev.append(['pop', e['s']])
     elif e['k'] == 'follow': ev += [['pop', e['s']], ['tick', e['tap']]]
