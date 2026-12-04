@@ -225,6 +225,13 @@ export const RemotionRoot: React.FC = () => (
     {(['A', 'B', 'C'] as const).map((k) => <Composition key={k} id={`PD${k}`} component={PatDesign} fps={30} width={1080} height={1920} durationInFrames={1}
       defaultProps={{look: k, n: 1, step: '당연히', items: ['It is no wonder that', 'It is natural that', 'It goes without saying that'], mean: '당연히 ~하다',
         tip: 'wonder  동사 궁금하다 / 명사 {놀라움}', caption: '다 똑같이 {당연히} 뭐뭐하다', accent: '#2352E8', accentBg: '#E8EFFF'}} />)}
+    {([
+      ['P1', {band: '#111', t1: '#59B5FF', t2: '#FF50BF', card: '#59B5FF', cardInk: '#fff', bullet: '#FF50BF', marker: 'rgba(255,80,191,0.45)', num: '#59B5FF', tipBg: '#FFF0F9', tipBd: '#FF50BF', tipLabel: '#FF50BF', tipKey: '#E0349F'}],
+      ['P2', {band: '#111', t1: '#fff', t2: '#FF6A2B', card: '#111', cardInk: '#fff', bullet: '#FF6A2B', marker: 'rgba(255,106,43,0.45)', num: '#FF6A2B', tipBg: '#FFF2EA', tipBd: '#FF6A2B', tipLabel: '#111', tipKey: '#E5531A'}],
+      ['P3', {band: '#0B1F5C', t1: '#fff', t2: '#FF9EC7', card: '#0B1F5C', cardInk: '#fff', bullet: '#FF9EC7', marker: 'rgba(255,158,199,0.6)', num: '#0B1F5C', tipBg: '#FFF0F6', tipBd: '#FF9EC7', tipLabel: '#0B1F5C', tipKey: '#E0558F'}],
+    ] as [string, any][]).map(([id, pal]) => <Composition key={id} id={`PD${id}`} component={PatDesign} fps={30} width={1080} height={1920} durationInFrames={1}
+      defaultProps={{look: 'A', pal, n: 1, step: '당연히', items: ['It is no wonder that', 'It is natural that', 'It goes without saying that'], mean: '당연히 ~하다',
+        tip: 'wonder  동사 궁금하다 / 명사 {놀라움}', caption: '다 똑같이 {당연히} 뭐뭐하다', accent: '#2352E8', accentBg: '#E8EFFF'}} />)}
     <Composition id="Rp12Reel" component={Gr} fps={30} width={1080} height={1920} durationInFrames={Math.round(rp12.total * 30)}
       defaultProps={{top: '이렇게 해석하면\n{3등급도 안 나옵니다}', head: '', heads: rp12.heads, audio: 'rp12_voice.m4a', els: rp12.els as GrEl[], zooms: rp12.zooms, lines: rp12.lines}} />
     <Composition id="Rp11CoverDark" component={Cover} fps={30} width={1080} height={1920} durationInFrames={1}
