@@ -22,6 +22,7 @@ export type GrEl =
   | {s: number; e?: number; k: 'hlcard'; y: number; chunks: {s: number; d: number; text: string; gloss: string}[]}
   | {s: number; e?: number; k: 'focus'; y: number; text: string; sub?: string; rows: {s: number; mark: 'x' | 'o' | 'arrow'; text: string}[]}
   | {s: number; e?: number; k: 'pat'; y: number; items: {s: number; text: string}[]; mean: string; ms: number}
+  | {s: number; e?: number; k: 'tip'; y: number; text: string}
   | {s: number; e?: number; k: 'emoji'; x: number; y: number; size?: number; name: string; rot?: number}
   | {s: number; e?: number; k: 'tick'; x: number; y: number; size: number; type: 'x' | 'check'; c?: C};
 export type GrProps = {theme?: GrTheme; top: string; step?: string; head: string; heads?: {s: number; step?: string; head: string}[]; audio?: string; zooms?: {s: number; e: number; z: number; x: number; y: number}[]; els: GrEl[]; lines: {s: number; e: number; text: string}[]};
@@ -174,6 +175,13 @@ export const Gr: React.FC<GrProps> = ({theme = DEF, top, step: step0, head: head
             <path d="M4 65 L100 4 L100 40 L336 40 L336 90 L100 90 L100 126 Z" fill="#FFE600" stroke="#111" strokeWidth={9} strokeLinejoin="round" />
           </svg>;
         }
+        if (e.k === 'tip') {
+          return <div key={i} style={{position: 'absolute', top: e.y, left: 90, right: 90, opacity: o, transform: `scale(${0.9 + 0.1 * Math.min(1, k)})`,
+            background: '#fff', border: `4px solid ${BLUE}`, borderRadius: 20, padding: '20px 26px', display: 'flex', alignItems: 'center', gap: 18}}>
+            <div style={{background: BLUE, color: '#fff', fontWeight: 900, fontSize: 34, padding: '6px 18px', borderRadius: 10, flexShrink: 0}}>TIP</div>
+            <div style={{fontWeight: 800, fontSize: 40, color: '#222', lineHeight: 1.3}}>{rows(e.text, BLUE)}</div>
+          </div>;
+        }
         if (e.k === 'pat') {
           // pattern family: English openers (serif) stacked in a card, then '= meaning' pill
           const km = pop(e.ms);
@@ -184,7 +192,7 @@ export const Gr: React.FC<GrProps> = ({theme = DEF, top, step: step0, head: head
                 return <div key={j} style={{fontFamily: 'Georgia, "Times New Roman", serif', fontSize: 56, color: '#111', opacity: Math.min(1, ki * 1.4), transform: `translateX(${(1 - ki) * 40}px)`}}>{it.text}</div>;
               })}
             </div>
-            {t >= e.ms ? <div style={{marginTop: 30, textAlign: 'center', transform: `scale(${0.8 + 0.2 * Math.min(1, km)})`, opacity: Math.min(1, km * 1.4)}}>
+            {t >= e.ms ? <div style={{position: 'absolute', top: 360, left: 0, right: 0, textAlign: 'center', transform: `scale(${0.8 + 0.2 * Math.min(1, km)})`, opacity: Math.min(1, km * 1.4)}}>
               <span style={{fontWeight: 900, fontSize: 72, color: '#fff', background: BLUE, padding: '10px 40px', borderRadius: 999}}>= {e.mean}</span></div> : null}
           </div>;
         }

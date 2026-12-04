@@ -66,9 +66,9 @@ E.pop()
 add(s=at('아니라', after=16.2), e=P1, k='tick', x=290, y=760, size=230, type='x')
 add(s=at('놀라움이에요'), e=P1, k='circle', x=790, y=760, r=160, text='놀라움', c='blue')
 add(s=at('놀랄'), e=P1, k='text', x=0, y=1010, text='놀랄 일 아님 = {당연}!', size=80, center=True)
-add(s=at('놀라움이에요') + 0.4, e=P1, k='text', x=0, y=1150, text='Tip. wonder  동사 궁금하다 / 명사 {놀라움}', size=40, center=True, color='#6B7385')
+add(s=at('놀라움이에요') + 0.4, e=P1, k='tip', y=1130, text='wonder  동사 궁금하다 / 명사 {놀라움}')
 EX = at('It', after=26.2)
-add(s=P1, e=EX, k='text', x=0, y=560, text='It is no wonder that\n= {당연히} ~하다', size=88, center=True)
+add(s=P1, e=EX, k='pat', y=430, ms=at('당연히', after=23.5), mean='당연히 ~하다', items=[{'s': P1, 'text': 'It is no wonder that'}])
 add(s=EX, e=at('자매품', 0) if any('자매' in w[2] for w in W) else at('잠의'), k='hlcard', y=430, chunks=[
     ch(at('당연히', after=30.2), at('식물들은'), 'It is no wonder that', '당연히'), ch(at('식물들은'), at('햇빛'), 'plants die', '식물들은 죽는다'),
     ch(at('햇빛'), at('햇빛') + 1.0, 'without sunlight.', '햇빛 없으면')])
