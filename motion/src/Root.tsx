@@ -29,6 +29,7 @@ import {LongForm, LFMark} from './tip/LongForm';
 import {Rp9Long} from './tip/Rp9Long';
 import {Thumb} from './tip/Thumb';
 import {Hl, HlChunk} from './tip/Hl';
+import {PatDesign} from './tip/PatDesign';
 import {Mg, MgScene} from './tip/Mg';
 import {Mg2} from './tip/Mg2';
 import {Gr, GrEl, GrTheme} from './tip/Gr';
@@ -221,6 +222,9 @@ export const RemotionRoot: React.FC = () => (
       defaultProps={{top: '이렇게 해석하면\n{3등급도 안 나옵니다}', step: '#④ 흔히', head: '', lines: [{s: 0, e: 5, text: '그 반박이 바로 {필자 주장}'}],
         els: [{s: 0, k: 'pat', y: 430, ms: 0.9, mean: '흔히 ~하다', items: [{s: 0, text: 'It is often said'}, {s: 0.2, text: 'It is commonly believed'}, {s: 0.4, text: 'Many people think'}]},
           {s: 1.4, k: 'circle', x: 190, y: 1020, r: 130, text: '흔히\n~하다', c: 'gray'}, {s: 1.7, k: 'arrow', x: 340, y: 1016, w: 50}, {s: 1.9, k: 'circle', x: 540, y: 1020, r: 130, text: '근데\n사실은', c: 'red'}, {s: 2.2, k: 'arrow', x: 690, y: 1016, w: 50}, {s: 2.4, k: 'circle', x: 890, y: 1020, r: 130, text: '필자\n주장!', c: 'blue'}] as GrEl[]}} />
+    {(['A', 'B', 'C'] as const).map((k) => <Composition key={k} id={`PD${k}`} component={PatDesign} fps={30} width={1080} height={1920} durationInFrames={1}
+      defaultProps={{look: k, n: 1, step: '당연히', items: ['It is no wonder that', 'It is natural that', 'It goes without saying that'], mean: '당연히 ~하다',
+        tip: 'wonder  동사 궁금하다 / 명사 {놀라움}', caption: '다 똑같이 {당연히} 뭐뭐하다', accent: '#2352E8', accentBg: '#E8EFFF'}} />)}
     <Composition id="Rp12Reel" component={Gr} fps={30} width={1080} height={1920} durationInFrames={Math.round(rp12.total * 30)}
       defaultProps={{top: '이렇게 해석하면\n{3등급도 안 나옵니다}', head: '', heads: rp12.heads, audio: 'rp12_voice.m4a', els: rp12.els as GrEl[], zooms: rp12.zooms, lines: rp12.lines}} />
     <Composition id="Rp11CoverDark" component={Cover} fps={30} width={1080} height={1920} durationInFrames={1}
