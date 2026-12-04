@@ -37,8 +37,8 @@ for j, l in enumerate(UL):
     s0 = starts[j]; nxt = starts[j + 1] if j + 1 < len(UL) else TOT
     last = [w for w in W if s0 <= w[0] < nxt]
     e = nxt if last and nxt - last[-1][1] < 0.6 else (last[-1][1] + 0.35 if last else nxt)
-    t = l.rstrip()
-    if len(t) > 20 and ' ' in t:   # long teacher line -> two lines in the same caption box
+    t = re.sub(r'\s*/\s*', '\n', l.rstrip())
+    if '\n' not in t and len(t) > 20 and ' ' in t:   # long teacher line -> two lines in the same caption box
         sp = [i for i, c in enumerate(t) if c == ' ']
         i = min(sp, key=lambda i: abs(i - len(t) / 2)); t = t[:i] + '\n' + t[i + 1:]
     for k in KEY:
