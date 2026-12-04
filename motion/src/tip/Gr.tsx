@@ -26,12 +26,12 @@ export type GrEl =
   | {s: number; e?: number; k: 'tip'; y: number; text: string}
   | {s: number; e?: number; k: 'emoji'; x: number; y: number; size?: number; name: string; rot?: number}
   | {s: number; e?: number; k: 'tick'; x: number; y: number; size: number; type: 'x' | 'check'; c?: C};
-export type GrProps = {theme?: GrTheme; top: string; step?: string; head: string; heads?: {s: number; step?: string; head: string}[]; audio?: string; zooms?: {s: number; e: number; z: number; x: number; y: number}[]; els: GrEl[]; lines: {s: number; e: number; text: string}[]};
+export type GrProps = {theme?: GrTheme; top: string; step?: string; head: string; heads?: {s: number; step?: string; head: string}[]; audio?: string; zooms?: {s: number; e: number; z: number; x: number; y: number}[]; els: GrEl[]; lines: {s: number; e: number; text: string}[]; capTop?: number; stageY?: number; dimOld?: boolean};
 const rows = (t: string, key: string) => t.split('\n').map((r, i) => (
   <div key={i}>{r.split(/(\{[^}]+\})/).filter(Boolean).map((p, j) => p.startsWith('{') ? <span key={j} style={{color: key}}>{p.slice(1, -1)}</span> : <React.Fragment key={j}>{p}</React.Fragment>)}</div>));
 const em = (s: string) => [...s.replace(/[{}]/g, '')].reduce((a, c) => a + (/[ -~]/.test(c) ? 0.55 : 1), 0);
 
-export const Gr: React.FC<GrProps> = ({theme = DEF, top, step: step0, head: head0, heads, audio, zooms = [], els, lines}) => {
+export const Gr: React.FC<GrProps> = ({theme = DEF, top, step: step0, head: head0, heads, audio, zooms = [], els, lines, capTop = 1470, stageY = 60, dimOld = false}) => {
   const BLUE = theme.main;
   const PAL = {red: {bd: theme.sub, bg: theme.subBg, ink: theme.sub}, blue: {bd: theme.main, bg: theme.mainBg, ink: theme.main}, gray: {bd: '#9AA3B5', bg: '#F1F3F7', ink: '#4A5468'}};
   const f = useCurrentFrame();
@@ -39,6 +39,11 @@ export const Gr: React.FC<GrProps> = ({theme = DEF, top, step: step0, head: head
   const t = f / fps;
   const pop = (s: number) => spring({frame: f - Math.round(s * fps), fps, config: {damping: 15, stiffness: 170}});
   const l = lines.find((x) => t >= x.s && t < x.e);
+  // eye-flow: only the newest element stays at full strength; earlier ones step back
+  const ANCHOR = ['hlcard', 'pat', 'follow', 'focus', 'igcard', 'hltext', 'arrow'];
+  const vis = els.filter((e) => t >= e.s && (e.e === undefined || t < e.e) && !ANCHOR.includes(e.k));
+  const latest = vis.length ? Math.max(...vis.map((e) => e.s)) : 0;
+  const dimOf = (e: GrEl) => (!dimOld || ANCHOR.includes(e.k) || e.s >= latest - 0.2 || e.k === 'tick') ? 1 : 1 - 0.6 * Math.min(1, (t - latest) / 0.3);
   const hd = heads ? [...heads].reverse().find((x) => t >= x.s) : undefined;
   const step = hd ? hd.step : step0, head = hd ? hd.head : head0;
   const kh = hd ? pop(hd.s) : 1;
@@ -62,9 +67,9 @@ export const Gr: React.FC<GrProps> = ({theme = DEF, top, step: step0, head: head
         <div style={{fontWeight: 900, fontSize: Math.min(68, (step ? 700 : 940) / em(head)), color: '#111', letterSpacing: -1.5, whiteSpace: 'nowrap'}}>{rows(head, BLUE)}</div>
       </div>
       )}
-      {(() => null)()}<div style={{position: 'absolute', inset: 0, transformOrigin: `${(zooms.find((q) => t >= q.s - 0.4 && t < q.e + 0.4) ?? {x: 540}).x}px ${(zooms.find((q) => t >= q.s - 0.4 && t < q.e + 0.4) ?? {y: 900}).y}px`, transform: `translateY(60px) scale(${(() => { const q = zooms.find((z) => t >= z.s - 0.4 && t < z.e + 0.4); if (!q) return 1; const a = Math.min(1, (t - q.s + 0.4) / 0.4, (q.e + 0.4 - t) / 0.4); return 1 + (q.z - 1) * a; })()})`}}>{els.filter((e) => t >= e.s && (e.e === undefined || t < e.e)).map((e, i) => {
+      {(() => null)()}<div style={{position: 'absolute', inset: 0, transformOrigin: `${(zooms.find((q) => t >= q.s - 0.4 && t < q.e + 0.4) ?? {x: 540}).x}px ${(zooms.find((q) => t >= q.s - 0.4 && t < q.e + 0.4) ?? {y: 900}).y}px`, transform: `translateY(${stageY}px) scale(${(() => { const q = zooms.find((z) => t >= z.s - 0.4 && t < z.e + 0.4); if (!q) return 1; const a = Math.min(1, (t - q.s + 0.4) / 0.4, (q.e + 0.4 - t) / 0.4); return 1 + (q.z - 1) * a; })()})`}}>{els.filter((e) => t >= e.s && (e.e === undefined || t < e.e)).map((e, i) => {
         const k = pop(e.s);
-        const o = Math.min(1, k * 1.4);
+        const o = Math.min(1, k * 1.4) * dimOf(e);
         if (e.k === 'circle') {
           const p = PAL[e.c];
           const sa = e.spot && t >= e.spot[0] - 0.3 && t < e.spot[1] + 0.3 ? Math.min(1, (t - e.spot[0] + 0.3) / 0.3, (e.spot[1] + 0.3 - t) / 0.3) : 0;
@@ -285,7 +290,7 @@ export const Gr: React.FC<GrProps> = ({theme = DEF, top, step: step0, head: head
           })}
         </div>;
       })}</div>
-      {l ? <div style={{position: 'absolute', left: 0, right: 0, top: 1470 - (l.text.split('\n').length - 1) * 50, display: 'flex', justifyContent: 'center', zIndex: 20}}>
+      {l ? <div style={{position: 'absolute', left: 0, right: 0, top: capTop - (l.text.split('\n').length - 1) * 50, display: 'flex', justifyContent: 'center', zIndex: 20}}>
         <div style={{background: '#111', color: '#fff', fontWeight: 800, fontSize: Math.min(62, 930 / Math.max(...l.text.split('\n').map(em))), lineHeight: 1.3, textAlign: 'center', padding: '14px 34px', whiteSpace: 'nowrap', letterSpacing: -1}}>{rows(l.text, '#FFD84D')}</div></div> : null}
       <div style={{position: 'absolute', bottom: 150, left: 0, right: 0, textAlign: 'center', fontFamily: DISPLAY.gothic, fontWeight: 800, fontSize: 52, color: BLUE}}>누보영어</div>
     </AbsoluteFill>
