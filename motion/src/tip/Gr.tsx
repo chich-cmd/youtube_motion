@@ -22,6 +22,7 @@ export type GrEl =
   | {s: number; e?: number; k: 'hlcard'; y: number; chunks: {s: number; d: number; text: string; gloss: string}[]}
   | {s: number; e?: number; k: 'focus'; y: number; text: string; sub?: string; rows: {s: number; mark: 'x' | 'o' | 'arrow'; text: string}[]}
   | {s: number; e?: number; k: 'pat'; y: number; items: {s: number; text: string}[]; mean: string; ms: number}
+  | {s: number; e?: number; k: 'hltext'; y: number; size: number; lines: {s: number; d: number; text: string}[]}
   | {s: number; e?: number; k: 'tip'; y: number; text: string}
   | {s: number; e?: number; k: 'emoji'; x: number; y: number; size?: number; name: string; rot?: number}
   | {s: number; e?: number; k: 'tick'; x: number; y: number; size: number; type: 'x' | 'check'; c?: C};
@@ -174,6 +175,16 @@ export const Gr: React.FC<GrProps> = ({theme = DEF, top, step: step0, head: head
           return <svg key={i} width={340} height={130} viewBox="0 0 340 130" style={{position: 'absolute', left: e.x + b + (1 - Math.min(1, k)) * 300, top: e.y - 65, opacity: o, overflow: 'visible'}}>
             <path d="M4 65 L100 4 L100 40 L336 40 L336 90 L100 90 L100 126 Z" fill="#FFE600" stroke="#111" strokeWidth={9} strokeLinejoin="round" />
           </svg>;
+        }
+        if (e.k === 'hltext') {
+          // big centered lines, each gets a highlighter sweep paced to the narration
+          return <div key={i} style={{position: 'absolute', top: e.y, left: 0, right: 0, textAlign: 'center', opacity: o, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14}}>
+            {e.lines.map((ln, j) => {
+              const sw = Math.max(0, Math.min(1, (t - ln.s) / ln.d));
+              return <span key={j} style={{fontFamily: DISPLAY.gothic, fontWeight: 800, fontSize: e.size, color: '#111', lineHeight: 1.15, padding: '0 10px',
+                backgroundImage: 'linear-gradient(rgba(255,226,0,0.6), rgba(255,226,0,0.6))', backgroundRepeat: 'no-repeat', backgroundSize: `${sw * 100}% 45%`, backgroundPosition: '0 88%'}}>{rows(ln.text, BLUE)}</span>;
+            })}
+          </div>;
         }
         if (e.k === 'tip') {
           return <div key={i} style={{position: 'absolute', top: e.y, left: 90, right: 90, opacity: o, transform: `scale(${0.9 + 0.1 * Math.min(1, k)})`,
