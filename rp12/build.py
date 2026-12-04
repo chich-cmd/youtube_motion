@@ -44,6 +44,7 @@ for j, l in enumerate(UL):
     for k in KEY:
         if k in t: t = t.replace(k, '{' + k + '}', 1); break
     out.append({'s': round(s0, 3), 'e': round(e, 3), 'text': t})
+out = [l for l in out if l['s'] >= at('It') - 0.1]   # first 3s: big centered hook instead of caption
 # ---- scenes
 S1, S2, S3, S4 = at('첫'), at('단골'), at('번째,', 1), at('마지막')
 OUT = at('해석', after=98.7)
@@ -53,7 +54,9 @@ E = []; Z = []
 def add(**k): E.append(k)
 ch = lambda a, b, text, gloss: {'s': a, 'd': round(max(0.5, min(1.4, b - a - 0.1)), 2), 'text': text, 'gloss': gloss}
 # hook
-add(s=0.0, e=S1, k='hlcard', y=430, chunks=[{'s': at('It'), 'd': 1.0, 'text': 'It is no wonder that ~', 'gloss': ''}])
+# first 3s: big centered hook line
+add(s=0.0, e=at('It') - 0.05, k='text', x=0, y=520, text='이 문장\n이렇게 해석하면\n{3등급}도 어렵습니다', size=104, center=True)
+add(s=at('It'), e=S1, k='hlcard', y=430, chunks=[{'s': at('It'), 'd': 1.0, 'text': 'It is no wonder that ~', 'gloss': ''}])
 add(s=at('그것은'), e=S1, k='text', x=0, y=720, text='그것은 궁금하지 않다…\nthat 이하가?', size=72, center=True, color='#8A93A6')
 add(s=at('아이'), e=S1, k='tick', x=540, y=790, size=260, type='x')
 add(s=at('아이') + 0.3, e=S1, k='text', x=0, y=950, text='아이~ 안 되죠!', size=72, center=True, color='#E0473E')
