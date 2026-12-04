@@ -21,6 +21,7 @@ export type GrEl =
   | {s: number; e?: number; k: 'igcard'; y: number; avatar: string; name: string; bio: string; stats: [string, string][]}
   | {s: number; e?: number; k: 'hlcard'; y: number; chunks: {s: number; d: number; text: string; gloss: string}[]}
   | {s: number; e?: number; k: 'focus'; y: number; text: string; sub?: string; rows: {s: number; mark: 'x' | 'o' | 'arrow'; text: string}[]}
+  | {s: number; e?: number; k: 'pat'; y: number; items: {s: number; text: string}[]; mean: string; ms: number}
   | {s: number; e?: number; k: 'emoji'; x: number; y: number; size?: number; name: string; rot?: number}
   | {s: number; e?: number; k: 'tick'; x: number; y: number; size: number; type: 'x' | 'check'; c?: C};
 export type GrProps = {theme?: GrTheme; top: string; step?: string; head: string; heads?: {s: number; step?: string; head: string}[]; audio?: string; zooms?: {s: number; e: number; z: number; x: number; y: number}[]; els: GrEl[]; lines: {s: number; e: number; text: string}[]};
@@ -172,6 +173,20 @@ export const Gr: React.FC<GrProps> = ({theme = DEF, top, step: step0, head: head
           return <svg key={i} width={340} height={130} viewBox="0 0 340 130" style={{position: 'absolute', left: e.x + b + (1 - Math.min(1, k)) * 300, top: e.y - 65, opacity: o, overflow: 'visible'}}>
             <path d="M4 65 L100 4 L100 40 L336 40 L336 90 L100 90 L100 126 Z" fill="#FFE600" stroke="#111" strokeWidth={9} strokeLinejoin="round" />
           </svg>;
+        }
+        if (e.k === 'pat') {
+          // pattern family: English openers (serif) stacked in a card, then '= meaning' pill
+          const km = pop(e.ms);
+          return <div key={i} style={{position: 'absolute', top: e.y, left: 60, right: 60, opacity: o}}>
+            <div style={{background: '#fff', border: '3px solid #DDE2EC', borderRadius: 24, padding: '34px 40px', display: 'flex', flexDirection: 'column', gap: 18}}>
+              {e.items.filter((it) => t >= it.s).map((it, j) => {
+                const ki = pop(it.s);
+                return <div key={j} style={{fontFamily: 'Georgia, "Times New Roman", serif', fontSize: 56, color: '#111', opacity: Math.min(1, ki * 1.4), transform: `translateX(${(1 - ki) * 40}px)`}}>{it.text}</div>;
+              })}
+            </div>
+            {t >= e.ms ? <div style={{marginTop: 30, textAlign: 'center', transform: `scale(${0.8 + 0.2 * Math.min(1, km)})`, opacity: Math.min(1, km * 1.4)}}>
+              <span style={{fontWeight: 900, fontSize: 72, color: '#fff', background: BLUE, padding: '10px 40px', borderRadius: 999}}>= {e.mean}</span></div> : null}
+          </div>;
         }
         if (e.k === 'focus') {
           // emphasis: dim everything, show one chunk big with a highlighter sweep, then symbol rows (✕ / ○)

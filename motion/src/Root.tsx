@@ -206,6 +206,20 @@ export const RemotionRoot: React.FC = () => (
       defaultProps={{top: '예비고1 고등학생 때\n{1등급 맞는 영어 공부법}', head: '앞으로 올라올 {꿀팁}', lines: [{s: 0, e: 3, text: '준비하고 싶으면 쌤 {팔로우해!}'}],
         els: [{s: 0, k: 'text', x: 0, y: 520, text: '고등영어 준비는', size: 72, center: true}, {s: 0, k: 'follow', y: 660, tap: 9, avatar: 'nouve_avatar.png', name: 'nou.ve', sub: '누보영어 · 고등영어 꿀팁'},
           {s: 0.2, k: 'point', x: 560, y: 1560, v}] as GrEl[]}} />)}
+    <Composition id="R12S1" component={Gr} fps={30} width={1080} height={1920} durationInFrames={150}
+      defaultProps={{top: '시험 단골 도입부\n{쉽게 해석하는 법}', head: '', lines: [{s: 0, e: 5, text: '이 문장 이렇게 해석하면 {3등급}도 어렵습니다'}],
+        els: [{s: 0, k: 'card', x: 70, y: 440, w: 940, size: 56, text: 'It is no wonder that ~', marks: []},
+          {s: 0.3, k: 'text', x: 0, y: 760, text: '그것은 궁금하지 않다?', size: 80, center: true, color: '#8A93A6'},
+          {s: 0.8, k: 'tick', x: 540, y: 805, size: 220, type: 'x'},
+          {s: 1.3, k: 'text', x: 0, y: 960, text: '{당연히} ~하다!', size: 100, center: true}] as GrEl[]}} />
+    <Composition id="R12S2" component={Gr} fps={30} width={1080} height={1920} durationInFrames={150}
+      defaultProps={{top: '시험 단골 도입부\n{쉽게 해석하는 법}', step: '#① 당연히', head: '', lines: [{s: 0, e: 5, text: '다 똑같이 {당연히} ~하다'}],
+        els: [{s: 0, k: 'pat', y: 430, ms: 1.2, mean: '당연히 ~하다', items: [{s: 0, text: 'It is no wonder that'}, {s: 0.3, text: 'It is natural that'}, {s: 0.6, text: 'It goes without saying that'}]},
+          {s: 1.6, k: 'hlcard', y: 920, chunks: [{s: 1.6, d: 0.7, text: 'It is no wonder that', gloss: '당연히'}, {s: 2.3, d: 0.6, text: 'plants die', gloss: '식물들은 죽는다'}, {s: 2.9, d: 0.7, text: 'without sunlight.', gloss: '햇빛 없으면'}]}] as GrEl[]}} />
+    <Composition id="R12S3" component={Gr} fps={30} width={1080} height={1920} durationInFrames={150}
+      defaultProps={{top: '시험 단골 도입부\n{쉽게 해석하는 법}', step: '#④ 흔히', head: '', lines: [{s: 0, e: 5, text: '그 반박이 바로 {필자 주장}'}],
+        els: [{s: 0, k: 'pat', y: 430, ms: 0.9, mean: '흔히 ~하다', items: [{s: 0, text: 'It is often said'}, {s: 0.2, text: 'It is commonly believed'}, {s: 0.4, text: 'Many people think'}]},
+          {s: 1.4, k: 'circle', x: 190, y: 1020, r: 130, text: '흔히\n~하다', c: 'gray'}, {s: 1.7, k: 'arrow', x: 340, y: 1016, w: 50}, {s: 1.9, k: 'circle', x: 540, y: 1020, r: 130, text: '근데\n사실은', c: 'red'}, {s: 2.2, k: 'arrow', x: 690, y: 1016, w: 50}, {s: 2.4, k: 'circle', x: 890, y: 1020, r: 130, text: '필자\n주장!', c: 'blue'}] as GrEl[]}} />
     <Composition id="Rp11CoverDark" component={Cover} fps={30} width={1080} height={1920} durationInFrames={1}
       defaultProps={{dark: true, lines: ['문법 없이', '영어 {한글처럼}', '해석하는 법 2'], uniform: true, bg: 'cover_rp11_bg.jpg'}} />
     <Composition id="Rp11Reel" component={Gr} fps={30} width={1080} height={1920} durationInFrames={Math.round(rp11.total * 30)}
