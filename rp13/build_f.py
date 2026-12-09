@@ -10,6 +10,8 @@ W.sort(key=lambda w: w[0])
 _w = wave.open('voice_f.wav'); TOT = round(_w.getnframes() / _w.getframerate(), 3)
 def at(sub, k=0, after=0.0):
     c = [w[0] for w in W if sub in w[2] and w[0] >= after]; return round(c[k], 2)
+def ex(sub, after=0.0):
+    c = [w[0] for w in W if re.sub(r'[^가-힣A-Za-z0-9]', '', w[2]) == sub and w[0] >= after]; return round(c[0], 2)
 def end(sub, k=0, after=0.0):
     c = [w[1] for w in W if sub in w[2] and w[0] >= after]; return round(c[k], 2)
 # ---- captions
@@ -76,20 +78,20 @@ add(s=Q3, e=P0, k='bars', y=700, items=[
 # passage
 OP = at('답은')
 F = lambda n, s, e=None: {'s': s, 'e': e, 'r': SENT[n]}
-S2, S3, S4, S5 = at('두'), at('세'), at('네', after=55), at('드디어')
+S2 = ex('두', after=P0); S3 = ex('세', after=S2 + 2); S4 = ex('네', after=S3 + 2); S5 = at('드디어')
 add(s=P0, e=OP, k='psg', y=PY, w=PW, src='rp13/q21.png', crop=CROP,
     focus=[F(1, at('첫', after=21.5), S2), F(2, S2, S3), F(3, S3, S4), F(4, S4, S5), F(5, S5)],
-    hls=[{'s': at('잠', after=26), 'd': 2.6, 'r': SENT[1], 'c': MAIN, 'keep': True},
+    hls=[{'s': at('잠', after=P0), 'd': 2.6, 'r': SENT[1], 'c': MAIN, 'keep': True},
          {'s': at('페달만'), 'd': 1.6, 'r': [R(3, 503, 1145)], 'c': SUB},
-         {'s': at('잠', after=49.5), 'd': 2.4, 'r': [R(4, 786), R(5), R(6, 113, 364)], 'c': SUB},
+         {'s': at('잠', after=S3), 'd': 2.4, 'r': [R(4, 786), R(5), R(6, 113, 364)], 'c': SUB},
          {'s': at('악순환') - 0.3, 'd': 0.8, 'r': [R(9, 157, 630)], 'c': SUB},
          {'s': at('센'), 'd': 1.4, 'r': [R(10, 861, 1369)], 'c': SUB}],
     boxes=[{'s': at('밑줄', after=64), 'r': [908, LY[9][0], 1372, LY[9][1]]}, {'s': at('밑줄', after=64), 'r': [113, LY[10][0], 369, LY[10][1]]}],
     notes=[{'s': at('오케이'), 'e': S2, 'y': ly(1), 'tag': '강 · 메인', 'text': '잠 부족 → {일 못한다}'},
            {'s': at('제자리'), 'e': S3, 'y': ly(3), 'tag': '약', 'tc': '#9AA3B5', 'text': '제자리걸음 = {부정} = 재진술'},
            {'s': at('부정적이고'), 'e': S4, 'y': ly(6), 'tag': '약', 'tc': '#9AA3B5', 'text': '효율↓ 오래 일함 = {재진술}'},
-           {'s': at('똑같죠', after=60), 'e': at('이게', after=62), 'y': ly(9), 'tag': '약', 'tc': '#9AA3B5', 'text': '악순환 = {또 같은 말}'},
-           {'s': at('이게', after=62), 'e': S5, 'y': ly(9), 'text': '지루하다 = {잘 읽고 있다!}'},
+           {'s': at('똑같죠', after=S4), 'e': at('이게', after=S4), 'y': ly(9), 'tag': '약', 'tc': '#9AA3B5', 'text': '악순환 = {또 같은 말}'},
+           {'s': at('이게', after=S4), 'e': S5, 'y': ly(9), 'text': '지루하다 = {잘 읽고 있다!}'},
            {'s': at('역접', after=69), 'e': at('뒤를'), 'y': ly(10), 'tag': '역접 X', 'tc': '#E0473E', 'text': '→ 앞이랑 {같은 말}'},
            {'s': at('비효율적으로'), 'e': at('느리고'), 'y': ly(10) + 90, 'text': '= {비효율적으로 오래 일한다}'},
            {'s': at('느리고'), 'y': ly(10) + 90, 'text': '느리고 {비효율} → 답 ②'}])
