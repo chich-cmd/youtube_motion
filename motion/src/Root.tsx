@@ -237,7 +237,7 @@ export const RemotionRoot: React.FC = () => (
       defaultProps={{look: 'A', pal, n: 1, step: '당연히', items: ['It is no wonder that', 'It is natural that', 'It goes without saying that'], mean: '당연히 ~하다',
         tip: 'wonder  동사 궁금하다 / 명사 {놀라움}', caption: '다 똑같이 {당연히} 뭐뭐하다', accent: '#2352E8', accentBg: '#E8EFFF'}} />)}
     <Composition id="Rp13CoverDark" component={Cover} fps={30} width={1080} height={1920} durationInFrames={1}
-      defaultProps={{dark: true, lines: ['수능/모고 영어', '이거 모르고 읽으면', '{시간 부족}합니다'], uniform: true, fitW: 1030, bg: 'cover_rp13_bg.jpg'}} />
+      defaultProps={{dark: true, lines: ['영어 풀 때', '이거 모르면', '무조건 {시간 부족}함'], uniform: true, fitW: 1030, bg: 'cover_rp13_bg.jpg'}} />
     <Composition id="Rp12CoverDark" component={Cover} fps={30} width={1080} height={1920} durationInFrames={1}
       defaultProps={{dark: true, lines: ['It is no wonder that', '{궁금하지 않다?}', '이렇게 해석하면', '3등급도 안나옵니다'], uniform: true, bg: 'cover_rp12_bg.jpg'}} />
     <Composition id="Rp13ReelF" component={Gr} fps={30} width={1080} height={1920} durationInFrames={Math.round(rp13f.total * 30)}
