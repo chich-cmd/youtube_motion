@@ -5,7 +5,7 @@ W = []
 for k, a, bb, o in M:
     for s in TR[k]:
         for w in s['w']:
-            if a - 0.05 <= w[0] < bb - 0.05 and not (k == 'r2' and 89.9 < w[0] < 106.3): W.append([round(w[0] - a + o, 3), round(w[1] - a + o, 3), w[2].strip(), k])
+            if a - 0.05 <= w[0] < bb - 0.05 and not (k == 'r2' and (89.9 < w[0] < 106.3 or 5.7 < w[0] < 23.3)): W.append([round(w[0] - a + o, 3), round(w[1] - a + o, 3), w[2].strip(), k])
 W.sort(key=lambda w: w[0])
 _w = wave.open('voice_f.wav'); TOT = round(_w.getnframes() / _w.getframerate(), 3)
 def at(sub, k=0, after=0.0):
@@ -32,7 +32,7 @@ for l in UL:
     q = pos
     while q not in m and q < len(us): q += 1
     starts.append(W[ci[m[q]]][0]); pos += len(norm(l))
-KEY = ['딱 하나', '똑같은 힘', '역접', '메인만 강하게', '힘줘서', '힘 빼지', '재진술', '부정적', '밑줄', '2번', '4번', '뇌피셜', '부정으로', '강하게', '팔로우']
+KEY = ['초반부만', '열심히', '전환표현', '새로운 내용', '딱 하나', '똑같은 힘', '역접', '메인만 강하게', '힘줘서', '힘 빼지', '재진술', '부정적', '밑줄', '2번', '4번', '뇌피셜', '부정으로', '강하게', '팔로우']
 out = []
 for j, l in enumerate(UL):
     s0 = starts[j]; nxt = starts[j + 1] if j + 1 < len(UL) else TOT
@@ -63,11 +63,16 @@ add(s=0.0, e=HOOK_E - 0.05, k='hltext', y=620, size=72, lines=[
     {'s': at('결국'), 'd': round(at('주목') - at('결국'), 2), 'text': '결국 {단어로 찍는} 친구들 주목'}])
 # concept
 P0 = at('실전으로')
-add(s=HOOK_E, e=at('문장마다'), k='text', x=0, y=470, text='해석 다 하고도 틀리는 이유\n{딱 하나!}', size=76, center=True)
-add(s=at('문장마다'), e=P0, k='text', x=0, y=430, text='문장마다 {똑같은 힘}으로\n읽어서!', size=76, center=True)
-add(s=at('영어', after=11.5), e=P0, k='bars', y=700, items=[
-    {'s': at('영어', after=11.5), 'label': '메인', 'strong': True}, {'s': at('같은', after=12.0), 'label': '재진술'},
-    {'s': at('표현만'), 'label': '재진술'}, {'s': at('반복'), 'label': '재진술'}, {'s': at('반복') + 0.6, 'label': '역접 But', 'but': True}])
+Q2, Q3 = at('무슨'), at('영어는')
+add(s=HOOK_E, e=Q2, k='text', x=0, y=470, text='해석 다 하고도\n틀리는 이유?', size=80, center=True)
+add(s=at('열심히', after=HOOK_E), e=Q2, k='text', x=0, y=760, text='다 {열심히} 읽어서!', size=92, center=True)
+add(s=Q2, e=Q3, k='text', x=0, y=430, text='다 {힘줘서} 읽으면?', size=80, center=True)
+add(s=at('힘줘서'), e=Q3, k='bars', y=640, items=[{'s': at('모든') + 0.25 * n, 'label': f'문장{n + 1}', 'strong': True} for n in range(5)])
+add(s=at('기억이'), e=Q3, k='text', x=0, y=1060, text='전부 새 내용 → 기억 ✕', size=64, center=True, color='#E0473E')
+add(s=Q3, e=P0, k='text', x=0, y=430, text='전환표현 전까지\n= {같은 말 반복}', size=76, center=True)
+add(s=Q3, e=P0, k='bars', y=700, items=[
+    {'s': Q3, 'label': '초반부', 'strong': True}, {'s': at('같은', after=Q3), 'label': '재진술'},
+    {'s': at('표현만', after=Q3), 'label': '재진술'}, {'s': at('반복', after=Q3), 'label': '재진술'}, {'s': at('반복', after=Q3) + 0.6, 'label': '전환표현', 'but': True}])
 # passage
 OP = at('답은')
 F = lambda n, s, e=None: {'s': s, 'e': e, 'r': SENT[n]}
