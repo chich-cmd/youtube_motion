@@ -58,11 +58,9 @@ MAIN, SUB = 'rgba(255,222,0,0.6)', 'rgba(150,200,255,0.5)'
 E = []
 def add(**k): E.append(k)
 # hook
-add(s=0.0, e=HOOK_E - 0.05, k='hltext', y=560, size=78, lines=[
-    {'s': 0.0, 'd': round(at('개') - 0.1, 2), 'text': '영어 지문 처음부터 끝까지'},
-    {'s': at('개'), 'd': round(at('결국') - at('개') - 0.1, 2), 'text': '개열심히 읽었는데'},
-    {'s': at('내용'), 'd': 0.8, 'text': '내용 몰라서 결국'},
-    {'s': at('결국'), 'd': round(at('주목') - at('결국'), 2), 'text': '{단어로 찍는} 친구들 주목!'}])
+add(s=0.0, e=HOOK_E - 0.05, k='hltext', y=620, size=72, lines=[
+    {'s': 0.0, 'd': round(at('결국') - 0.1, 2), 'text': '영어 지문 열심히 읽었는데도'},
+    {'s': at('결국'), 'd': round(at('주목') - at('결국'), 2), 'text': '결국 {단어로 찍는} 친구들 주목'}])
 # concept
 P0 = at('실전으로')
 add(s=HOOK_E, e=at('문장마다'), k='text', x=0, y=470, text='해석 다 하고도 틀리는 이유\n{딱 하나!}', size=76, center=True)
