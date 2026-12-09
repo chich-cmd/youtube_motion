@@ -37,6 +37,8 @@ import rp10 from './tip/rp10.json';
 import rp11 from './tip/rp11.json';
 import rp12 from './tip/rp12.json';
 import rp13 from './tip/rp13.json';
+import rp13r from './tip/rp13r.json';
+import rp13f from './tip/rp13f.json';
 import rp12b from './tip/rp12b.json';
 import rp9 from './tip/rp9.json';
 import rp9r from './tip/rp9r.json';
@@ -236,6 +238,10 @@ export const RemotionRoot: React.FC = () => (
         tip: 'wonder  동사 궁금하다 / 명사 {놀라움}', caption: '다 똑같이 {당연히} 뭐뭐하다', accent: '#2352E8', accentBg: '#E8EFFF'}} />)}
     <Composition id="Rp12CoverDark" component={Cover} fps={30} width={1080} height={1920} durationInFrames={1}
       defaultProps={{dark: true, lines: ['It is no wonder that', '{궁금하지 않다?}', '이렇게 해석하면', '3등급도 안나옵니다'], uniform: true, bg: 'cover_rp12_bg.jpg'}} />
+    <Composition id="Rp13ReelF" component={Gr} fps={30} width={1080} height={1920} durationInFrames={Math.round(rp13f.total * 30)}
+      defaultProps={{top: '해석 다 하고도\n{틀리는 이유}', head: '', heads: rp13f.heads, audio: 'rp13f_voice.m4a', els: rp13f.els as GrEl[], lines: rp13f.lines, capTop: 1330, stageY: 0, dimOld: true}} />
+    <Composition id="Rp13ReelMy" component={Gr} fps={30} width={1080} height={1920} durationInFrames={Math.round(rp13r.total * 30)}
+      defaultProps={{top: '해석 다 하고도\n{틀리는 이유}', head: '', heads: rp13r.heads, audio: 'rp13r_voice.m4a', els: rp13r.els as GrEl[], lines: rp13r.lines, capTop: 1330, stageY: 0, dimOld: true}} />
     <Composition id="Rp13Reel" component={Gr} fps={30} width={1080} height={1920} durationInFrames={Math.round(rp13.total * 30)}
       defaultProps={{top: '해석 다 하고도\n{틀리는 이유}', head: '', heads: rp13.heads, audio: 'rp13_voice.m4a', els: rp13.els as GrEl[], lines: rp13.lines, capTop: 1330, stageY: 0, dimOld: true}} />
     <Composition id="Rp12Reel2" component={Gr} fps={30} width={1080} height={1920} durationInFrames={Math.round(rp12b.total * 30)}
