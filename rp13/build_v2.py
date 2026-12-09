@@ -75,27 +75,36 @@ add(s=Q3, e=P0, k='text', x=0, y=430, text='전환표현 전까지\n= {같은 �
 add(s=Q3, e=P0, k='bars', y=700, items=[
     {'s': Q3, 'label': '초반부', 'strong': True}, {'s': at('같은', after=Q3), 'label': '재진술'},
     {'s': at('표현만', after=Q3), 'label': '재진술'}, {'s': at('반복', after=Q3), 'label': '재진술'}, {'s': at('반복', after=Q3) + 0.6, 'label': '전환표현', 'but': True}])
-# passage: capture overview, then each sentence re-typeset big with a trail of chips
+# passage: whole capture stays faint underneath; the sentence being read pops out of it as a big card
 OP = at('답은')
 S1 = at('첫', after=P0); S2 = ex('두', after=P0); S3 = ex('세', after=S2 + 2); S4 = ex('네', after=S3 + 2); S5 = at('드디어')
-add(s=P0, e=S1, k='psg', y=360, w=940, src='rp13/q21.png', crop=CROP)
-CY = lambda n: 380 + 76 * n
-add(s=S2, e=OP, k='chips', y=360, items=[{'s': S2, 'text': '잠 부족 → 일 못함', 'strong': True}, {'s': S3, 'text': '제자리걸음 (부정)'},
-    {'s': S4, 'text': '효율↓ 오래 일함'}, {'s': S5, 'text': '늦게 자는 악순환'}])
-add(s=S1, e=S2, k='sent', y=CY(0), size=60, label='1문장', text='[Under-slept employees] are [not going to drive your business forward] with productive innovation.',
+PW2 = 960; SC2 = PW2 / (CROP[2] - CROP[0]); PY2 = 330
+def src(n):   # on-screen centre-x / top of sentence n inside the passage
+    r = SENT[n]; return [540, round(PY2 + (r[0][1] - CROP[1]) * SC2)]
+F = lambda n, s, e=None: {'s': s, 'e': e, 'r': SENT[n]}
+add(s=P0, e=OP, k='psg', y=PY2, w=PW2, src='rp13/q21.png', crop=CROP, dimAll=True, dim=0.28,
+    focus=[F(1, S1, S2), F(2, S2, S3), F(3, S3, S4), F(4, S4, S5), F(5, S5)],
+    hls=[{'s': S2, 'd': 0.01, 'r': SENT[1], 'c': MAIN, 'keep': True}, {'s': S3, 'd': 0.01, 'r': [R(3, 503, 1145)], 'c': SUB, 'keep': True},
+         {'s': S4, 'd': 0.01, 'r': [R(4, 786), R(5), R(6, 113, 364)], 'c': SUB, 'keep': True}, {'s': S5, 'd': 0.01, 'r': [R(9, 157, 630)], 'c': SUB, 'keep': True}])
+LOW, HIGH = 770, 330
+add(s=S1, e=S2, k='sent', y=LOW, from_=None, size=54, text='[Under-slept employees] are [not going to drive your business forward] with productive innovation.',
     hls=[{'s': at('잠', after=P0), 'd': 1.0}, {'s': at('잠', after=P0) + 1.2, 'd': 1.5}],
     badge={'s': at('힘줘서', after=S1), 'text': '강\n메인', 'strong': True}, gloss=[{'s': at('오케이'), 'text': '잠 부족 → {일 못한다}'}])
-add(s=S2, e=S3, k='sent', y=CY(1), size=54, label='2문장 · 비유', text='Like a group of people riding stationary exercise bikes, everyone looks like they are pedaling, [but the scenery never changes.]',
+add(s=S2, e=S3, k='sent', y=LOW, size=46, text='Like a group of people riding stationary exercise bikes, everyone looks like they are pedaling, [but the scenery never changes.]',
     hls=[{'s': at('페달만'), 'd': 1.6, 'c': SUB}], badge={'s': at('빼지'), 'text': '약\n재진술'}, gloss=[{'s': at('제자리'), 'text': '제자리걸음 = {부정}'}])
-add(s=S3, e=S4, k='sent', y=CY(2), size=50, label='3문장', text='The irony that employees miss is that [when you are not getting enough sleep], you [work less productively] and thus need to [work longer] to accomplish a goal.',
+add(s=S3, e=S4, k='sent', y=LOW, size=44, text='The irony that employees miss is that [when you are not getting enough sleep], you [work less productively] and thus need to [work longer] to accomplish a goal.',
     hls=[{'s': at('잠', after=S3), 'd': 0.8, 'c': SUB}, {'s': at('잠', after=S3) + 0.9, 'd': 0.8, 'c': SUB}, {'s': at('잠', after=S3) + 1.8, 'd': 0.6, 'c': SUB}],
     badge={'s': at('부정적이고') + 0.5, 'text': '약\n재진술'}, gloss=[{'s': at('부정적이고'), 'text': '효율↓ 오래 일함 = {재진술}'}])
-add(s=S4, e=S5, k='sent', y=CY(3), size=48, label='4문장', text='This means you often must work longer and later into the evening, arrive home later, go to bed later, and need to wake up earlier, creating [a negative feedback loop.]',
+add(s=S4, e=S5, k='sent', y=HIGH, size=42, text='This means you often must work longer and later into the evening, arrive home later, go to bed later, and need to wake up earlier, creating [a negative feedback loop.]',
     hls=[{'s': at('악순환') - 0.3, 'd': 0.8, 'c': SUB}], badge={'s': at('똑같죠', after=S4), 'text': '약\n재진술'},
     gloss=[{'s': at('똑같죠', after=S4), 'text': '악순환 = {또 같은 말}'}, {'s': at('이게', after=S4), 'text': '지루하다 = {잘 읽고 있다!}'}])
-add(s=S5, e=OP, k='sent', y=CY(4), size=56, label='밑줄 문장', text='Why try to [boil a pot of water on medium heat] when you could do so [in half the time on high?]', ul=0,
+add(s=S5, e=OP, k='sent', y=HIGH, size=54, text='Why try to [boil a pot of water on medium heat] when you could do so [in half the time on high?]', ul=0,
     hls=[{'s': at('비효율적으로'), 'd': 1.2}, {'s': at('센'), 'd': 1.4, 'c': SUB}], box={'s': at('밑줄', after=S5), 'e': at('비효율적으로'), 'i': 0},
     gloss=[{'s': at('역접', after=S5), 'text': '역접 X → 앞이랑 {같은 말}'}, {'s': at('비효율적으로'), 'text': '= {비효율적으로 오래 일한다}'}, {'s': at('느리고'), 'text': '느리고 {비효율} → 답 ②'}])
+n = 0
+for e in E:
+    if e['k'] == 'sent':
+        n += 1; e.pop('from_', None); e['from'] = src(n)
 # options
 OUT = at('메인은')
 add(s=OP, e=OUT, k='text', x=0, y=380, text='밑줄 의미 = ?', size=64, center=True, color='#8A93A6')

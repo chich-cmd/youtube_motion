@@ -26,10 +26,10 @@ export type GrEl =
   | {s: number; e?: number; k: 'tip'; y: number; text: string}
   | {s: number; e?: number; k: 'emoji'; x: number; y: number; size?: number; name: string; rot?: number}
   | {s: number; e?: number; k: 'psg'; y: number; w: number; src: string; crop: [number, number, number, number]; dim?: number;
-      focus?: {s: number; e?: number; r: number[][]}[]; hls?: {s: number; d: number; r: number[][]; c?: string; keep?: boolean}[];
+      focus?: {s: number; e?: number; r: number[][]}[]; dimAll?: boolean; hls?: {s: number; d: number; r: number[][]; c?: string; keep?: boolean}[];
       boxes?: {s: number; e?: number; r: number[]; c?: string}[]; marks?: {s: number; kind: 'ring' | 'x'; r: number[]; c?: string}[];
       notes?: {s: number; e?: number; y: number; text: string; tag?: string; tc?: string}[]}
-  | {s: number; e?: number; k: 'sent'; y: number; label: string; text: string; size?: number; hls?: {s: number; d: number; c?: string}[]; ul?: number;
+  | {s: number; e?: number; k: 'sent'; y: number; label?: string; from?: [number, number]; text: string; size?: number; hls?: {s: number; d: number; c?: string}[]; ul?: number;
       badge?: {s: number; text: string; strong?: boolean}; gloss?: {s: number; text: string}[]; box?: {s: number; e?: number; i: number}}
   | {s: number; e?: number; k: 'chips'; y: number; items: {s: number; text: string; strong?: boolean}[]}
   | {s: number; e?: number; k: 'opts'; y: number; items: string[]; ring?: {s: number; i: number}; x?: {s: number; i: number}; hl?: {s: number; d: number; i: number}}
@@ -47,6 +47,7 @@ export const Gr: React.FC<GrProps> = ({theme = DEF, top, step: step0, head: head
   const {fps} = useVideoConfig();
   const t = f / fps;
   const pop = (s: number) => spring({frame: f - Math.round(s * fps), fps, config: {damping: 15, stiffness: 170}});
+  const popS = (s: number) => spring({frame: f - Math.round(s * fps), fps, config: {damping: 20, stiffness: 90}});
   const l = lines.find((x) => t >= x.s && t < x.e);
   // eye-flow: only the newest element stays at full strength; earlier ones step back
   const ANCHOR = ['psg', 'sent', 'chips', 'opts', 'bars', 'hlcard', 'pat', 'follow', 'focus', 'igcard', 'hltext', 'arrow'];
@@ -81,16 +82,19 @@ export const Gr: React.FC<GrProps> = ({theme = DEF, top, step: step0, head: head
         const o = Math.min(1, k * 1.4) * dimOf(e);
         if (e.k === 'sent') {
           // one exam sentence re-typeset big: label + strength stamp, highlighter sweeps on [segments], gloss line
-          const kin = pop(e.s), out = e.e != null ? Math.min(1, Math.max(0, (t - (e.e - 0.3)) / 0.3)) : 0;
+          const kin = popS(e.s), out = e.e != null ? Math.min(1, Math.max(0, (t - (e.e - 0.3)) / 0.3)) : 0;
           const parts = e.text.split(/(\[[^\]]+\])/).filter(Boolean); let si = -1;
           const kb = e.badge && t >= e.badge.s ? pop(e.badge.s) : 0, gl = (e.gloss ?? []).filter((g) => t >= g.s).pop(), kg = gl ? pop(gl.s) : 0;
-          return <div key={i} style={{position: 'absolute', left: 60, right: 60, top: e.y, opacity: Math.min(1, kin * 1.4) * (1 - out), transform: `translateY(${(1 - kin) * 50 - out * 30}px) scale(${1 - out * 0.06})`}}>
-            <div style={{position: 'relative', background: '#fff', border: '3px solid #DDE2EC', borderRadius: 24, padding: '30px 36px 34px', boxShadow: '0 14px 40px rgba(20,30,60,0.10)'}}>
-              <div style={{display: 'inline-block', background: '#111', color: '#fff', fontWeight: 900, fontSize: 34, padding: '6px 18px', borderRadius: 10, marginBottom: 18}}>{e.label}</div>
+          // pop-up: grows out of the sentence's spot in the passage (from = [x, y] on screen) and settles at its card position
+          const fx = e.from ? (e.from[0] - 540) * (1 - kin) : 0, fy = e.from ? (e.from[1] - e.y) * (1 - kin) : (1 - kin) * 50;
+          return <div key={i} style={{position: 'absolute', left: 50, right: 50, top: e.y, zIndex: 5, opacity: Math.min(1, kin * 2.2) * (1 - out), transformOrigin: '50% 0',
+            transform: `translate(${fx}px, ${fy - out * 30}px) scale(${(e.from ? 0.3 + 0.7 * kin : 1) * (1 - out * 0.06)})`}}>
+            <div style={{position: 'relative', background: '#fff', border: '3px solid #DDE2EC', borderRadius: 24, padding: '30px 36px 34px', boxShadow: '0 24px 60px rgba(20,30,60,0.28)'}}>
+              {e.label ? <div style={{display: 'inline-block', background: '#111', color: '#fff', fontWeight: 900, fontSize: 34, padding: '6px 18px', borderRadius: 10, marginBottom: 18}}>{e.label}</div> : null}
               {e.badge && t >= e.badge.s ? <div style={{position: 'absolute', right: 26, top: 18, width: 112, height: 112, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column',
                 background: e.badge.strong ? BLUE : '#fff', border: `6px solid ${e.badge.strong ? BLUE : '#9AA3B5'}`, color: e.badge.strong ? '#fff' : '#7A8499', fontWeight: 900, fontSize: 30, lineHeight: 1.1,
                 transform: `rotate(${-12 + 4 * kb}deg) scale(${Math.min(1.15, 0.4 + kb * 0.75)})`, opacity: Math.min(1, kb * 2)}}>{e.badge.text.split('\n').map((x, j) => <div key={j} style={{fontSize: j ? 24 : 40}}>{x}</div>)}</div> : null}
-              <div style={{fontFamily: 'Georgia, "Times New Roman", serif', fontSize: e.size ?? 50, lineHeight: 1.55, color: '#1A1A1A', paddingRight: e.badge ? 90 : 0}}>
+              <div style={{fontFamily: 'Georgia, "Times New Roman", serif', fontSize: e.size ?? 50, lineHeight: 1.55, color: '#1A1A1A', paddingRight: e.badge ? 130 : 0}}>
                 {parts.map((pt, j) => {
                   if (!pt.startsWith('[')) return <React.Fragment key={j}>{pt}</React.Fragment>;
                   si++; const h = e.hls?.[si]; const p = h ? Math.max(0, Math.min(1, (t - h.s) / h.d)) : 0; const c = h?.c ?? 'rgba(255,222,0,0.6)';
@@ -130,7 +134,7 @@ export const Gr: React.FC<GrProps> = ({theme = DEF, top, step: step0, head: head
           // exam capture: dim everything except the sentence being read, highlighter sweeps, boxes, marks, notes
           const [cx0, cy0, cx1, cy1] = e.crop, sc = e.w / (cx1 - cx0), H = (cy1 - cy0) * sc, X = (1080 - e.w) / 2;
           const fo = (e.focus ?? []).filter((q) => t >= q.s && (q.e == null || t < q.e)).pop();
-          const fa = fo ? Math.min(1, (t - fo.s) / 0.35) : 0;
+          const fa = e.dimAll ? 1 : fo ? Math.min(1, (t - fo.s) / 0.35) : 0;
           const R = (r: number[]) => ({left: (r[0] - cx0) * sc, top: (r[1] - cy0) * sc, width: (r[2] - r[0]) * sc, height: (r[3] - r[1]) * sc});
           const img = (r: number[], key: string | number) => <div key={key} style={{position: 'absolute', ...R(r), overflow: 'hidden', mixBlendMode: 'multiply'}}>
             <Img src={staticFile(e.src)} style={{position: 'absolute', left: -(r[0]) * sc, top: -(r[1]) * sc, width: undefined, height: undefined, transformOrigin: '0 0', transform: `scale(${sc})`}} /></div>;
