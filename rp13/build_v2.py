@@ -86,7 +86,7 @@ add(s=P0, e=OP, k='psg', y=PY2, w=PW2, src='rp13/q21.png', crop=CROP, dimAll=Tru
     focus=[F(1, S1, S2), F(2, S2, S3), F(3, S3, S4), F(4, S4, S5), F(5, S5)],
     hls=[{'s': S2, 'd': 0.01, 'r': SENT[1], 'c': MAIN, 'keep': True}, {'s': S3, 'd': 0.01, 'r': [R(3, 503, 1145)], 'c': SUB, 'keep': True},
          {'s': S4, 'd': 0.01, 'r': [R(4, 786), R(5), R(6, 113, 364)], 'c': SUB, 'keep': True}, {'s': S5, 'd': 0.01, 'r': [R(9, 157, 630)], 'c': SUB, 'keep': True}])
-LOW, HIGH = 770, 330
+LOW = HIGH = 330
 add(s=S1, e=S2, k='sent', y=LOW, from_=None, size=54, text='[Under-slept employees] are [not going to drive your business forward] with productive innovation.',
     hls=[{'s': at('잠', after=P0), 'd': 1.0}, {'s': at('잠', after=P0) + 1.2, 'd': 1.5}],
     badge={'s': at('힘줘서', after=S1), 'text': '강\n메인', 'strong': True}, gloss=[{'s': at('오케이'), 'text': '잠 부족 → {일 못한다}'}])
