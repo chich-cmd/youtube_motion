@@ -1,8 +1,8 @@
 """Assemble the voice from source clips (no processing except a constant gain): list of (clip, start, end)."""
 import subprocess, numpy as np, json
 SR = 48000
-SEGS = [['r2', 0.0, 5.75], ['r4', 0.03, 22.45], ['r2', 23.25, 90.45], ['r3', 0.03, 16.85], ['r2', 106.3, 999]]
-src = {k: np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f'src/{k}.mp3', '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout, np.float32) for k in ('r2', 'r3', 'r4')}
+SEGS = [['r2', 0.0, 5.75], ['r4', 0.03, 22.45], ['r2', 23.25, 90.45], ['r5', 0.0, 15.6], ['r2', 105.95, 999]]
+src = {k: np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f'src/{k}.mp3', '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout, np.float32) for k in ('r2', 'r4', 'r5')}
 out, r, t0, M = [], int(0.012 * SR), 0.0, []
 for k, a, b in SEGS:
     x = src[k]; b = min(b, len(x) / SR)

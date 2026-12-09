@@ -106,7 +106,7 @@ add(s=OP, e=OUT, k='psg', y=500, w=OW, src='rp13/q21.png', crop=OC,
     marks=[{'s': at('2번', after=85), 'kind': 'ring', 'r': [113, 1430, 160, 1474]}, {'s': at('4번', after=90), 'kind': 'x', 'r': OPT(4)}],
     notes=[{'s': at('글이', after=90), 'e': at('그건', after=90), 'y': oy, 'text': '처음부터 끝까지 {부정} 얘기'},
            {'s': at('그건', after=90), 'e': at('흐름이', after=99), 'y': oy, 'tag': '④ 긍정', 'tc': '#E0473E', 'text': '= {뇌피셜} ✕'},
-           {'s': at('흐름이', after=99), 'y': oy, 'text': '흐름 부정 → 밑줄도 {부정}'}])
+           {'s': at('흐름이', after=99), 'y': oy, 'text': '흐름 부정 → 답도 {부정}'}])
 # outro
 FO = at('내심부터')
 add(s=OUT, e=FO, k='hltext', y=520, size=92, lines=[{'s': OUT, 'd': 0.8, 'text': '메인은 {강하게},'}, {'s': at('재진술은'), 'd': 0.9, 'text': '재진술은 약하게!'}])
