@@ -239,7 +239,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Rp12CoverDark" component={Cover} fps={30} width={1080} height={1920} durationInFrames={1}
       defaultProps={{dark: true, lines: ['It is no wonder that', '{궁금하지 않다?}', '이렇게 해석하면', '3등급도 안나옵니다'], uniform: true, bg: 'cover_rp12_bg.jpg'}} />
     <Composition id="Rp13ReelF" component={Gr} fps={30} width={1080} height={1920} durationInFrames={Math.round(rp13f.total * 30)}
-      defaultProps={{top: '해석 다 하고도\n{틀리는 이유}', head: '', heads: rp13f.heads, audio: 'rp13f_voice.m4a', els: rp13f.els as GrEl[], lines: rp13f.lines, capTop: 1330, stageY: 0, dimOld: true}} />
+      defaultProps={{top: '영어 시간 다 쓰고\n{틀리는 이유}', head: '', heads: rp13f.heads, audio: 'rp13f_voice.m4a', els: rp13f.els as GrEl[], lines: rp13f.lines, capTop: 1330, stageY: 0, dimOld: true}} />
     <Composition id="Rp13ReelMy" component={Gr} fps={30} width={1080} height={1920} durationInFrames={Math.round(rp13r.total * 30)}
       defaultProps={{top: '해석 다 하고도\n{틀리는 이유}', head: '', heads: rp13r.heads, audio: 'rp13r_voice.m4a', els: rp13r.els as GrEl[], lines: rp13r.lines, capTop: 1330, stageY: 0, dimOld: true}} />
     <Composition id="Rp13Reel" component={Gr} fps={30} width={1080} height={1920} durationInFrames={Math.round(rp13.total * 30)}
