@@ -10,3 +10,9 @@
 
 ## Workflow
 - 렌더 전에 반드시 샘플(스틸 사진)을 먼저 보내 확인받고, 승인 후에 렌더한다.
+
+## Speed workflow (measured 2026-12-09)
+- Transcribe with faster-whisper (large-v3-turbo, int8, audio decoded by ffmpeg to 16k numpy): 2.6x faster than openai-whisper, same timestamps.
+- Sample stills: `node motion/stills.mjs <Comp> <outdir> 7.5,20,33 [bundleDir]` (one bundle + one browser, parallel) — 6 stills in ~6s.
+- Final: render at --crf=22 --concurrency=4 with --muted, then mux audio with `-c:v copy` (no second x264 pass, saves ~35s).
+- For partial edits, re-render only the changed frame range and concat instead of the whole reel.
