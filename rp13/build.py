@@ -1,0 +1,129 @@
+"""rp13 timeline: exam capture (2020.10 고3 21번) with eye-flow focus, captions from the teacher's lines."""
+import json, re, wave, difflib
+M = json.load(open('segs.json')); TR = json.load(open('tr.json'))
+W = []
+for k, a, bb, o in M:
+    for s in TR[k]:
+        for w in s['w']:
+            if a - 0.05 <= w[0] < bb - 0.05 and not (k == 'v1' and w[0] > 109.3): W.append([round(w[0] - a + o, 3), round(w[1] - a + o, 3), w[2].strip(), k])
+W.sort(key=lambda w: w[0])
+_w = wave.open('voice_ln.wav'); TOT = round(_w.getnframes() / _w.getframerate(), 3)
+def at(sub, k=0, after=0.0):
+    c = [w[0] for w in W if sub in w[2] and w[0] >= after]; return round(c[k], 2)
+def end(sub, k=0, after=0.0):
+    c = [w[1] for w in W if sub in w[2] and w[0] >= after]; return round(c[k], 2)
+# ---- captions
+norm = lambda x: re.sub(r'[^0-9A-Za-z가-힣]', '', x).lower()
+cs, ci = '', []
+for j, w in enumerate(W):
+    n = norm(w[2]); cs += n; ci += [j] * len(n)
+UL = []
+for l in (l.strip() for l in open('user_lines.txt') if l.strip()):
+    for p in ([p for p in re.split(r'(?<=[.?!])\s+(?=\S)', l) if p] if len(l) > 24 else [l]):
+        cm = [i for i, c in enumerate(p) if c == ','] if len(p) > 32 else []
+        if cm: i = min(cm, key=lambda i: abs(i - len(p) / 2)); UL += [p[:i + 1], p[i + 2:]]
+        else: UL.append(p)
+us = ''.join(norm(l) for l in UL)
+m = {}
+for blk in difflib.SequenceMatcher(None, us, cs, autojunk=False).get_matching_blocks():
+    for q in range(blk.size): m[blk.a + q] = blk.b + q
+starts, pos = [], 0
+for l in UL:
+    q = pos
+    while q not in m and q < len(us): q += 1
+    starts.append(W[ci[m[q]]][0]); pos += len(norm(l))
+KEY = ['딱 하나', '똑같은 힘', '역접', '메인만 강하게', '힘줘서', '힘 빼지', '재진술', '부정적', '밑줄', '2번', '4번', '뇌피셜', '부정으로', '강하게', '팔로우']
+out = []
+for j, l in enumerate(UL):
+    s0 = starts[j]; nxt = starts[j + 1] if j + 1 < len(UL) else TOT
+    last = [w for w in W if s0 <= w[0] < nxt]
+    e = nxt if last and nxt - last[-1][1] < 0.6 else (last[-1][1] + 0.35 if last else nxt)
+    t = l
+    if len(t) > 20 and ' ' in t:
+        sp = [i for i, c in enumerate(t) if c == ' ']
+        i = min(sp, key=lambda i: abs(i - len(t) / 2)); t = t[:i] + '\n' + t[i + 1:]
+    for k in KEY:
+        if k in t: t = t.replace(k, '{' + k + '}', 1); break
+    out.append({'s': round(s0, 3), 'e': round(e, 3), 'text': t})
+HOOK_E = at('해석')
+out = [l for l in out if l['s'] >= HOOK_E - 0.1]   # hook: big centered text instead of captions
+# ---- passage geometry (capture px)
+LY = [(204, 245), (271, 312), (338, 379), (404, 445), (471, 512), (538, 578), (604, 645), (671, 712), (737, 778), (804, 845), (871, 912), (937, 978), (1004, 1045), (1071, 1112), (1137, 1178), (1204, 1245), (1272, 1312)]
+R = lambda li, x0=113, x1=1372: [x0, LY[li][0], x1, LY[li][1]]
+CROP = [100, 185, 1390, 1328]; PW = 1040; SC = PW / (CROP[2] - CROP[0]); PY = 320
+ly = lambda li: round((LY[li][1] - CROP[1]) * SC + 26)        # note y just under a line (local px)
+SENT = {1: [R(0, 153), R(1, 113, 1022)], 2: [R(1, 1047), R(2), R(3, 113, 1145)], 3: [R(3, 1171), R(4), R(5), R(6, 113, 857)],
+        4: [R(6, 892), R(7), R(8), R(9, 113, 630)], 5: [R(9, 654), R(10)]}
+MAIN, SUB = 'rgba(255,222,0,0.6)', 'rgba(150,200,255,0.5)'
+E = []
+def add(**k): E.append(k)
+# hook
+add(s=0.0, e=HOOK_E - 0.05, k='hltext', y=560, size=78, lines=[
+    {'s': 0.0, 'd': round(at('개') - 0.1, 2), 'text': '영어 지문 처음부터 끝까지'},
+    {'s': at('개'), 'd': round(at('결국') - at('개') - 0.1, 2), 'text': '개열심히 읽었는데'},
+    {'s': at('내용'), 'd': 0.8, 'text': '내용 몰라서 결국'},
+    {'s': at('결국'), 'd': round(at('주목') - at('결국'), 2), 'text': '{단어로 찍는} 친구들 주목!'}])
+# concept
+P0 = at('실전으로')
+add(s=HOOK_E, e=at('문장마다'), k='text', x=0, y=470, text='해석 다 하고도 틀리는 이유\n{딱 하나!}', size=76, center=True)
+add(s=at('문장마다'), e=P0, k='text', x=0, y=430, text='문장마다 {똑같은 힘}으로\n읽어서!', size=76, center=True)
+add(s=at('영어', after=11.5), e=P0, k='bars', y=700, items=[
+    {'s': at('영어', after=11.5), 'label': '메인', 'strong': True}, {'s': at('같은', after=12.0), 'label': '재진술'},
+    {'s': at('표현만'), 'label': '재진술'}, {'s': at('반복합니다'), 'label': '재진술'}, {'s': at('반복합니다') + 0.6, 'label': '역접 But', 'but': True}])
+# passage
+OP = at('답은')
+F = lambda n, s, e=None: {'s': s, 'e': e, 'r': SENT[n]}
+S2, S3, S4, S5 = at('두'), at('세'), at('네', after=55), at('드디어')
+add(s=P0, e=OP, k='psg', y=PY, w=PW, src='rp13/q21.png', crop=CROP,
+    focus=[F(1, at('첫', after=21.5), S2), F(2, S2, S3), F(3, S3, S4), F(4, S4, S5), F(5, S5)],
+    hls=[{'s': at('잠', after=26), 'd': 2.6, 'r': SENT[1], 'c': MAIN, 'keep': True},
+         {'s': at('페달만'), 'd': 1.6, 'r': [R(3, 503, 1145)], 'c': SUB},
+         {'s': at('잠', after=49.5), 'd': 2.4, 'r': [R(4, 786), R(5), R(6, 113, 364)], 'c': SUB},
+         {'s': at('악순환') - 0.3, 'd': 0.8, 'r': [R(9, 157, 630)], 'c': SUB},
+         {'s': at('센'), 'd': 1.4, 'r': [R(10, 861, 1369)], 'c': SUB}],
+    boxes=[{'s': at('밑줄', after=64), 'r': [908, LY[9][0], 1372, LY[9][1]]}, {'s': at('밑줄', after=64), 'r': [113, LY[10][0], 369, LY[10][1]]}],
+    notes=[{'s': at('오케이'), 'e': S2, 'y': ly(1), 'tag': '강 · 메인', 'text': '잠 부족 → {일 못한다}'},
+           {'s': at('제자리'), 'e': S3, 'y': ly(3), 'tag': '약', 'tc': '#9AA3B5', 'text': '제자리걸음 = {부정} = 재진술'},
+           {'s': at('부정적이고'), 'e': S4, 'y': ly(6), 'tag': '약', 'tc': '#9AA3B5', 'text': '효율↓ 오래 일함 = {재진술}'},
+           {'s': at('똑같죠'), 'e': at('이게', after=62), 'y': ly(9), 'tag': '약', 'tc': '#9AA3B5', 'text': '악순환 = {또 같은 말}'},
+           {'s': at('이게', after=62), 'e': S5, 'y': ly(9), 'text': '지루하다 = {잘 읽고 있다!}'},
+           {'s': at('역접', after=69), 'e': at('뒤를'), 'y': ly(10), 'tag': '역접 X', 'tc': '#E0473E', 'text': '→ 앞이랑 {같은 말}'},
+           {'s': at('비효율적으로'), 'e': at('느리고'), 'y': ly(10) + 90, 'text': '= {비효율적으로 오래 일한다}'},
+           {'s': at('느리고'), 'y': ly(10) + 90, 'text': '느리고 {비효율} → 답 ②'}])
+# options
+OUT = at('메인은')
+OC = [100, 1345, 1100, 1695]; OW = 960; OS = OW / (OC[2] - OC[0])
+OPT = lambda n: [176, [1361, 1430, 1499, 1568, 1637][n - 1], [754, 876, 908, 918, 1050][n - 1], [1404, 1474, 1543, 1612, 1681][n - 1]]
+oy = round((1681 - 1345) * OS + 30)
+add(s=OP, e=OUT, k='text', x=0, y=380, text='밑줄 의미 = ?', size=64, center=True, color='#8A93A6')
+add(s=OP, e=OUT, k='psg', y=500, w=OW, src='rp13/q21.png', crop=OC,
+    hls=[{'s': at('비효율적으로', after=84), 'd': 1.4, 'r': [OPT(2)], 'c': MAIN, 'keep': True}],
+    marks=[{'s': at('2번'), 'kind': 'ring', 'r': [113, 1430, 160, 1474]}, {'s': at('4번'), 'kind': 'x', 'r': OPT(4)}],
+    notes=[{'s': at('글이', after=90), 'e': at('그건', after=90), 'y': oy, 'text': '처음부터 끝까지 {부정} 얘기'},
+           {'s': at('그건', after=90), 'e': at('흐름이', after=99), 'y': oy, 'tag': '④ 긍정', 'tc': '#E0473E', 'text': '= {뇌피셜} ✕'},
+           {'s': at('흐름이', after=99), 'y': oy, 'text': '흐름 부정 → 밑줄도 {부정}'}])
+# outro
+FO = M[1][3]
+add(s=OUT, e=FO, k='hltext', y=520, size=92, lines=[{'s': OUT, 'd': 0.8, 'text': '메인은 {강하게},'}, {'s': at('재진술은'), 'd': 0.9, 'text': '재진술은 약하게!'}])
+add(s=at('주제'), e=FO, k='text', x=0, y=820, text='주제 · 빈칸 · 함축 의미\n{다 통한다!}', size=64, center=True)
+add(s=FO, k='follow', y=640, tap=at('팔로우', after=FO), avatar='nouve_avatar.png', name='nou.ve', sub='수능영어·고등영어·노베이스 전문')
+heads = [{'s': 0, 'head': ''}]
+json.dump({'total': TOT, 'lines': out, 'heads': heads, 'els': E}, open('../motion/src/tip/rp13.json', 'w'), ensure_ascii=False)
+ev = [['whoosh', x - 0.15] for x in (HOOK_E, P0, OP, OUT, FO)]
+for e in E:
+    if e['k'] == 'hltext': ev += [['swipe', ln['s']] for ln in e['lines']]
+    elif e['k'] == 'bars': ev += [['pop', b['s']] for b in e['items']]
+    elif e['k'] == 'psg':
+        ev += [['swipe', h['s']] for h in e.get('hls', [])] + [['pop', n['s']] for n in e.get('notes', [])] + [['pop', b['s']] for b in e.get('boxes', [])[:1]]
+        ev += [['ding' if q['kind'] == 'ring' else 'tick', q['s']] for q in e.get('marks', [])]
+    elif e['k'] == 'text': ev.append(['pop', e['s']])
+    elif e['k'] == 'follow': ev += [['pop', e['s']], ['tick', e['tap']]]
+ev = sorted(ev, key=lambda x: x[1]); dd = []
+for x in ev:
+    if dd and x[1] - dd[-1][1] < 0.12: continue
+    dd.append(x)
+json.dump(dd, open('sfx.json', 'w'))
+def ts(x): return f'{int(x//3600):02d}:{int(x%3600//60):02d}:{int(x%60):02d},{int(x*1000%1000):03d}'
+with open('../output/rp13_reel.srt', 'w') as f:
+    for n, l in enumerate(out): f.write(f"{n+1}\n{ts(l['s'])} --> {ts(l['e'])}\n{l['text'].replace('{','').replace('}','')}\n\n")
+for l in out: print(f"{l['s']:6.2f}-{l['e']:6.2f} {l['text']!r}")
