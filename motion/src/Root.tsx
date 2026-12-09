@@ -236,6 +236,8 @@ export const RemotionRoot: React.FC = () => (
     ] as [string, any][]).map(([id, pal]) => <Composition key={id} id={`PD${id}`} component={PatDesign} fps={30} width={1080} height={1920} durationInFrames={1}
       defaultProps={{look: 'A', pal, n: 1, step: '당연히', items: ['It is no wonder that', 'It is natural that', 'It goes without saying that'], mean: '당연히 ~하다',
         tip: 'wonder  동사 궁금하다 / 명사 {놀라움}', caption: '다 똑같이 {당연히} 뭐뭐하다', accent: '#2352E8', accentBg: '#E8EFFF'}} />)}
+    <Composition id="Rp13CoverDark" component={Cover} fps={30} width={1080} height={1920} durationInFrames={1}
+      defaultProps={{dark: true, lines: ['영어 지문 다 읽고도', '{틀리는 이유}', '딱 하나', '이렇게 읽으세요'], uniform: true, bg: 'cover_rp13_bg.jpg'}} />
     <Composition id="Rp12CoverDark" component={Cover} fps={30} width={1080} height={1920} durationInFrames={1}
       defaultProps={{dark: true, lines: ['It is no wonder that', '{궁금하지 않다?}', '이렇게 해석하면', '3등급도 안나옵니다'], uniform: true, bg: 'cover_rp12_bg.jpg'}} />
     <Composition id="Rp13ReelF" component={Gr} fps={30} width={1080} height={1920} durationInFrames={Math.round(rp13f.total * 30)}
