@@ -29,6 +29,10 @@ export type GrEl =
       focus?: {s: number; e?: number; r: number[][]}[]; hls?: {s: number; d: number; r: number[][]; c?: string; keep?: boolean}[];
       boxes?: {s: number; e?: number; r: number[]; c?: string}[]; marks?: {s: number; kind: 'ring' | 'x'; r: number[]; c?: string}[];
       notes?: {s: number; e?: number; y: number; text: string; tag?: string; tc?: string}[]}
+  | {s: number; e?: number; k: 'sent'; y: number; label: string; text: string; size?: number; hls?: {s: number; d: number; c?: string}[]; ul?: number;
+      badge?: {s: number; text: string; strong?: boolean}; gloss?: {s: number; text: string}[]; box?: {s: number; e?: number; i: number}}
+  | {s: number; e?: number; k: 'chips'; y: number; items: {s: number; text: string; strong?: boolean}[]}
+  | {s: number; e?: number; k: 'opts'; y: number; items: string[]; ring?: {s: number; i: number}; x?: {s: number; i: number}; hl?: {s: number; d: number; i: number}}
   | {s: number; e?: number; k: 'bars'; y: number; items: {s: number; label: string; strong?: boolean; but?: boolean}[]}
   | {s: number; e?: number; k: 'tick'; x: number; y: number; size: number; type: 'x' | 'check'; c?: C};
 export type GrProps = {theme?: GrTheme; top: string; step?: string; head: string; heads?: {s: number; step?: string; head: string}[]; audio?: string; zooms?: {s: number; e: number; z: number; x: number; y: number}[]; els: GrEl[]; lines: {s: number; e: number; text: string}[]; capTop?: number; stageY?: number; dimOld?: boolean};
@@ -45,7 +49,7 @@ export const Gr: React.FC<GrProps> = ({theme = DEF, top, step: step0, head: head
   const pop = (s: number) => spring({frame: f - Math.round(s * fps), fps, config: {damping: 15, stiffness: 170}});
   const l = lines.find((x) => t >= x.s && t < x.e);
   // eye-flow: only the newest element stays at full strength; earlier ones step back
-  const ANCHOR = ['psg', 'bars', 'hlcard', 'pat', 'follow', 'focus', 'igcard', 'hltext', 'arrow'];
+  const ANCHOR = ['psg', 'sent', 'chips', 'opts', 'bars', 'hlcard', 'pat', 'follow', 'focus', 'igcard', 'hltext', 'arrow'];
   const vis = els.filter((e) => t >= e.s && (e.e === undefined || t < e.e) && !ANCHOR.includes(e.k));
   const latest = vis.length ? Math.max(...vis.map((e) => e.s)) : 0;
   const dimOf = (e: GrEl) => (!dimOld || ANCHOR.includes(e.k) || e.s >= latest - 0.2 || e.k === 'tick') ? 1 : 1 - 0.6 * Math.min(1, (t - latest) / 0.3);
@@ -75,6 +79,53 @@ export const Gr: React.FC<GrProps> = ({theme = DEF, top, step: step0, head: head
       {(() => null)()}<div style={{position: 'absolute', inset: 0, transformOrigin: `${(zooms.find((q) => t >= q.s - 0.4 && t < q.e + 0.4) ?? {x: 540}).x}px ${(zooms.find((q) => t >= q.s - 0.4 && t < q.e + 0.4) ?? {y: 900}).y}px`, transform: `translateY(${stageY}px) scale(${(() => { const q = zooms.find((z) => t >= z.s - 0.4 && t < z.e + 0.4); if (!q) return 1; const a = Math.min(1, (t - q.s + 0.4) / 0.4, (q.e + 0.4 - t) / 0.4); return 1 + (q.z - 1) * a; })()})`}}>{els.filter((e) => t >= e.s && (e.e === undefined || t < e.e)).map((e, i) => {
         const k = pop(e.s);
         const o = Math.min(1, k * 1.4) * dimOf(e);
+        if (e.k === 'sent') {
+          // one exam sentence re-typeset big: label + strength stamp, highlighter sweeps on [segments], gloss line
+          const kin = pop(e.s), out = e.e != null ? Math.min(1, Math.max(0, (t - (e.e - 0.3)) / 0.3)) : 0;
+          const parts = e.text.split(/(\[[^\]]+\])/).filter(Boolean); let si = -1;
+          const kb = e.badge && t >= e.badge.s ? pop(e.badge.s) : 0, gl = (e.gloss ?? []).filter((g) => t >= g.s).pop(), kg = gl ? pop(gl.s) : 0;
+          return <div key={i} style={{position: 'absolute', left: 60, right: 60, top: e.y, opacity: Math.min(1, kin * 1.4) * (1 - out), transform: `translateY(${(1 - kin) * 50 - out * 30}px) scale(${1 - out * 0.06})`}}>
+            <div style={{position: 'relative', background: '#fff', border: '3px solid #DDE2EC', borderRadius: 24, padding: '30px 36px 34px', boxShadow: '0 14px 40px rgba(20,30,60,0.10)'}}>
+              <div style={{display: 'inline-block', background: '#111', color: '#fff', fontWeight: 900, fontSize: 34, padding: '6px 18px', borderRadius: 10, marginBottom: 18}}>{e.label}</div>
+              {e.badge && t >= e.badge.s ? <div style={{position: 'absolute', right: 26, top: 18, width: 112, height: 112, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column',
+                background: e.badge.strong ? BLUE : '#fff', border: `6px solid ${e.badge.strong ? BLUE : '#9AA3B5'}`, color: e.badge.strong ? '#fff' : '#7A8499', fontWeight: 900, fontSize: 30, lineHeight: 1.1,
+                transform: `rotate(${-12 + 4 * kb}deg) scale(${Math.min(1.15, 0.4 + kb * 0.75)})`, opacity: Math.min(1, kb * 2)}}>{e.badge.text.split('\n').map((x, j) => <div key={j} style={{fontSize: j ? 24 : 40}}>{x}</div>)}</div> : null}
+              <div style={{fontFamily: 'Georgia, "Times New Roman", serif', fontSize: e.size ?? 50, lineHeight: 1.55, color: '#1A1A1A', paddingRight: e.badge ? 90 : 0}}>
+                {parts.map((pt, j) => {
+                  if (!pt.startsWith('[')) return <React.Fragment key={j}>{pt}</React.Fragment>;
+                  si++; const h = e.hls?.[si]; const p = h ? Math.max(0, Math.min(1, (t - h.s) / h.d)) : 0; const c = h?.c ?? 'rgba(255,222,0,0.6)';
+                  const bx = e.box && e.box.i === si && t >= e.box.s && (e.box.e == null || t < e.box.e);
+                  return <span key={j} style={{backgroundImage: `linear-gradient(${c}, ${c})`, backgroundRepeat: 'no-repeat', backgroundSize: `${p * 100}% 72%`, backgroundPosition: '0 80%',
+                    boxDecorationBreak: 'clone', WebkitBoxDecorationBreak: 'clone', padding: '0 4px', borderRadius: 6, textDecoration: e.ul === si ? 'underline' : 'none', textUnderlineOffset: 8,
+                    outline: bx ? `5px solid ${PAL.red.bd}` : 'none', outlineOffset: 4}}>{pt.slice(1, -1)}</span>;
+                })}
+              </div>
+              {gl ? <div style={{marginTop: 20, paddingTop: 18, borderTop: '3px dashed #DDE2EC', fontWeight: 900, fontSize: 44, color: '#111', letterSpacing: -1,
+                opacity: Math.min(1, kg * 1.5), transform: `translateY(${(1 - kg) * 14}px)`}}>{rows(gl.text, BLUE)}</div> : null}
+            </div></div>;
+        }
+        if (e.k === 'chips') {
+          // trail of sentences already read: main = strong blue pill, restatements = faint '=' pills
+          return <div key={i} style={{position: 'absolute', left: 60, right: 60, top: e.y, display: 'flex', flexDirection: 'column', gap: 12}}>
+            {e.items.filter((c) => t >= c.s).map((c, j) => { const kc = pop(c.s);
+              return <div key={j} style={{alignSelf: 'flex-start', display: 'flex', alignItems: 'center', gap: 12, opacity: Math.min(1, kc * 1.5), transform: `translateY(${(1 - kc) * 30}px) scale(${0.85 + 0.15 * kc})`, transformOrigin: '0 50%',
+                background: c.strong ? BLUE : '#EEF1F6', color: c.strong ? '#fff' : '#7A8499', borderRadius: 999, padding: '10px 26px', fontWeight: 900, fontSize: c.strong ? 40 : 34, whiteSpace: 'nowrap'}}>
+                <span style={{opacity: 0.85}}>{c.strong ? '메인' : '='}</span><span>{c.text}</span></div>; })}
+          </div>;
+        }
+        if (e.k === 'opts') {
+          // answer choices re-typeset big: ring on the answer, strike on the trap, highlighter on the answer text
+          const ks = Math.min(1, k * 1.4);
+          return <div key={i} style={{position: 'absolute', left: 60, right: 60, top: e.y, opacity: ks, background: '#fff', border: '3px solid #DDE2EC', borderRadius: 24, padding: '26px 30px', display: 'flex', flexDirection: 'column', gap: 16}}>
+            {e.items.map((it, j) => { const ring = e.ring && e.ring.i === j && t >= e.ring.s ? Math.min(1, (t - e.ring.s) / 0.35) : 0;
+              const xx = e.x && e.x.i === j && t >= e.x.s ? Math.min(1, (t - e.x.s) / 0.35) : 0; const hp = e.hl && e.hl.i === j ? Math.max(0, Math.min(1, (t - e.hl.s) / e.hl.d)) : 0;
+              return <div key={j} style={{display: 'flex', alignItems: 'center', gap: 16, position: 'relative', fontFamily: 'Georgia, "Times New Roman", serif', fontSize: 45, color: xx ? '#9AA3B5' : '#1A1A1A'}}>
+                <div style={{position: 'relative', width: 54, height: 54, flexShrink: 0, borderRadius: '50%', border: `3px solid ${xx ? '#C5CBD6' : '#111'}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: FONT, fontWeight: 900, fontSize: 32}}>{j + 1}
+                  {ring ? <svg style={{position: 'absolute', left: -14, top: -10, overflow: 'visible'}} width={82} height={74}><ellipse cx={41} cy={37} rx={40} ry={34} fill="none" stroke={BLUE} strokeWidth={6} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - ring} /></svg> : null}</div>
+                <span style={{position: 'relative', backgroundImage: 'linear-gradient(rgba(255,222,0,0.6), rgba(255,222,0,0.6))', backgroundRepeat: 'no-repeat', backgroundSize: `${hp * 100}% 70%`, backgroundPosition: '0 80%', padding: '0 4px'}}>{it}
+                  {xx ? <span style={{position: 'absolute', left: -4, top: '52%', height: 7, width: `${xx * 104}%`, background: PAL.red.bd, borderRadius: 4}} /> : null}</span></div>; })}
+          </div>;
+        }
         if (e.k === 'psg') {
           // exam capture: dim everything except the sentence being read, highlighter sweeps, boxes, marks, notes
           const [cx0, cy0, cx1, cy1] = e.crop, sc = e.w / (cx1 - cx0), H = (cy1 - cy0) * sc, X = (1080 - e.w) / 2;

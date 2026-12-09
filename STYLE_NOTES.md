@@ -16,3 +16,9 @@
 - Sample stills: `node motion/stills.mjs <Comp> <outdir> 7.5,20,33 [bundleDir]` (one bundle + one browser, parallel) — 6 stills in ~6s.
 - Final: render at --crf=22 --concurrency=4 with --muted, then mux audio with `-c:v copy` (no second x264 pass, saves ~35s).
 - For partial edits, re-render only the changed frame range and concat instead of the whole reel.
+
+## Exam passages (2026-12-09 feedback)
+- Motion graphics must react to what the teacher is saying (badge stamps, highlighter, chips, gloss lines timed to the words) — avoid long static stretches.
+- Don't place the full exam capture edge-to-edge (sides get cut, text too small). Show the capture only briefly as an establishing shot with margins,
+  then re-typeset the current sentence big (serif 48–60px) in a card; earlier sentences collapse into a trail of chips (main = blue, restatements = faint '=').
+- Answer choices are re-typeset big too (ring on answer, strike on trap).
