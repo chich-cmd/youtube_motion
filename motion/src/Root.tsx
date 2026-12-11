@@ -41,6 +41,7 @@ import rp13r from './tip/rp13r.json';
 import rp13f from './tip/rp13f.json';
 import rp13v2 from './tip/rp13v2.json';
 import rp14 from './tip/rp14.json';
+import {HandCover} from './tip/HandCover';
 import rp12b from './tip/rp12b.json';
 import rp9 from './tip/rp9.json';
 import rp9r from './tip/rp9r.json';
@@ -244,6 +245,8 @@ export const RemotionRoot: React.FC = () => (
       defaultProps={{dark: true, lines: ['It is no wonder that', '{궁금하지 않다?}', '이렇게 해석하면', '3등급도 안나옵니다'], uniform: true, bg: 'cover_rp12_bg.jpg'}} />
     <Composition id="Rp14CoverDark" component={Cover} fps={30} width={1080} height={1920} durationInFrames={1}
       defaultProps={{dark: true, lines: ['진짜 통하는', '시험용', '{암기법}'], uniform: true, fitW: 1030, bg: 'cover_rp14_bg.jpg'}} />
+    <Composition id="Rp14CoverHand" component={HandCover} fps={30} width={1080} height={1920} durationInFrames={1}
+      defaultProps={{top: 640, lines: [{text: '진짜 통하는', size: 150, rot: -1}, {text: '시험용 암기법', c: 'r', size: 190, rot: 0.5}, {text: '따로 있다는 거 알아?', size: 120, rot: -0.5}]}} />
     <Composition id="Rp14Reel" component={Gr} fps={30} width={1080} height={1920} durationInFrames={Math.round(rp14.total * 30)}
       defaultProps={{top: '진짜 통하는\n{시험용 암기법}', head: '', heads: rp14.heads, audio: 'rp14_voice.m4a', els: rp14.els as GrEl[], lines: rp14.lines, capTop: 1330, stageY: 0, dimOld: true}} />
     <Composition id="Rp13ReelV2" component={Gr} fps={30} width={1080} height={1920} durationInFrames={Math.round(rp13v2.total * 30)}
