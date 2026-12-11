@@ -82,7 +82,7 @@ P12 = at('더')
 add(s=P11, e=P12, k='m_steps', y=Y + 60, sc=1.15, items=[{'s': P11, 'text': '묻고'}, {'s': at('답하고'), 'text': '답하고'}, {'s': at('꺼내는', after=78), 'text': '꺼내기'}],
     last={'s': at('이게', after=79), 'text': '진짜 시험용 암기법'})
 # 11 follow + comment
-add(s=P12, k='follow', y=Y + 40, tap=at('팔로우하고'), avatar='nouve_avatar.svg', name='nou.ve', sub='수능영어·고등영어·노베이스 전문')
+add(s=P12, k='follow', y=Y + 40, tap=at('팔로우하고'), avatar='nouve_avatar.png', name='nou.ve', sub='수능영어·고등영어·노베이스 전문')
 add(s=at('댓글에') - 0.2, k='m_comment', y=Y + 640, text='암기법', ts=at('암기법', after=85))
 json.dump({'total': TOT, 'lines': out, 'heads': [{'s': 0, 'head': ''}], 'els': E}, open('../motion/src/tip/rp14.json', 'w'), ensure_ascii=False)
 # ---- sfx
