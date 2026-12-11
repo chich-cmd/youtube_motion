@@ -36,7 +36,7 @@ def add(**k): E.append(k)
 Y = 360
 # 1 hook
 P1 = at('열심히')
-add(s=0.0, e=P1, k='m_big', y=430, size=104, lines=[{'s': 0.0, 'text': '진짜 통하는'}, {'s': 0.0, 'text': '{시험용 암기법}'}],
+add(s=0.0, e=P1, k='m_big', y=500, size=120, lines=[{'s': 0.0, 'text': '진짜 통하는'}, {'s': 0.0, 'text': '{시험용 암기법}'}],
     emoji={'s': at('알아'), 'n': 'starstruck', 'z': 190})
 # 2 problem: blank exam -> gauge (암기력 ok / 꺼내 쓰는 힘 low)
 P2 = at('암기력')
