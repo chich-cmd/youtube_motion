@@ -220,7 +220,7 @@ export const Mm: React.FC<P> = ({e, t, pop, BLUE, RED}) => {
     // Instagram-like comment row typing the keyword
     const kc = pop(e.s);
     return wrap(<div style={{margin: '0 70px', ...card, padding: '26px 32px', display: 'flex', alignItems: 'center', gap: 22, transform: `scale(${0.85 + 0.15 * kc})`}}>
-      <div style={{width: 80, height: 80, borderRadius: '50%', background: '#E3EBFF', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 44}}>🙋</div>
+      <Img src={staticFile(e.avatar ?? 'nouve_avatar.png')} style={{width: 80, height: 80, borderRadius: '50%', flexShrink: 0}} />
       <div style={{flex: 1}}><div style={{fontWeight: 700, fontSize: 30, color: MUTE}}>댓글 달기...</div>
         <div style={{fontWeight: 900, fontSize: 56, color: INK}}>{type(e.text, t, e.ts, 0.6)}<span style={{opacity: Math.floor(t * 2.5) % 2 ? 0 : 1, color: BLUE}}>|</span></div></div>
       <div style={{fontWeight: 900, fontSize: 40, color: t >= e.ts + 0.8 ? '#0095F6' : '#B9D9F5'}}>게시</div>
