@@ -3,6 +3,7 @@ import {AbsoluteFill, Audio, Img, spring, staticFile, useCurrentFrame, useVideoC
 import {FONT} from '../theme';
 import {DISPLAY} from '../fonts';
 import '../fonts';
+import {Mm} from './Mm';
 
 /** Explainer-board reel: plain light background, STEP header, flat diagrams (circles / vs), serif example cards with labelled boxes, book photos, black caption box. */
 export type GrTheme = {main: string; mainBg: string; sub: string; subBg: string; paper: string; grid?: boolean};  // grid on unless false
@@ -34,7 +35,8 @@ export type GrEl =
   | {s: number; e?: number; k: 'chips'; y: number; items: {s: number; text: string; strong?: boolean}[]}
   | {s: number; e?: number; k: 'opts'; y: number; items: string[]; ring?: {s: number; i: number}; x?: {s: number; i: number}; hl?: {s: number; d: number; i: number}}
   | {s: number; e?: number; k: 'bars'; y: number; items: {s: number; label: string; strong?: boolean; but?: boolean}[]}
-  | {s: number; e?: number; k: 'tick'; x: number; y: number; size: number; type: 'x' | 'check'; c?: C};
+  | {s: number; e?: number; k: 'tick'; x: number; y: number; size: number; type: 'x' | 'check'; c?: C}
+  | {s: number; e?: number; k: `m_${string}`; y: number; [x: string]: any};
 export type GrProps = {theme?: GrTheme; top: string; step?: string; head: string; heads?: {s: number; step?: string; head: string}[]; audio?: string; zooms?: {s: number; e: number; z: number; x: number; y: number}[]; els: GrEl[]; lines: {s: number; e: number; text: string}[]; capTop?: number; stageY?: number; dimOld?: boolean};
 const rows = (t: string, key: string) => t.split('\n').map((r, i) => (
   <div key={i}>{r.split(/(\{[^}]+\})/).filter(Boolean).map((p, j) => p.startsWith('{') ? <span key={j} style={{color: key}}>{p.slice(1, -1)}</span> : <React.Fragment key={j}>{p}</React.Fragment>)}</div>));
@@ -51,9 +53,10 @@ export const Gr: React.FC<GrProps> = ({theme = DEF, top, step: step0, head: head
   const l = lines.find((x) => t >= x.s && t < x.e);
   // eye-flow: only the newest element stays at full strength; earlier ones step back
   const ANCHOR = ['psg', 'sent', 'chips', 'opts', 'bars', 'hlcard', 'pat', 'follow', 'focus', 'igcard', 'hltext', 'arrow'];
-  const vis = els.filter((e) => t >= e.s && (e.e === undefined || t < e.e) && !ANCHOR.includes(e.k));
+  const isA = (e: GrEl) => ANCHOR.includes(e.k) || e.k.startsWith('m_');
+  const vis = els.filter((e) => t >= e.s && (e.e === undefined || t < e.e) && !isA(e));
   const latest = vis.length ? Math.max(...vis.map((e) => e.s)) : 0;
-  const dimOf = (e: GrEl) => (!dimOld || ANCHOR.includes(e.k) || e.s >= latest - 0.2 || e.k === 'tick') ? 1 : 1 - 0.6 * Math.min(1, (t - latest) / 0.3);
+  const dimOf = (e: GrEl) => (!dimOld || isA(e) || e.s >= latest - 0.2 || e.k === 'tick') ? 1 : 1 - 0.6 * Math.min(1, (t - latest) / 0.3);
   const hd = heads ? [...heads].reverse().find((x) => t >= x.s) : undefined;
   const step = hd ? hd.step : step0, head = hd ? hd.head : head0;
   const kh = hd ? pop(hd.s) : 1;
@@ -80,6 +83,7 @@ export const Gr: React.FC<GrProps> = ({theme = DEF, top, step: step0, head: head
       {(() => null)()}<div style={{position: 'absolute', inset: 0, transformOrigin: `${(zooms.find((q) => t >= q.s - 0.4 && t < q.e + 0.4) ?? {x: 540}).x}px ${(zooms.find((q) => t >= q.s - 0.4 && t < q.e + 0.4) ?? {y: 900}).y}px`, transform: `translateY(${stageY}px) scale(${(() => { const q = zooms.find((z) => t >= z.s - 0.4 && t < z.e + 0.4); if (!q) return 1; const a = Math.min(1, (t - q.s + 0.4) / 0.4, (q.e + 0.4 - t) / 0.4); return 1 + (q.z - 1) * a; })()})`}}>{els.filter((e) => t >= e.s && (e.e === undefined || t < e.e)).map((e, i) => {
         const k = pop(e.s);
         const o = Math.min(1, k * 1.4) * dimOf(e);
+        if (e.k.startsWith('m_')) return <Mm key={i} e={e} t={t} pop={pop} BLUE={BLUE} RED={theme.sub} />;
         if (e.k === 'sent') {
           // one exam sentence re-typeset big: label + strength stamp, highlighter sweeps on [segments], gloss line
           const kin = popS(e.s), out = e.e != null ? Math.min(1, Math.max(0, (t - (e.e - 0.3)) / 0.3)) : 0;

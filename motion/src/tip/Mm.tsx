@@ -1,0 +1,230 @@
+import React from 'react';
+import {Img, staticFile} from 'remotion';
+import {DISPLAY} from '../fonts';
+
+/** Study-tip motion pieces (k = 'm_*'): gauge bars, subject burst, step flow, Q/A notebook with fold + flip, vs card, flashcards, speedometer, 1-3-7 calendar, exam sheet, comment bubble. */
+type P = {e: any; t: number; pop: (s: number) => number; BLUE: string; RED: string};
+const INK = '#111', MUTE = '#9AA3B5', LINE = '#DDE2EC';
+const rows = (txt: string, key: string) => txt.split('\n').map((r, i) => (
+  <div key={i}>{r.split(/(\{[^}]+\})/).filter(Boolean).map((p, j) => p.startsWith('{') ? <span key={j} style={{color: key}}>{p.slice(1, -1)}</span> : <React.Fragment key={j}>{p}</React.Fragment>)}</div>));
+const cl = (x: number) => Math.max(0, Math.min(1, x));
+const type = (txt: string, t: number, s: number, d: number) => t < s ? '' : [...txt].slice(0, Math.ceil([...txt].length * cl((t - s) / d))).join('');
+const Emo = ({n, z, k = 1, style}: {n: string; z: number; k?: number; style?: React.CSSProperties}) =>
+  <Img src={staticFile(`emoji/${n}.png`)} style={{width: z, height: z, transform: `scale(${Math.min(1.15, k * 1.15)})`, opacity: Math.min(1, k * 2), ...style}} />;
+const card: React.CSSProperties = {background: '#fff', border: `3px solid ${LINE}`, borderRadius: 28, boxShadow: '0 16px 44px rgba(20,30,60,0.14)'};
+
+export const Mm: React.FC<P> = ({e, t, pop, BLUE, RED}) => {
+  const k = pop(e.s), out = e.e != null ? cl((t - (e.e - 0.25)) / 0.25) : 0;
+  const wrap = (child: React.ReactNode, extra: React.CSSProperties = {}) =>
+    <div style={{position: 'absolute', left: 0, right: 0, top: e.y, opacity: Math.min(1, k * 1.6) * (1 - out), transform: `translateY(${(1 - k) * 40 - out * 20}px) scale(${e.sc ?? 1})`, transformOrigin: '50% 0', ...extra}}>{child}</div>;
+  const G = DISPLAY.gothic;
+
+  if (e.k === 'm_big') {
+    // punchy title: words drop in one by one, optional emoji pops at the side
+    return wrap(<div style={{textAlign: 'center'}}>
+      {e.lines.map((ln: any, j: number) => { const kl = t >= ln.s ? pop(ln.s) : 0;
+        return <div key={j} style={{fontFamily: G, fontWeight: 800, fontSize: ln.size ?? e.size ?? 96, lineHeight: 1.2, color: INK, letterSpacing: -2, opacity: Math.min(1, kl * 1.6),
+          transform: `translateY(${(1 - kl) * -60}px) scale(${0.7 + 0.3 * kl})`}}>{rows(ln.text, ln.c ?? BLUE)}</div>; })}
+      {e.emoji ? <div style={{display: 'flex', justifyContent: 'center', marginTop: 24}}><Emo n={e.emoji.n} z={e.emoji.z ?? 170} k={t >= e.emoji.s ? pop(e.emoji.s) : 0}
+        style={{transform: `scale(${Math.min(1.15, (t >= e.emoji.s ? pop(e.emoji.s) : 0) * 1.15)}) rotate(${Math.sin(t * 4) * 8}deg)`}} /></div> : null}
+    </div>);
+  }
+
+  if (e.k === 'm_exam') {
+    // exam sheet: question line, empty answer box with blinking cursor, sweat emoji; '?' marks pop around the head
+    const blink = Math.floor(t * 2.5) % 2 === 0;
+    return wrap(<div style={{display: 'flex', justifyContent: 'center'}}>
+      <div style={{...card, width: 760, padding: '40px 46px', position: 'relative', transform: `rotate(${-2 + 2 * k}deg)`}}>
+        <div style={{display: 'flex', justifyContent: 'space-between', fontWeight: 900, fontSize: 40, color: INK}}><span>시험지</span><span style={{color: RED}}>점수 ___</span></div>
+        <div style={{height: 3, background: INK, margin: '18px 0 30px'}} />
+        <div style={{fontWeight: 800, fontSize: 46, color: INK}}>Q. {e.q}</div>
+        <div style={{marginTop: 26, height: 110, border: `4px dashed ${MUTE}`, borderRadius: 16, display: 'flex', alignItems: 'center', padding: '0 26px', fontWeight: 900, fontSize: 60, color: MUTE}}>
+          {t >= e.blank ? <span>{'...?'}</span> : null}<span style={{width: 5, height: 64, background: blink ? INK : 'transparent', marginLeft: 8}} /></div>
+        {[[-24, -40, 0], [660, -60, 0.25], [690, 200, 0.5]].map(([x, y, d], j) => { const kq = t >= e.blank + d ? pop(e.blank + d) : 0;
+          return <div key={j} style={{position: 'absolute', left: x, top: y, fontFamily: G, fontWeight: 800, fontSize: 110, color: RED, opacity: Math.min(1, kq * 2), transform: `scale(${kq}) rotate(${(j - 1) * 14}deg)`}}>?</div>; })}
+        {e.emoji && t >= e.emoji.s ? <div style={{position: 'absolute', right: -30, bottom: -70}}><Emo n={e.emoji.n} z={170} k={pop(e.emoji.s)} /></div> : null}
+      </div></div>);
+  }
+
+  if (e.k === 'm_gauge') {
+    // two power bars: label, animated fill, optional later re-fill (to), verdict marks
+    return wrap(<div style={{margin: '0 70px', ...card, padding: '40px 44px', display: 'flex', flexDirection: 'column', gap: 40}}>
+      {e.rows.filter((r: any) => t >= r.s).map((r: any, j: number) => {
+        const kr = pop(r.s), v0 = r.v * cl((t - r.s) / 0.7), v = r.to && t >= r.to.s ? r.v + (r.to.v - r.v) * cl((t - r.to.s) / 0.9) : v0;
+        const col = r.c === 'red' ? RED : BLUE, mk = (e.marks ?? []).find((m: any) => m.i === j && t >= m.s), km = mk ? cl((t - mk.s) / 0.35) : 0;
+        const shake = r.c === 'red' && !r.to ? Math.sin(t * 30) * 3 * cl((t - r.s - 0.7) / 0.2) * (t < r.s + 1.4 ? 1 : 0) : 0;
+        return <div key={j} style={{opacity: Math.min(1, kr * 1.5), transform: `translateX(${(1 - kr) * -40 + shake}px)`}}>
+          <div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontWeight: 900, fontSize: 50, color: INK, marginBottom: 14}}>
+            <span style={{position: 'relative'}}>{r.label}
+              {mk && mk.type === 'x' ? <span style={{position: 'absolute', left: -6, top: '50%', height: 8, width: `${km * 106}%`, background: RED, borderRadius: 4}} /> : null}</span>
+            {mk && mk.type !== 'x' ? <span style={{background: RED, color: '#fff', borderRadius: 999, padding: '6px 22px', fontSize: 40, transform: `scale(${0.6 + 0.4 * pop(mk.s)}) rotate(-4deg)`, display: 'inline-block'}}>진짜 원인!</span> : mk ? <svg viewBox="0 0 100 100" width={70} height={70}>{mk.type === 'x'
+              ? <path d="M18 18 L82 82 M82 18 L18 82" stroke={RED} strokeWidth={14} strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - km} fill="none" />
+              : null}</svg> : <span style={{fontSize: 44, color: col}}>{Math.round(v * 100)}%</span>}
+          </div>
+          <div style={{height: 46, borderRadius: 23, background: '#EEF1F6', overflow: 'hidden'}}>
+            <div style={{width: `${v * 100}%`, height: '100%', borderRadius: 23, background: col}} /></div>
+        </div>; })}
+    </div>);
+  }
+
+  if (e.k === 'm_burst') {
+    // center stamp + subject chips flying out to a ring
+    const kc = t >= e.title.s ? pop(e.title.s) : 0;
+    return wrap(<div style={{position: 'relative', height: 900}}>
+      {e.items.map((it: any, j: number) => { const ki = t >= it.s ? pop(it.s) : 0, a = -Math.PI / 2 + (j / e.items.length) * Math.PI * 2;
+        const x = 540 + Math.cos(a) * 330 * ki, y = 440 + Math.sin(a) * 330 * ki;
+        return <div key={j} style={{position: 'absolute', left: x, top: y, transform: `translate(-50%, -50%) scale(${0.4 + 0.6 * ki})`, opacity: Math.min(1, ki * 2),
+          background: '#fff', border: `4px solid ${BLUE}`, color: BLUE, borderRadius: 999, padding: '14px 34px', fontWeight: 900, fontSize: 50, whiteSpace: 'nowrap', boxShadow: '0 10px 26px rgba(20,30,60,0.14)'}}>{it.text}</div>; })}
+      <div style={{position: 'absolute', left: 540, top: 440, transform: `translate(-50%, -50%) scale(${t >= e.title.s ? Math.min(1.1, 2.2 - 1.2 * kc) : 0}) rotate(-6deg)`, opacity: Math.min(1, kc * 2),
+        background: RED, color: '#fff', borderRadius: 30, padding: '30px 46px', fontFamily: G, fontWeight: 800, fontSize: 88, whiteSpace: 'nowrap', boxShadow: '0 16px 40px rgba(224,71,62,0.35)'}}>{e.title.text}</div>
+    </div>);
+  }
+
+  if (e.k === 'm_steps') {
+    // numbered flow (vertical or horizontal), arrow grows between steps, optional final pill
+    const hz = e.dir === 'h';
+    const items = e.items.filter((it: any) => t >= it.s);
+    return wrap(<div style={{display: 'flex', flexDirection: hz ? 'row' : 'column', alignItems: 'center', justifyContent: 'center', gap: 0, margin: '0 40px'}}>
+      {items.map((it: any, j: number) => { const ki = pop(it.s), hot = j === items.length - 1;
+        return <React.Fragment key={j}>
+          {j ? <div style={{width: hz ? 70 * ki : 8, height: hz ? 8 : 64 * ki, background: MUTE, borderRadius: 4, position: 'relative', margin: hz ? '0 6px' : '6px 0'}}>
+            <div style={{position: 'absolute', ...(hz ? {right: -10, top: -12, borderTop: '16px solid transparent', borderBottom: '16px solid transparent', borderLeft: `22px solid ${MUTE}`} : {left: -12, bottom: -10, borderLeft: '16px solid transparent', borderRight: '16px solid transparent', borderTop: `22px solid ${MUTE}`}), width: 0, height: 0}} /></div> : null}
+          <div style={{display: 'flex', alignItems: 'center', gap: 22, opacity: Math.min(1, ki * 1.6), transform: `scale(${0.6 + 0.4 * ki})`, background: hot ? BLUE : '#fff', color: hot ? '#fff' : INK,
+            border: `4px solid ${hot ? BLUE : LINE}`, borderRadius: 24, padding: hz ? '22px 28px' : '22px 40px', boxShadow: hot ? '0 14px 36px rgba(35,82,232,0.3)' : 'none', minWidth: hz ? 0 : 640}}>
+            {e.num !== false ? <div style={{width: 64, height: 64, borderRadius: '50%', background: hot ? '#fff' : BLUE, color: hot ? BLUE : '#fff', fontWeight: 900, fontSize: 40, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0}}>{j + 1}</div> : null}
+            <div style={{fontWeight: 900, fontSize: hz ? 54 : 56, letterSpacing: -1, whiteSpace: 'nowrap'}}>{it.text}</div>
+          </div></React.Fragment>; })}
+      {e.last && t >= e.last.s ? <div style={{marginTop: hz ? 0 : 40, opacity: Math.min(1, pop(e.last.s) * 1.6), transform: `scale(${0.6 + 0.4 * pop(e.last.s)}) rotate(-4deg)`,
+        fontFamily: G, fontWeight: 800, fontSize: 72, color: RED, border: `6px solid ${RED}`, borderRadius: 18, padding: '10px 34px', background: '#fff'}}>{e.last.text}</div> : null}
+    </div>);
+  }
+
+  if (e.k === 'm_note') {
+    // Q/A notebook: headers, typed rows, fold the answer half behind, then flip to show answers; speech bubbles
+    const W = e.w ?? 960, H = e.h ?? 520, half = W / 2;
+    const fp = e.fold != null ? cl((t - e.fold) / 0.7) : 0, fe = 1 - Math.pow(1 - fp, 3);
+    const flp = e.flip != null ? cl((t - e.flip) / 0.6) : 0, fl = 1 - Math.pow(1 - flp, 3);
+    const shift = (half / 2) * fe;   // folded strip recentres
+    const page = (side: 'q' | 'a') => <div style={{position: 'absolute', inset: 0, background: side === 'q' ? '#FFFDF6' : '#F6FAFF', padding: '28px 30px',
+      backgroundImage: 'repeating-linear-gradient(transparent 0 66px, rgba(35,82,232,0.12) 66px 69px)', backgroundPositionY: 96}}>
+      <div style={{display: 'inline-block', background: side === 'q' ? INK : BLUE, color: '#fff', fontWeight: 900, fontSize: 40, padding: '6px 22px', borderRadius: 10}}>{side === 'q' ? e.qh : e.ah}</div>
+      <div style={{marginTop: 34, display: 'flex', flexDirection: 'column', gap: 30}}>
+        {e.rows.map((r: any, j: number) => <div key={j} style={{fontFamily: DISPLAY.hand, fontSize: e.fs ?? 76, lineHeight: 1.1, whiteSpace: 'pre-line', color: side === 'q' ? INK : BLUE, minHeight: 60}}>
+          {side === 'q' ? type(r.q, t, r.qs, r.qd) : type(r.a, t, r.as, r.ad)}</div>)}
+      </div></div>;
+    // during flip the strip turns 180°: front = question half, back = answer half
+    const showAns = fl > 0.5;
+    const strip = fe >= 1 && e.flip != null;
+    const bub = (e.bubbles ?? []).filter((b: any) => t >= b.s).pop(), kb = bub ? pop(bub.s) : 0;
+    return wrap(<div style={{position: 'relative', height: H + 260}}>
+      <div style={{position: 'absolute', left: (1080 - W) / 2 + shift, top: 0, width: W, height: H, perspective: 2200}}>
+        {strip ? <div style={{position: 'absolute', left: 0, top: 0, width: half, height: H, borderRadius: 20, overflow: 'hidden', ...card, transform: `rotateY(${fl * 180}deg) scaleX(${showAns ? -1 : 1})`}}>
+            {page(showAns ? 'a' : 'q')}</div>
+          : <>
+            <div style={{position: 'absolute', left: 0, top: 0, width: half, height: H, overflow: 'hidden', borderRadius: '20px 0 0 20px', border: `3px solid ${LINE}`, boxShadow: '0 16px 44px rgba(20,30,60,0.14)'}}>{page('q')}</div>
+            <div style={{position: 'absolute', left: half, top: 0, width: half, height: H, transformOrigin: '0 50%', transform: `rotateY(${-178 * fe}deg)`, transformStyle: 'preserve-3d'}}>
+              <div style={{position: 'absolute', inset: 0, overflow: 'hidden', borderRadius: '0 20px 20px 0', border: `3px solid ${LINE}`, backfaceVisibility: 'hidden', boxShadow: `0 16px 44px rgba(20,30,60,${0.14 + 0.2 * Math.sin(fe * Math.PI)})`}}>{page('a')}
+                <div style={{position: 'absolute', inset: 0, background: `rgba(10,20,40,${0.35 * fe})`}} /></div>
+              <div style={{position: 'absolute', inset: 0, borderRadius: '20px 0 0 20px', background: '#EDEFF4', transform: 'rotateY(180deg)', backfaceVisibility: 'hidden', border: `3px solid ${LINE}`}} />
+            </div>
+            <div style={{position: 'absolute', left: half - 2, top: -10, width: 4, height: H + 20, backgroundImage: `repeating-linear-gradient(${MUTE} 0 16px, transparent 16px 28px)`, opacity: 1 - fe}} />
+          </>}
+      </div>
+      {e.fold != null && t >= e.fold - 0.2 && t < e.fold + 1.2 ? <div style={{position: 'absolute', left: 540 + 140, top: -70, fontFamily: G, fontWeight: 800, fontSize: 60, color: RED,
+        opacity: cl((t - e.fold + 0.2) / 0.2) * cl((e.fold + 1.2 - t) / 0.3), transform: 'rotate(-8deg)'}}>딱! 접기</div> : null}
+      {bub ? <div style={{position: 'absolute', left: 0, right: 0, top: H + 50, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 18, opacity: Math.min(1, kb * 1.6), transform: `scale(${0.7 + 0.3 * kb})`}}>
+        <Emo n={bub.emoji ?? 'handmouth'} z={110} />
+        <div style={{position: 'relative', background: bub.c === 'q' ? INK : BLUE, color: '#fff', borderRadius: 30, padding: '20px 36px', fontWeight: 900, fontSize: 48, whiteSpace: 'nowrap'}}>
+          {rows(bub.text, '#FFD84D')}<div style={{position: 'absolute', left: -18, top: '50%', marginTop: -16, borderTop: '16px solid transparent', borderBottom: '16px solid transparent', borderRight: `22px solid ${bub.c === 'q' ? INK : BLUE}`}} /></div>
+      </div> : null}
+    </div>);
+  }
+
+  if (e.k === 'm_vs') {
+    // two columns: bad way (red ✕) vs good way (blue ○); each column header, emoji, verdict
+    return wrap(<div style={{display: 'flex', gap: 30, margin: '0 50px'}}>
+      {e.cols.map((c: any, j: number) => { const kc = t >= c.s ? pop(c.s) : 0, kv = t >= c.vs ? pop(c.vs) : 0, col = c.good ? BLUE : RED;
+        const dim = c.good ? 1 : (e.cols[1] && t >= e.cols[1].s ? 0.55 : 1);
+        return <div key={j} style={{flex: 1, ...card, borderColor: kv ? col : LINE, borderWidth: 5, padding: '34px 20px 36px', textAlign: 'center', opacity: Math.min(1, kc * 1.6) * dim, transform: `translateY(${(1 - kc) * 60}px) scale(${c.good && kv ? 1 + 0.04 * kv : 1})`}}>
+          <Emo n={c.emoji} z={150} k={kc} />
+          <div style={{fontWeight: 900, fontSize: 52, color: INK, marginTop: 16, letterSpacing: -1}}>{rows(c.title, col)}</div>
+          <div style={{marginTop: 30, opacity: Math.min(1, kv * 1.6), transform: `scale(${0.6 + 0.4 * kv})`}}>
+            <svg viewBox="0 0 100 100" width={110} height={110}>{c.good ? <circle cx={50} cy={50} r={36} stroke={col} strokeWidth={12} fill="none" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - cl((t - c.vs) / 0.4)} />
+              : <path d="M18 18 L82 82 M82 18 L18 82" stroke={col} strokeWidth={12} strokeLinecap="round" fill="none" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - cl((t - c.vs) / 0.4)} />}</svg>
+            <div style={{fontWeight: 900, fontSize: 46, color: col, marginTop: 8}}>{rows(c.verdict, INK)}</div></div>
+        </div>; })}
+    </div>);
+  }
+
+  if (e.k === 'm_flash') {
+    // flashcards that flip (front → back) on cue
+    return wrap(<div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 34}}>
+      {e.cards.filter((c: any) => t >= c.s).map((c: any, j: number) => { const kc = pop(c.s), fp = cl((t - c.flip) / 0.5), back = fp > 0.5;
+        return <div key={j} style={{display: 'flex', alignItems: 'center', gap: 24, opacity: Math.min(1, kc * 1.6), transform: `translateX(${(1 - kc) * (j % 2 ? 200 : -200)}px)`}}>
+          {c.tag ? <div style={{width: 210, textAlign: 'right', fontWeight: 900, fontSize: 40, color: MUTE}}>{c.tag}</div> : null}
+          <div style={{perspective: 1600}}>
+            <div style={{width: 560, height: 210, ...card, borderColor: back ? BLUE : INK, borderWidth: 5, display: 'flex', alignItems: 'center', justifyContent: 'center',
+              transform: `rotateX(${fp * 180}deg) scaleY(${back ? -1 : 1})`, background: back ? '#EEF3FF' : '#fff'}}>
+              <div style={{fontFamily: back === c.backSerif ? 'Georgia, serif' : undefined, fontWeight: back === c.backSerif ? 400 : 900, fontSize: 84, color: back ? BLUE : INK}}>{back ? c.back : c.front}</div>
+            </div></div></div>; })}
+    </div>);
+  }
+
+  if (e.k === 'm_speed') {
+    // speedometer: needle low while writing (pencil), swings high when speaking (mouth)
+    const sw = e.fast != null ? cl((t - e.fast) / 0.8) : 0, ease = 1 - Math.pow(1 - sw, 3);
+    const ang = -70 + 130 * ease + Math.sin(t * 20) * 2 * sw;
+    const ks = t >= e.fast ? pop(e.fast) : 0;
+    return wrap(<div style={{display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+      <div style={{position: 'relative', width: 640, height: 360}}>
+        <svg viewBox="0 0 640 360" width={640} height={360}>
+          <path d="M60 330 A260 260 0 0 1 580 330" fill="none" stroke="#EEF1F6" strokeWidth={50} />
+          <path d="M60 330 A260 260 0 0 1 580 330" fill="none" stroke={BLUE} strokeWidth={50} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - (0.15 + 0.75 * ease)} />
+          <g transform={`rotate(${ang} 320 330)`}><path d="M308 330 L320 110 L332 330 Z" fill={INK} /></g><circle cx={320} cy={330} r={26} fill={INK} />
+        </svg>
+        <div style={{position: 'absolute', left: 0, right: 0, top: 160, textAlign: 'center', fontFamily: G, fontWeight: 800, fontSize: 64, color: sw ? RED : MUTE}}>{sw ? '속도 UP!' : ''}</div>
+      </div>
+      <div style={{display: 'flex', gap: 40, marginTop: 30}}>
+        {[{n: 'nerd', l: '✏️ 쓰면서', on: !sw}, {n: 'handmouth', l: '🗣 말로 뱉기', on: sw > 0}].map((b, j) => <div key={j} style={{display: 'flex', alignItems: 'center', gap: 14, ...card,
+          padding: '16px 30px', borderColor: b.on ? (j ? RED : BLUE) : LINE, borderWidth: 5, opacity: j && !ks ? 0.25 : b.on ? 1 : 0.5, transform: `scale(${j ? 0.9 + 0.1 * Math.min(1, ks) : 1})`}}>
+          <span style={{fontWeight: 900, fontSize: 48, color: INK}}>{b.l}</span></div>)}
+      </div>
+    </div>);
+  }
+
+  if (e.k === 'm_cal') {
+    // 7-day strip: circles drawn on day 1, 3, 7 with what-to-do labels; then everything flows into long-term memory box
+    const days = [1, 2, 3, 4, 5, 6, 7], ltm = e.ltm != null && t >= e.ltm ? pop(e.ltm) : 0;
+    const big = e.big != null && t >= e.big ? pop(e.big) : 0;
+    return wrap(<div style={{position: 'relative', height: 900}}>
+      <div style={{textAlign: 'center', fontFamily: G, fontWeight: 800, fontSize: 120, color: INK, letterSpacing: 4, opacity: Math.min(1, big * 1.5), transform: `scale(${0.6 + 0.4 * big})`}}>
+        복습 <span style={{color: RED}}>1·3·7</span></div>
+      <div style={{position: 'absolute', left: 50, right: 50, top: 210, display: 'flex', gap: 14}}>
+        {days.map((d, j) => { const hit = (e.hits ?? []).find((h: any) => h.d === d), kh = hit && t >= hit.s ? cl((t - hit.s) / 0.4) : 0, kp = hit && t >= hit.s ? pop(hit.s) : 0;
+          return <div key={j} style={{flex: 1, position: 'relative'}}>
+            <div style={{height: 150, ...card, borderRadius: 18, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', background: kh ? '#EEF3FF' : '#fff', transform: `scale(${1 + 0.12 * Math.sin(kp * Math.PI)})`}}>
+              <div style={{fontWeight: 700, fontSize: 26, color: MUTE}}>DAY</div><div style={{fontWeight: 900, fontSize: 64, color: kh ? BLUE : '#C5CBD6'}}>{d}</div></div>
+            {hit ? <svg style={{position: 'absolute', left: -16, top: -16, overflow: 'visible'}} width={150} height={182}><ellipse cx={75} cy={91} rx={74} ry={92} fill="none" stroke={RED} strokeWidth={7} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - kh} strokeLinecap="round" /></svg> : null}
+            {hit && t >= hit.s ? <div style={{position: 'absolute', left: '50%', top: 196, transform: `translateX(-50%) scale(${0.6 + 0.4 * kp})`, transformOrigin: '50% 0', opacity: Math.min(1, kp * 1.6),
+              background: hit.c === 'end' ? INK : BLUE, color: '#fff', borderRadius: 16, padding: '12px 18px', fontWeight: 900, fontSize: 34, lineHeight: 1.2, textAlign: 'center', whiteSpace: 'nowrap'}}>{rows(hit.label, '#FFD84D')}</div> : null}
+          </div>; })}
+      </div>
+      {ltm ? <div style={{position: 'absolute', left: 0, right: 0, top: 560, display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: Math.min(1, ltm * 1.6)}}>
+        <div style={{width: 10, height: 70 * Math.min(1, ltm), background: BLUE, borderRadius: 5}} />
+        <div style={{display: 'flex', alignItems: 'center', gap: 20, background: BLUE, color: '#fff', borderRadius: 26, padding: '22px 46px', transform: `scale(${0.6 + 0.4 * ltm})`, boxShadow: '0 16px 40px rgba(35,82,232,0.35)'}}>
+          <Emo n="sparkles" z={90} /><span style={{fontFamily: G, fontWeight: 800, fontSize: 76}}>장기 기억 저장!</span></div></div> : null}
+    </div>);
+  }
+
+  if (e.k === 'm_comment') {
+    // Instagram-like comment row typing the keyword
+    const kc = pop(e.s);
+    return wrap(<div style={{margin: '0 70px', ...card, padding: '26px 32px', display: 'flex', alignItems: 'center', gap: 22, transform: `scale(${0.85 + 0.15 * kc})`}}>
+      <div style={{width: 80, height: 80, borderRadius: '50%', background: '#E3EBFF', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 44}}>🙋</div>
+      <div style={{flex: 1}}><div style={{fontWeight: 700, fontSize: 30, color: MUTE}}>댓글 달기...</div>
+        <div style={{fontWeight: 900, fontSize: 56, color: INK}}>{type(e.text, t, e.ts, 0.6)}<span style={{opacity: Math.floor(t * 2.5) % 2 ? 0 : 1, color: BLUE}}>|</span></div></div>
+      <div style={{fontWeight: 900, fontSize: 40, color: t >= e.ts + 0.8 ? '#0095F6' : '#B9D9F5'}}>게시</div>
+    </div>);
+  }
+  return null;
+};
