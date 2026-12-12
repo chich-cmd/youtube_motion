@@ -226,5 +226,100 @@ export const Mm: React.FC<P> = ({e, t, pop, BLUE, RED}) => {
       <div style={{fontWeight: 900, fontSize: 40, color: t >= e.ts + 0.8 ? '#0095F6' : '#B9D9F5'}}>게시</div>
     </div>);
   }
+  if (e.k === 'm_fog') {
+    // sentence where unknown words are grey blobs; question tags pop over them; optional verdict stamp
+    return wrap(<div style={{display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+      {e.label ? <div style={{fontWeight: 900, fontSize: 44, color: MUTE, marginBottom: 26}}>{e.label}</div> : null}
+      <div style={{...card, margin: '0 50px', padding: '90px 40px 50px', display: 'flex', flexWrap: 'wrap', justifyContent: 'center', columnGap: 22, rowGap: 80}}>
+        {e.words.map((w: any, j: number) => { const kq = w.q && t >= w.q.s ? pop(w.q.s) : 0;
+          return <div key={j} style={{position: 'relative'}}>
+            {w.fog ? <div style={{width: w.w ?? 200, height: 78, borderRadius: 14, background: 'repeating-linear-gradient(-45deg, #D5DAE4 0 14px, #E4E8F0 14px 28px)', marginTop: 10}} />
+              : <span style={{fontFamily: 'Georgia, serif', fontSize: 76, color: INK}}>{w.t}</span>}
+            {w.q ? <div style={{position: 'absolute', left: '50%', bottom: '100%', transform: `translate(-50%, -6px) scale(${0.5 + 0.5 * kq})`, opacity: Math.min(1, kq * 2), whiteSpace: 'nowrap',
+              background: w.q.c === 'r' ? RED : BLUE, color: '#fff', fontWeight: 900, fontSize: 34, padding: '4px 16px', borderRadius: 10}}>{w.q.text}</div> : null}
+          </div>; })}
+      </div>
+      {e.stamp && t >= e.stamp.s ? <div style={{marginTop: 44, transform: `scale(${Math.min(1.1, 2 - pop(e.stamp.s))}) rotate(-5deg)`, opacity: Math.min(1, pop(e.stamp.s) * 2), border: `7px solid ${RED}`, color: RED,
+        borderRadius: 18, padding: '8px 36px', fontFamily: G, fontWeight: 800, fontSize: 78, background: '#fff'}}>{e.stamp.text}</div> : null}
+    </div>);
+  }
+
+  if (e.k === 'm_count') {
+    // workbook + big counter rolling up to n
+    const p = cl((t - (e.cs ?? e.s)) / (e.cd ?? 1.2)), v = Math.round((1 - Math.pow(1 - p, 3)) * e.n);
+    const kb = e.book && t >= e.book.s ? pop(e.book.s) : 0;
+    return wrap(<div style={{display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+      <div style={{fontWeight: 900, fontSize: 48, color: MUTE}}>{e.label}</div>
+      <div style={{fontFamily: G, fontWeight: 800, fontSize: 250, color: BLUE, lineHeight: 1.05, letterSpacing: -6}}>{v}<span style={{fontSize: 110, color: INK}}>{e.unit}</span></div>
+      {e.sub ? <div style={{fontWeight: 900, fontSize: 52, color: INK, opacity: cl((t - e.sub.s) / 0.3)}}>{rows(e.sub.text, RED)}</div> : null}
+      {e.book && t >= e.book.s ? <div style={{marginTop: 46, display: 'flex', alignItems: 'center', gap: 30, opacity: Math.min(1, kb * 1.6), transform: `translateY(${(1 - kb) * 60}px) rotate(${-3 + 3 * kb}deg)`}}>
+        <div style={{width: 250, height: 330, borderRadius: '8px 22px 22px 8px', background: `linear-gradient(90deg, #1B3FB8 0 22px, ${BLUE} 22px)`, boxShadow: '0 18px 40px rgba(20,30,60,0.3)', color: '#fff', padding: '40px 20px 0 44px'}}>
+          <div style={{fontWeight: 900, fontSize: 52, lineHeight: 1.15}}>{rows(e.book.title, '#FFD84D')}</div>
+          <div style={{marginTop: 30, background: '#fff', color: BLUE, display: 'inline-block', fontWeight: 900, fontSize: 30, padding: '4px 14px', borderRadius: 8}}>{e.book.tag}</div></div>
+        <div style={{fontWeight: 900, fontSize: 54, color: INK, lineHeight: 1.3}}>{rows(e.book.text, BLUE)}</div>
+      </div> : null}
+    </div>);
+  }
+
+  if (e.k === 'm_cross') {
+    // 해설지 (left) vs English (right): chunks; focus moves left → right; chunk links + thought bubbles
+    const side = e.right != null && t >= e.right ? 1 : 0, ks = e.right != null ? cl((t - e.right) / 0.4) : 0;
+    const th = (e.thoughts ?? []).filter((q: any) => t >= q.s).pop(), kt = th ? pop(th.s) : 0;
+    const col = (lang: 'ko' | 'en', on: boolean) => <div style={{flex: 1, ...card, padding: '26px 22px', borderColor: on ? BLUE : LINE, borderWidth: 5, opacity: on ? 1 : 0.45, transform: `scale(${on ? 1 : 0.96})`}}>
+      <div style={{display: 'inline-block', background: lang === 'ko' ? INK : BLUE, color: '#fff', fontWeight: 900, fontSize: 36, padding: '4px 18px', borderRadius: 10, marginBottom: 20}}>{lang === 'ko' ? '해설지' : '영어 문장'}</div>
+      <div style={{display: 'flex', flexDirection: 'column', gap: 14}}>
+        {e.chunks.map((c: any, j: number) => { const hl = th && th.i?.includes(j);
+          return <div key={j} style={{fontFamily: lang === 'en' ? 'Georgia, serif' : undefined, fontWeight: lang === 'en' ? 400 : 800, fontSize: lang === 'en' ? 60 : 54, color: INK, padding: '4px 10px', borderRadius: 10,
+            background: hl && on ? (th.c === 'r' ? 'rgba(255,150,150,0.45)' : 'rgba(255,222,0,0.6)') : 'transparent', borderBottom: `3px dashed ${LINE}`}}>{lang === 'en' ? c.en : c.ko}</div>; })}
+      </div></div>;
+    return wrap(<div style={{position: 'relative'}}>
+      <div style={{display: 'flex', gap: 22, margin: '0 36px', alignItems: 'stretch'}}>{col('ko', !side || ks < 1)}{col('en', side > 0)}</div>
+      <div style={{position: 'absolute', left: '50%', top: 300, transform: `translate(-50%, 0) scale(${0.7 + 0.3 * Math.abs(Math.sin(t * 3))})`, width: 84, height: 84, borderRadius: '50%', background: '#fff', border: `4px solid ${BLUE}`,
+        display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 900, fontSize: 46, color: BLUE}}>⇄</div>
+      {e.order ? <div style={{display: 'flex', justifyContent: 'center', gap: 16, marginTop: 34}}>{e.order.filter((o: any) => t >= o.s).map((o: any, j: number) =>
+        <div key={j} style={{fontWeight: 900, fontSize: 44, color: '#fff', background: j ? BLUE : INK, borderRadius: 999, padding: '10px 30px', transform: `scale(${0.6 + 0.4 * pop(o.s)})`}}>{o.text}</div>)}</div> : null}
+      {th ? <div style={{position: 'absolute', left: 0, right: 0, top: e.thoughtY ?? 740, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 16, opacity: Math.min(1, kt * 1.6), transform: `scale(${0.7 + 0.3 * kt})`}}>
+        <Emo n={th.emoji ?? 'thinking'} z={110} /><div style={{background: '#fff', border: `5px solid ${INK}`, borderRadius: 40, padding: '16px 36px', fontWeight: 900, fontSize: 52, color: INK}}>{rows(th.text, BLUE)}</div></div> : null}
+    </div>);
+  }
+
+  if (e.k === 'm_loop') {
+    // circular arrow spinning, lap counter with checks; tags (가볍게 / 빠르게 / 여러 번)
+    const laps = (e.laps ?? []).filter((l: number) => t >= l).length, spin = (t - e.s) * (e.rps ?? 1.2) * 360;
+    return wrap(<div style={{display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+      <div style={{display: 'flex', gap: 18}}>{(e.tags ?? []).filter((g: any) => t >= g.s).map((g: any, j: number) => <div key={j} style={{fontWeight: 900, fontSize: 52, color: j === 1 ? '#fff' : INK, background: j === 1 ? RED : '#fff',
+        border: `4px solid ${j === 1 ? RED : INK}`, borderRadius: 999, padding: '10px 30px', transform: `scale(${0.6 + 0.4 * pop(g.s)})`}}>{g.text}</div>)}</div>
+      <div style={{position: 'relative', width: 420, height: 420, marginTop: 40}}>
+        <svg viewBox="0 0 200 200" width={420} height={420} style={{transform: `rotate(${spin}deg)`}}>
+          <path d="M100 20 A80 80 0 1 1 30 62" fill="none" stroke={BLUE} strokeWidth={16} strokeLinecap="round" />
+          <path d="M14 48 L30 66 L48 52" fill="none" stroke={BLUE} strokeWidth={16} strokeLinecap="round" strokeLinejoin="round" /></svg>
+        <div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: G, fontWeight: 800, fontSize: 150, color: INK}}>×{Math.max(1, laps)}</div>
+      </div>
+      <div style={{display: 'flex', gap: 24, marginTop: 30}}>{[0, 1, 2].map((j) => <div key={j} style={{width: 90, height: 90, borderRadius: '50%', border: `6px solid ${j < laps ? BLUE : LINE}`, background: j < laps ? BLUE : '#fff',
+        display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: 54, fontWeight: 900, transform: `scale(${j < laps ? 1 + 0.15 * Math.sin(cl((t - e.laps[j]) / 0.3) * Math.PI) : 1})`}}>{j < laps ? '✓' : ''}</div>)}</div>
+      {e.sub && t >= e.sub.s ? <div style={{marginTop: 30, fontWeight: 900, fontSize: 56, color: INK, opacity: Math.min(1, pop(e.sub.s) * 1.6)}}>{rows(e.sub.text, RED)}</div> : null}
+    </div>);
+  }
+
+  if (e.k === 'm_merge') {
+    // two pills slide in from both sides and merge into one result card
+    const m = e.join != null ? cl((t - e.join) / 0.6) : 0, me = 1 - Math.pow(1 - m, 3), kr = e.res && t >= e.res.s ? pop(e.res.s) : 0;
+    const pill = (txt: string, s: number, dir: number, c: string) => { const kp = t >= s ? pop(s) : 0;
+      return <div style={{position: 'absolute', top: 0, left: '50%', transform: `translateX(calc(-50% + ${dir * (260 * (1 - me) + (1 - kp) * 400)}px)) scale(${1 - 0.1 * me})`, opacity: Math.min(1, kp * 2),
+        background: c, color: '#fff', fontWeight: 900, fontSize: 70, borderRadius: 999, padding: '22px 56px', whiteSpace: 'nowrap', boxShadow: '0 14px 34px rgba(20,30,60,0.22)'}}>{txt}</div>; };
+    return wrap(<div style={{position: 'relative', height: 820}}>
+      {e.title ? <div style={{position: 'absolute', top: -10, left: 0, right: 0, textAlign: 'center', fontWeight: 900, fontSize: 50, color: MUTE}}>{e.title}</div> : null}
+      <div style={{position: 'absolute', top: 110, left: 0, right: 0, height: 140, opacity: 1 - cl((m - 0.85) / 0.15)}}>{pill(e.a, e.as, -1, INK)}{pill(e.b, e.bs, 1, BLUE)}
+        {m < 0.85 ? <div style={{position: 'absolute', left: '50%', top: 22, transform: 'translateX(-50%)', fontFamily: G, fontWeight: 800, fontSize: 90, color: RED}}>+</div> : null}</div>
+      {m > 0.8 ? <div style={{position: 'absolute', top: 100, left: 0, right: 0, display: 'flex', justifyContent: 'center', transform: `scale(${0.8 + 0.2 * cl((m - 0.8) / 0.2)})`}}>
+        <div style={{background: `linear-gradient(90deg, ${INK}, ${BLUE})`, color: '#fff', fontWeight: 900, fontSize: 70, borderRadius: 999, padding: '22px 56px', whiteSpace: 'nowrap'}}>{e.ab}</div></div> : null}
+      {e.x && t >= e.x.s ? <div style={{position: 'absolute', top: 300, left: 0, right: 0, textAlign: 'center', fontWeight: 900, fontSize: 54, color: MUTE, opacity: Math.min(1, pop(e.x.s) * 1.6)}}>
+        <span style={{textDecoration: 'line-through', textDecorationColor: RED, textDecorationThickness: 7}}>{e.x.text}</span> <span style={{color: RED}}>✕</span></div> : null}
+      {e.res && t >= e.res.s ? <div style={{position: 'absolute', top: 440, left: 0, right: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: Math.min(1, kr * 1.6)}}>
+        <div style={{width: 10, height: 70 * Math.min(1, kr), background: BLUE, borderRadius: 5}} />
+        <div style={{display: 'flex', alignItems: 'center', gap: 18, background: '#fff', border: `6px solid ${BLUE}`, borderRadius: 26, padding: '18px 40px', transform: `scale(${0.6 + 0.4 * kr})`, boxShadow: '0 16px 40px rgba(35,82,232,0.25)'}}>
+          <Emo n="sparkles" z={86} /><span style={{fontFamily: G, fontWeight: 800, fontSize: 70, color: BLUE}}>{e.res.text}</span></div></div> : null}
+    </div>);
+  }
   return null;
 };
