@@ -234,7 +234,8 @@ export const Mm: React.FC<P> = ({e, t, pop, BLUE, RED}) => {
         {e.words.map((w: any, j: number) => { const kq = w.q && t >= w.q.s ? pop(w.q.s) : 0;
           return <div key={j} style={{position: 'relative'}}>
             {w.fog ? <div style={{width: w.w ?? 200, height: 78, borderRadius: 14, background: 'repeating-linear-gradient(-45deg, #D5DAE4 0 14px, #E4E8F0 14px 28px)', marginTop: 10}} />
-              : <span style={{fontFamily: 'Georgia, serif', fontSize: 76, color: INK}}>{w.t}</span>}
+              : <span style={{fontFamily: 'Georgia, serif', fontSize: 76, color: INK, padding: '0 6px', borderRadius: 8, background: w.mark && kq ? (w.q?.c === 'r' ? 'rgba(255,150,150,0.4)' : 'rgba(255,222,0,0.55)') : 'transparent',
+                  textDecoration: w.mark ? 'underline' : 'none', textDecorationStyle: 'wavy', textDecorationColor: w.q?.c === 'r' ? RED : BLUE, textUnderlineOffset: 12}}>{w.t}</span>}
             {w.q ? <div style={{position: 'absolute', left: '50%', bottom: '100%', transform: `translate(-50%, -6px) scale(${0.5 + 0.5 * kq})`, opacity: Math.min(1, kq * 2), whiteSpace: 'nowrap',
               background: w.q.c === 'r' ? RED : BLUE, color: '#fff', fontWeight: 900, fontSize: 34, padding: '4px 16px', borderRadius: 10}}>{w.q.text}</div> : null}
           </div>; })}
