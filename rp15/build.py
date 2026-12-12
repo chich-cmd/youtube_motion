@@ -40,7 +40,7 @@ add(s=0.0, e=P1, k='m_big', y=470, size=112, lines=[{'s': 0.0, 'text': '해석 �
 # 2 문법부터 ✕ -> fog sentence
 P2 = at('눈에'); P3 = at('대신')
 add(s=P1, e=P2, k='m_vs', y=Y + 60, cols=[{'s': P1, 'vs': at('비추천'), 'emoji': 'books', 'title': '{문법}부터\n시작', 'verdict': '비추천'},
-    {'s': P1 + 0.6, 'vs': at('비추천') + 0.3, 'emoji': 'bulb', 'title': '{단어} 노출\n먼저', 'verdict': '이게 먼저!', 'good': True}])
+    {'s': P1 + 0.6, 'vs': at('비추천') + 0.3, 'emoji': 'bulb', 'title': '{단어 + 문장구조}\n노출 먼저', 'verdict': '이게 먼저!', 'good': True}])
 add(s=P2, e=P3, k='m_fog', y=Y + 80, label='단어를 모르면 문장이 이렇게 보여요', words=[{'t': 'The'}, {'fog': True, 'w': 230, 'q': {'s': at('동사'), 'text': '형용사?'}},
     {'fog': True, 'w': 210}, {'fog': True, 'w': 250, 'q': {'s': at('동사') + 0.4, 'text': '동사?'}}, {'t': 'the'}, {'fog': True, 'w': 260}, {'fog': True, 'w': 180, 'q': {'s': at('모르니'), 'text': '???', 'c': 'r'}}],
     stamp={'s': at('적용이'), 'text': '문법 적용 ✕'})
