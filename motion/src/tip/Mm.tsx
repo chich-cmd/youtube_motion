@@ -333,8 +333,11 @@ export const Mm: React.FC<P> = ({e, t, pop, BLUE, RED}) => {
       <div style={{marginTop: 34, display: 'flex', flexDirection: 'column', gap: 26, width: 900}}>
         {books.map((b: any, j: number) => { const kk = pop(b.s), last = j === books.length - 1;
           return <div key={j} style={{display: 'flex', alignItems: 'stretch', ...card, overflow: 'hidden', opacity: Math.min(1, kk * 1.6) * (last || !e.dim ? 1 : 0.5), transform: `translateX(${(1 - kk) * 300}px)`}}>
-            <div style={{width: 120, background: b.col ?? BLUE, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontFamily: G, fontWeight: 800, fontSize: 40, writingMode: 'vertical-rl', letterSpacing: 6}}>{b.icon ?? ''}</div>
+            {b.img ? <div style={{width: 170, background: '#F2F4F8', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 14}}>
+              <Img src={staticFile(b.img)} style={{width: 142, borderRadius: 6, boxShadow: '0 6px 16px rgba(0,0,0,0.25)', transform: `rotate(${-4 * (1 - kk)}deg)`}} /></div>
+            : <div style={{width: 120, background: b.col ?? BLUE, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontFamily: G, fontWeight: 800, fontSize: 40, writingMode: 'vertical-rl', letterSpacing: 6}}>{b.icon ?? ''}</div>}
             <div style={{flex: 1, padding: '22px 30px'}}>
+              {b.name ? <div style={{fontWeight: 800, fontSize: 30, color: MUTE, marginBottom: 4}}>{b.name}</div> : null}
               <div style={{fontWeight: 900, fontSize: last ? 56 : 48, color: INK, letterSpacing: -1}}>{rows(b.title, BLUE)}</div>
               <div style={{display: 'flex', flexWrap: 'wrap', gap: 12, marginTop: 12}}>{(b.tags ?? []).filter((g: any) => t >= g.s).map((g: any, i: number) =>
                 <div key={i} style={{fontWeight: 900, fontSize: 36, color: g.c === 'r' ? '#fff' : BLUE, background: g.c === 'r' ? RED : '#E3EBFF', borderRadius: 999, padding: '6px 20px', transform: `scale(${0.6 + 0.4 * pop(g.s)})`}}>{g.text}</div>)}</div>
@@ -376,6 +379,35 @@ export const Mm: React.FC<P> = ({e, t, pop, BLUE, RED}) => {
       </div>
       {e.foot && t >= e.foot.s ? <div style={{marginTop: 36, display: 'flex', alignItems: 'center', gap: 16, opacity: Math.min(1, pop(e.foot.s) * 1.6), transform: `scale(${0.7 + 0.3 * pop(e.foot.s)})`}}>
         {e.foot.emoji ? <Emo n={e.foot.emoji} z={100} /> : null}<div style={{background: INK, color: '#fff', borderRadius: 20, padding: '14px 34px', fontWeight: 900, fontSize: 50}}>{rows(e.foot.text, '#FFD84D')}</div></div> : null}
+    </div>);
+  }
+  if (e.k === 'm_snote') {
+    // 구문 패턴 노트: 예문 (S/V/C chunks + the word I tripped on) / 의식법 / 해석법 / 복습 주기
+    const ch = e.chunk != null && t >= e.chunk, kc = ch ? pop(e.chunk) : 0;
+    const CC: any = {S: ['rgba(255,216,77,0.6)', '#B98900'], V: ['rgba(255,140,130,0.45)', RED], C: ['rgba(140,190,255,0.5)', BLUE]};
+    const bad = e.bad != null && t >= e.bad;
+    const row = (r: any, j: number) => t < r.s ? null : <div key={j} style={{display: 'flex', alignItems: 'flex-start', gap: 18, marginTop: 18, opacity: Math.min(1, pop(r.s) * 1.6), transform: `translateY(${(1 - pop(r.s)) * 30}px)`}}>
+      <div style={{flex: 'none', background: r.c === 'r' ? RED : BLUE, color: '#fff', fontWeight: 900, fontSize: 32, borderRadius: 12, padding: '6px 16px'}}>{r.tag}</div>
+      <div style={{fontWeight: 800, fontSize: 38, color: INK, lineHeight: 1.35, letterSpacing: -0.5}}>{rows(r.text, r.c === 'r' ? RED : BLUE)}</div></div>;
+    return wrap(<div style={{position: 'relative', width: 940, ...card, padding: '30px 40px 34px', backgroundImage: 'repeating-linear-gradient(#fff 0 58px, #EEF2F8 58px 60px)'}}>
+      <div style={{display: 'flex', alignItems: 'center', gap: 16}}>
+        <div style={{background: INK, color: '#FFD84D', fontWeight: 900, fontSize: 38, borderRadius: 12, padding: '6px 20px'}}>★ 나만의 구문 패턴 노트</div>
+        {e.cycle && t >= e.cycle.s ? <div style={{marginLeft: 'auto', border: `4px solid ${RED}`, color: RED, fontWeight: 900, fontSize: 32, borderRadius: 12, padding: '2px 14px', transform: `rotate(-6deg) scale(${pop(e.cycle.s)})`}}>{e.cycle.text}</div> : null}
+      </div>
+      <div style={{marginTop: 22, display: 'flex', alignItems: 'flex-start', gap: 18}}>
+        <div style={{flex: 'none', background: INK, color: '#fff', fontWeight: 900, fontSize: 32, borderRadius: 12, padding: '6px 16px', marginTop: 10}}>예문</div>
+        <div style={{fontFamily: DISPLAY.serif ?? 'serif', fontSize: 50, lineHeight: 1.75, color: INK}}>
+          {e.chunks.map((c: any, j: number) => <span key={j} style={{position: 'relative', background: ch ? CC[c.g][0] : 'transparent', borderRadius: 8, padding: '2px 4px', marginRight: 6, boxDecorationBreak: 'clone', WebkitBoxDecorationBreak: 'clone'}}>
+            {c.w.map((w: any, i: number) => <span key={i} style={w.bad && bad ? {color: RED, textDecoration: 'underline wavy', textDecorationColor: RED, textDecorationThickness: 3, textUnderlineOffset: 10} : {}}>{(i ? ' ' : '') + w.t}</span>)}
+            {ch ? <span style={{display: 'inline-block', marginLeft: 8, verticalAlign: 'middle', fontFamily: G, fontWeight: 900, fontSize: 26, lineHeight: 1, color: '#fff', background: CC[c.g][1], borderRadius: 8, padding: '5px 9px', transform: `scale(${kc})`}}>{c.g}</span> : null}
+          </span>)}
+        </div>
+      </div>
+      {e.badNote && bad ? <div style={{marginTop: 4, marginLeft: 112, display: 'inline-block', background: '#FDE7E5', color: RED, fontWeight: 900, fontSize: 34, borderRadius: 12, padding: '6px 18px', transform: `scale(${0.6 + 0.4 * pop(e.bad)})`, transformOrigin: '0 50%'}}>{e.badNote}</div> : null}
+      <div style={{height: 3, background: LINE, margin: '22px 0 4px'}} />
+      {(e.rows ?? []).map(row)}
+      {e.foot && t >= e.foot.s ? <div style={{marginTop: 26, display: 'flex', gap: 14, flexWrap: 'wrap', opacity: Math.min(1, pop(e.foot.s) * 1.6)}}>
+        {e.foot.items.map((f: string, i: number) => <div key={i} style={{background: '#F2F4F8', border: `2px solid ${LINE}`, color: INK, fontWeight: 800, fontSize: 32, borderRadius: 999, padding: '6px 20px'}}>{rows(f, RED)}</div>)}</div> : null}
     </div>);
   }
   return null;
