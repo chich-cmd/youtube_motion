@@ -397,7 +397,7 @@ export const Mm: React.FC<P> = ({e, t, pop, BLUE, RED}) => {
       <div style={{marginTop: 22, display: 'flex', alignItems: 'flex-start', gap: 18}}>
         <div style={{flex: 'none', background: INK, color: '#fff', fontWeight: 900, fontSize: 32, borderRadius: 12, padding: '6px 16px', marginTop: 10}}>예문</div>
         <div style={{fontFamily: DISPLAY.serif ?? 'serif', fontSize: 50, lineHeight: 1.75, color: INK}}>
-          {e.chunks.map((c: any, j: number) => <span key={j} style={{position: 'relative', background: ch ? CC[c.g][0] : 'transparent', borderRadius: 8, padding: '2px 4px', marginRight: 6, boxDecorationBreak: 'clone', WebkitBoxDecorationBreak: 'clone'}}>
+          {e.chunks.map((c: any, j: number) => <span key={j} style={{position: 'relative', borderRadius: 8, padding: '2px 4px', marginRight: 6, boxDecorationBreak: 'clone', WebkitBoxDecorationBreak: 'clone'}}>
             {c.w.map((w: any, i: number) => <span key={i} style={w.bad && bad ? {color: RED, textDecoration: 'underline wavy', textDecorationColor: RED, textDecorationThickness: 3, textUnderlineOffset: 10} : {}}>{(i ? ' ' : '') + w.t}</span>)}
             {ch ? <span style={{display: 'inline-block', marginLeft: 8, verticalAlign: 'middle', fontFamily: G, fontWeight: 900, fontSize: 26, lineHeight: 1, color: '#fff', background: CC[c.g][1], borderRadius: 8, padding: '5px 9px', transform: `scale(${kc})`}}>{c.g}</span> : null}
           </span>)}
