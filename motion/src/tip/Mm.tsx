@@ -23,6 +23,8 @@ export const Mm: React.FC<P> = ({e, t, pop, BLUE, RED}) => {
     // punchy title: words drop in one by one, optional emoji pops at the side
     return wrap(<div style={{textAlign: 'center'}}>
       {e.lines.map((ln: any, j: number) => { const kl = t >= ln.s ? pop(ln.s) : 0;
+        if (ln.pill) return <div key={j} style={{display: 'flex', justifyContent: 'center', margin: '10px 0', opacity: Math.min(1, kl * 1.6), transform: `scale(${(0.5 + 0.5 * kl) * (1 + 0.04 * Math.sin(t * 5))})`}}>
+          <div style={{background: ln.pill, color: '#fff', fontFamily: G, fontWeight: 800, fontSize: ln.size ?? 130, borderRadius: 999, padding: '20px 70px', letterSpacing: -2, boxShadow: '0 18px 44px rgba(20,30,60,0.25)'}}>{ln.text}</div></div>;
         return <div key={j} style={{fontFamily: G, fontWeight: 800, fontSize: ln.size ?? e.size ?? 96, lineHeight: 1.2, color: INK, letterSpacing: -2, opacity: Math.min(1, kl * 1.6),
           transform: `translateY(${(1 - kl) * -60}px) scale(${0.7 + 0.3 * kl})`}}>{rows(ln.text, ln.c ?? BLUE)}</div>; })}
       {e.emoji ? <div style={{display: 'flex', justifyContent: 'center', marginTop: 24}}><Emo n={e.emoji.n} z={e.emoji.z ?? 170} k={t >= e.emoji.s ? pop(e.emoji.s) : 0}
@@ -408,6 +410,47 @@ export const Mm: React.FC<P> = ({e, t, pop, BLUE, RED}) => {
       {(e.rows ?? []).map(row)}
       {e.foot && t >= e.foot.s ? <div style={{marginTop: 26, display: 'flex', gap: 14, flexWrap: 'wrap', opacity: Math.min(1, pop(e.foot.s) * 1.6)}}>
         {e.foot.items.map((f: string, i: number) => <div key={i} style={{background: '#F2F4F8', border: `2px solid ${LINE}`, color: INK, fontWeight: 800, fontSize: 32, borderRadius: 999, padding: '6px 20px'}}>{rows(f, RED)}</div>)}</div> : null}
+    </div>);
+  }
+  if (e.k === 'm_found') {
+    // 기본기 = foundation bricks: '문제 풀이' block waits greyed on top, 단어 + 해석 bricks slam in underneath, header + stamp
+    const kt = t >= e.top.s ? pop(e.top.s) : 0, kh = e.head && t >= e.head.s ? pop(e.head.s) : 0, ks = e.stamp && t >= e.stamp.s ? pop(e.stamp.s) : 0;
+    const brick = (b: any, j: number) => { const kb = t >= b.s ? pop(b.s) : 0, land = cl((t - b.s) / 0.25);
+      return <div key={j} style={{width: 400, height: 230, borderRadius: 30, background: b.c === 'blue' ? BLUE : INK, color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center',
+        fontFamily: G, fontWeight: 800, fontSize: 110, letterSpacing: -2, opacity: Math.min(1, kb * 2), transform: `translateY(${(1 - land) * -420}px) scale(${1 + 0.08 * Math.sin(cl((t - b.s - 0.25) / 0.3) * Math.PI)})`,
+        boxShadow: '0 20px 40px rgba(20,30,60,0.28)'}}>{b.text}</div>; };
+    return wrap(<div style={{display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+      <div style={{position: 'relative', opacity: Math.min(1, kt * 1.6) * (kh ? 0.55 : 1), transform: `scale(${0.7 + 0.3 * kt})`, border: `6px dashed ${MUTE}`, borderRadius: 30, padding: '26px 70px',
+        fontFamily: G, fontWeight: 800, fontSize: 80, color: kh ? MUTE : INK, background: '#fff'}}>{e.top.text}
+        {kh ? <div style={{position: 'absolute', right: -40, top: -36, background: MUTE, color: '#fff', fontWeight: 900, fontSize: 40, borderRadius: 12, padding: '6px 18px', transform: `rotate(8deg) scale(${kh})`}}>{e.top.later}</div> : null}</div>
+      <div style={{fontFamily: G, fontWeight: 800, fontSize: 70, color: MUTE, margin: '14px 0'}}>▲</div>
+      <div style={{display: 'flex', gap: 30}}>{e.bricks.map(brick)}</div>
+      <div style={{position: 'relative', marginTop: 34, height: 150, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+        {kh ? <div style={{fontFamily: G, fontWeight: 800, fontSize: 120, color: INK, letterSpacing: -3, transform: `scale(${0.6 + 0.4 * kh})`}}>{rows(e.head.text, RED)}</div> : null}
+        {ks ? <div style={{position: 'absolute', left: '100%', marginLeft: 26, top: 0, whiteSpace: 'nowrap', border: `7px solid ${RED}`, color: RED, fontFamily: G, fontWeight: 800, fontSize: 60, borderRadius: 18, padding: '4px 22px', background: 'rgba(255,255,255,0.9)',
+          transform: `rotate(-10deg) scale(${2 - ks})`, opacity: ks}}>{e.stamp.text}</div> : null}
+      </div>
+    </div>);
+  }
+
+  if (e.k === 'm_book') {
+    // one book in the spotlight: big cover drops in, name + title, then tag chips one at a time (newest = big), stamp on the cover
+    const kc = pop(e.s), ks = e.stamp && t >= e.stamp.s ? pop(e.stamp.s) : 0;
+    const tags = (e.tags ?? []).filter((g: any) => t >= g.s);
+    return wrap(<div style={{display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+      <div style={{position: 'relative', transform: `rotate(${-6 * (1 - kc) + Math.sin(t * 1.6) * 1.2}deg) translateY(${(1 - kc) * -120}px)`}}>
+        <Img src={staticFile(e.img)} style={{width: e.w ?? 370, borderRadius: 10, boxShadow: '0 26px 50px rgba(20,30,60,0.35)', display: 'block'}} />
+        {ks ? <div style={{position: 'absolute', left: '78%', bottom: 50, background: RED, color: '#fff', fontFamily: G, fontWeight: 800, fontSize: 62, borderRadius: 20, padding: '10px 26px',
+          transform: `rotate(10deg) scale(${(2 - ks) * (1 + 0.04 * Math.sin(t * 6))})`, opacity: ks, boxShadow: '0 12px 26px rgba(224,71,62,0.4)', whiteSpace: 'nowrap'}}>{e.stamp.text}</div> : null}
+      </div>
+      <div style={{marginTop: 26, fontWeight: 900, fontSize: 40, color: MUTE}}>{e.name}</div>
+      <div style={{marginTop: 14, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14, minHeight: 200}}>
+        {tags.map((g: any, i: number) => { const kg = pop(g.s), cur = i === tags.length - 1;
+          return cur ? <div key={i} style={{fontFamily: G, fontWeight: 800, fontSize: 76, color: g.c === 'r' ? '#fff' : INK, background: g.c === 'r' ? RED : 'transparent',
+            borderRadius: 18, padding: g.c === 'r' ? '6px 30px' : 0, letterSpacing: -1.5, opacity: Math.min(1, kg * 1.6), transform: `scale(${0.6 + 0.4 * kg})`, whiteSpace: 'nowrap'}}>{rows(g.text, BLUE)}</div>
+          : <div key={i} style={{display: 'flex', alignItems: 'center', gap: 10, fontWeight: 900, fontSize: 42, color: '#4A5366', background: '#EEF2F8', borderRadius: 999, padding: '6px 24px', whiteSpace: 'nowrap'}}>
+              <span style={{color: BLUE}}>✓</span>{g.text.replace(/[{}]/g, '')}</div>; })}
+      </div>
     </div>);
   }
   return null;

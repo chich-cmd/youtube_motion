@@ -41,17 +41,23 @@ P3 = at('아,'); P4 = at('일단')
 add(s=P2, e=P3, k='m_steps', y=Y + 120, sc=1.25, items=[{'s': at('단어와'), 'text': '단어 + 해석'}, {'s': at('문풀은'), 'text': '문제 풀이'}], last={'s': at('다음입니다') , 'text': '순서 중요!'})
 add(s=P3, e=P4, k='m_merge', y=Y + 120, a='단어', as_=at('단어와', after=12), b='해석', bs=at('해석은'), ab='단어 × 해석 = 세트', join=at('세트입니다'),
     x={'s': at('따로'), 'text': '따로 공부'})
-# 3등급 이하
-L3 = at('둘째')
-add(s=P4, e=at('3월'), k='m_route', y=Y, sc=1.06, badge='3등급 이하', c='r', sub={'s': at('기본기'), 'text': '문풀 전에 {기본기}부터'}, dim=True, books=[
-    {'s': at('단어장은'), 'img': 'books/voca.jpg', 'name': '영일만 VOCA summit 2000', 'title': '단어장 {딱 1권}', 'tags': [{'s': at('1년'), 'text': '1년 내내 반복'}, {'s': at('뉘앙스까지'), 'text': '뉘앙스까지 → 내신 OK'}]},
-    {'s': at('필수'), 'img': 'books/gumun.jpg', 'name': '한 권으로 끝내는 필수 구문 1000제', 'title': '필수 구문 {1000제}', 'tags': [{'s': at('초급부터'), 'text': '초급 → 중급'}, {'s': at('해석', after=35.5), 'text': '문장 해석 연습'}]}])
+# 3등급 이하 — one focal point per beat
+L3 = at('둘째'); F1 = at('문제', after=18); B1 = at('단어장은'); B2 = at('여기에'); G1 = at('3월')
+add(s=P4, e=F1, k='m_big', y=Y + 200, size=80, lines=[{'s': P4, 'text': '일단'}, {'s': at('3등급'), 'text': '3등급 이하', 'pill': '#E0473E'}], emoji={'s': at('이하'), 'n': 'point', 'z': 150})
+add(s=F1, e=B1, k='m_found', y=Y + 40, top={'s': F1, 'text': '문제 풀이', 'later': '나중에'}, bricks=[{'s': at('기본기'), 'text': '단어'}, {'s': at('기본기') + 0.3, 'text': '해석', 'c': 'blue'}],
+    head={'s': at('기본기') + 0.55, 'text': '= {기본기}'}, stamp={'s': at('쌓아야'), 'text': '먼저!'})
+add(s=B1, e=B2, k='m_book', y=Y + 10, img='books/voca.jpg', name='영일만 VOCA summit 2000', stamp={'s': at('딱'), 'text': '딱 1권!'},
+    tags=[{'s': at('부담'), 'text': '방학 때 {시작}'}, {'s': at('1년'), 'text': '{1년 내내} 반복'}, {'s': at('뉘앙스까지'), 'text': '뉘앙스까지 → {내신 OK}'}])
+add(s=B2, e=G1, k='m_book', y=Y + 10, img='books/gumun.jpg', name='한 권으로 끝내는 필수 구문 1000제', stamp={'s': at('붙여주면'), 'text': '+ 같이!'},
+    tags=[{'s': at('초급부터'), 'text': '{초급 → 중급}'}, {'s': at('해석', after=35.5), 'text': '문장 {해석} 연습'}])
 add(s=at('3월'), e=L3, k='m_graph', y=Y + 40, gs=at('3월'), gd=1.6, labels=[{'s': at('모의고사도'), 'x': 70, 'y': 380, 'text': '3월 모의고사 ↑'}, {'s': at('내신도', after=38), 'x': 420, 'y': 300, 'text': '내신 ↑'}],
     emoji={'s': at('엄청'), 'n': 'starstruck'})
 # 2등급 이상
 T1 = at('그리고', after=51); T2 = at('고난도'); T3 = at('이', after=67.5); END = at('모르고')
-add(s=L3, e=T1, k='m_route', y=Y, sc=1.06, badge='2등급 이상', books=[
-    {'s': at('독해는'), 'img': 'books/emong.jpg', 'name': '에몽의 수능영어 독해기술', 'title': '독해 연습서로 {시작}', 'tags': [{'s': at('전개'), 'text': '글의 전개 방식'}, {'s': at('정답'), 'text': '정답 근거 찾기'}, {'s': at('속도가'), 'text': '읽는 속도 UP!', 'c': 'r'}]}])
+D1 = at('독해는')
+add(s=L3, e=D1, k='m_big', y=Y + 200, size=80, lines=[{'s': L3, 'text': '둘째'}, {'s': at('2등급'), 'text': '2등급 이상', 'pill': '#2352E8'}], emoji={'s': at('이상'), 'n': 'sunglasses', 'z': 150})
+add(s=D1, e=T1, k='m_book', y=Y + 10, img='books/emong.jpg', name='에몽의 수능영어 독해기술', stamp={'s': at('시작하세요'), 'text': '독해 시작!'},
+    tags=[{'s': at('전개'), 'text': '글의 {전개 방식}'}, {'s': at('정답'), 'text': '{정답 근거} 찾기'}, {'s': at('속도가'), 'text': '읽는 속도 UP!', 'c': 'r'}])
 add(s=T1, e=T2, k='m_types', y=Y + 20, sc=1.08, head='고2 모고 3년치 = {총 12회}', items=[{'s': at('빈칸'), 'text': '빈칸'}, {'s': at('순서', after=56), 'text': '순서'}, {'s': at('삽입'), 'text': '삽입'}, {'s': at('어휘'), 'text': '어휘'}],
     foot={'s': at('약점', after=59), 'text': '내 {약점 유형} 찾기!', 'emoji': 'monocle'})
 for it, w in zip(E[-1]['items'], [at('약점', after=59) + 0.2, None, at('약점', after=59) + 0.5, None]): it['weak'] = w
@@ -73,7 +79,7 @@ add(s=at('피드에도'), k='tip', y=Y + 700, text='유형별 풀이법 · 해�
 for e in E:
     if 'as_' in e: e['as'] = e.pop('as_')
 json.dump({'total': TOT, 'lines': out, 'heads': [{'s': 0, 'head': ''}], 'els': E}, open('../motion/src/tip/rp16.json', 'w'), ensure_ascii=False)
-ev = [['whoosh', x - 0.15] for x in (P1, P2, P3, P4, L3, T1, T2, T3, END, FO)]
+ev = [['whoosh', x - 0.15] for x in (P1, P2, P3, P4, F1, B1, B2, G1, L3, D1, T1, T2, T3, END, FO)]
 for e in E:
     k = e['k']
     if k == 'm_big': ev += [['pop', l['s']] for l in e['lines']] + ([['pop', e['emoji']['s']]] if e.get('emoji') else [])
@@ -83,6 +89,8 @@ for e in E:
     elif k == 'm_route': ev += [['pop', e['s']]] + [x for b in e['books'] for x in [['swipe', b['s']]] + [['pop', g['s']] for g in b['tags']]]
     elif k == 'm_graph': ev += [['swipe', e['gs']]] + [['pop', l['s']] for l in e['labels']]
     elif k == 'm_types': ev += [['pop', i['s']] for i in e['items']] + [['ding', e['foot']['s']]]
+    elif k == 'm_found': ev += [['pop', e['top']['s']]] + [['pop', b['s'] + 0.2] for b in e['bricks']] + [['ding', e['head']['s']], ['tick', e['stamp']['s']]]
+    elif k == 'm_book': ev += [['tick', e['stamp']['s']]] + [['pop', g['s']] for g in e['tags']]
     elif k == 'm_snote': ev += [['whoosh', e['s'] - 0.1], ['tick', e['bad']], ['swipe', e['chunk']]] + [['pop', r['s']] for r in e['rows']] + [['ding', e['cycle']['s']], ['pop', e['foot']['s']]]
     elif k == 'sent': ev += [['whoosh', e['s'] - 0.1]] + [['swipe', h['s']] for h in e['hls']] + [['pop', g['s']] for g in e['gloss']] + [['tick', e['badge']['s']]]
     elif k == 'follow': ev += [['pop', e['s']], ['tick', e['tap']]]
