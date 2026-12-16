@@ -64,7 +64,7 @@ add(s=T3, e=END, k='m_snote', y=Y - 10, chunks=[
     {'g': 'C', 'w': [{'t': 'not'}, {'t': 'more'}, {'t': 'time'}, {'t': 'but'}, {'t': 'a'}, {'t': 'clear'}, {'t': 'plan.'}]}],
     bad=at('막혔던'), badNote='✕ needed를 진짜 동사로 착각!', chunk=at('구문', after=70.5),
     rows=[{'s': at('분석해서'), 'tag': '의식법', 'text': 'What절 = {주어 덩어리} → 진짜 동사는 {was}', 'c': 'r'},
-          {'s': at('뚫어내고'), 'tag': '해석법', 'text': '시험에 떨어진 학생들이 가장 필요했던 것은\n더 많은 시간이 아니라 {명확한 계획}이었다'}],
+          {'s': at('뚫어내고'), 'tag': '해석법', 'text': 'What 주어 동사 → {주어가 동사하는 것}\nnot A but B → {A가 아니라 B}'}],
     cycle={'s': at('정리하면'), 'text': '격일 복습!'}, foot={'s': at('해석까지'), 'items': ['안 막히는 문장은 {✕}', '→ 2주~한 달에 1번 복습']})
 FO = at('유형별')
 add(s=END, e=FO, k='m_big', y=Y + 200, size=100, lines=[{'s': END, 'text': '모르고 찍는 영어'}, {'s': at('그만'), 'text': '{이제 그만!}', 'c': '#E0473E'}], emoji={'s': at('그만'), 'n': 'cross', 'z': 150})
