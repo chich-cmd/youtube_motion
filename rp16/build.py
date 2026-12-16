@@ -1,9 +1,11 @@
 """rp16 timeline: 고2 겨울방학 영어 역전 공부법."""
 import json, re, wave, difflib
 TR = json.load(open('tr_m.json'))['m']
-W = [[round(w[0], 3), round(w[1], 3), w[2].strip()] for s in TR for w in s['w']]
+CA, CB = 4.34, 16.0; CD = CB - CA  # cut: 방학 목표 ~ 따로 공부하지 마세요
+W = [[round(w[0] - (CD if w[0] >= CB else 0), 3), round(w[1] - (CD if w[0] >= CB else 0), 3), w[2].strip()] for s in TR for w in s['w'] if not (CA <= w[0] < CB)]
 _w = wave.open('voice.wav'); TOT = round(_w.getnframes() / _w.getframerate(), 3)
 def at(sub, k=0, after=0.0):
+    after = after - CD if after >= CB else after
     c = [w[0] for w in W if sub in w[2] and w[0] >= after]; return round(c[k], 2)
 norm = lambda x: re.sub(r'[^0-9A-Za-z가-힣]', '', x).lower()
 cs, ci = '', []
@@ -32,15 +34,9 @@ for j, l in enumerate(UL):
 E = []
 def add(**k): E.append(k)
 Y = 360
-P1 = at('방학')
-add(s=0.0, e=P1, k='m_big', y=450, size=112, lines=[{'s': 0.0, 'text': '고2 영어 성적'}, {'s': 0.0, 'text': '{ㄹㅇ 역전}하는', 'c': '#E0473E'}, {'s': 0.0, 'text': '겨울방학 공부법'}],
+P4 = at('일단')
+add(s=0.0, e=P4, k='m_big', y=450, size=112, lines=[{'s': 0.0, 'text': '고2 영어 성적'}, {'s': 0.0, 'text': '{ㄹㅇ 역전}하는', 'c': '#E0473E'}, {'s': 0.0, 'text': '겨울방학 공부법'}],
     emoji={'s': at('주목'), 'n': 'fire', 'z': 170})
-P2 = at('순서는')
-add(s=P1, e=P2, k='m_big', y=Y + 120, size=96, lines=[{'s': P1, 'text': '방학 목표 {딱 하나}', 'size': 70}, {'s': at('약점'), 'text': '{약점 파트} 해결!', 'c': '#E0473E'}], emoji={'s': at('해결하기'), 'n': 'salute', 'z': 170})
-P3 = at('아,'); P4 = at('일단')
-add(s=P2, e=P3, k='m_steps', y=Y + 120, sc=1.25, items=[{'s': at('단어와'), 'text': '단어 + 해석'}, {'s': at('문풀은'), 'text': '문제 풀이'}], last={'s': at('다음입니다') , 'text': '순서 중요!'})
-add(s=P3, e=P4, k='m_merge', y=Y + 120, a='단어', as_=at('단어와', after=12), b='해석', bs=at('해석은'), ab='단어 × 해석 = 세트', join=at('세트입니다'),
-    x={'s': at('따로'), 'text': '따로 공부'})
 # 3등급 이하 — one focal point per beat
 L3 = at('둘째'); F1 = at('문제', after=18); B1 = at('단어장은'); B2 = at('여기에'); G1 = at('3월')
 add(s=P4, e=F1, k='m_big', y=Y + 200, size=80, lines=[{'s': P4, 'text': '일단'}, {'s': at('3등급'), 'text': '3등급 이하', 'pill': '#E0473E'}], emoji={'s': at('이하'), 'n': 'point', 'z': 150})
@@ -79,7 +75,7 @@ add(s=at('피드에도'), k='tip', y=Y + 700, text='유형별 풀이법 · 해�
 for e in E:
     if 'as_' in e: e['as'] = e.pop('as_')
 json.dump({'total': TOT, 'lines': out, 'heads': [{'s': 0, 'head': ''}], 'els': E}, open('../motion/src/tip/rp16.json', 'w'), ensure_ascii=False)
-ev = [['whoosh', x - 0.15] for x in (P1, P2, P3, P4, F1, B1, B2, G1, L3, D1, T1, T2, T3, END, FO)]
+ev = [['whoosh', x - 0.15] for x in (P4, F1, B1, B2, G1, L3, D1, T1, T2, T3, END, FO)]
 for e in E:
     k = e['k']
     if k == 'm_big': ev += [['pop', l['s']] for l in e['lines']] + ([['pop', e['emoji']['s']]] if e.get('emoji') else [])
