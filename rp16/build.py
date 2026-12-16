@@ -59,12 +59,13 @@ for it, w in zip(E[-1]['items'], [at('약점', after=59) + 0.2, None, at('약점
 add(s=T2, e=T3, k='m_vs', y=Y + 40, cols=[{'s': T2, 'vs': at('힘들고'), 'emoji': 'persevere', 'title': '고난도 유형\n{독학}', 'verdict': '솔직히 힘듦'},
     {'s': at('가급적이면'), 'vs': at('완벽'), 'emoji': 'nerd', 'title': '{인강}으로\n풀이법 정리', 'verdict': '완벽 정리!', 'good': True}])
 add(s=T3, e=END, k='m_snote', y=Y - 10, chunks=[
-    {'g': 'S', 'w': [{'t': 'What'}, {'t': 'the'}, {'t': 'students'}, {'t': 'who'}, {'t': 'failed'}, {'t': 'the'}, {'t': 'test'}] + [{'t': 'needed', 'bad': True}] + [{'t': 'most'}]},
-    {'g': 'V', 'w': [{'t': 'was'}]},
-    {'g': 'C', 'w': [{'t': 'not'}, {'t': 'more'}, {'t': 'time'}, {'t': 'but'}, {'t': 'a'}, {'t': 'clear'}, {'t': 'plan.'}]}],
-    bad=at('막혔던'), badNote='✕ needed를 진짜 동사로 착각!', chunk=at('구문', after=70.5),
-    rows=[{'s': at('분석해서'), 'tag': '의식법', 'text': 'What절 = {주어 덩어리} → 진짜 동사는 {was}', 'c': 'r'},
-          {'s': at('뚫어내고'), 'tag': '해석법', 'text': 'What 주어 동사 → {주어가 동사하는 것}\nnot A but B → {A가 아니라 B}'}],
+    {'g': 'S', 'w': [{'t': 'Many'}, {'t': 'students'}]},
+    {'g': 'V', 'w': [{'t': "don't"}, {'t': 'realize'}]},
+    {'g': 'O', 'w': [{'t': 'how', 'bad': True}, {'t': 'quickly', 'bad': True}, {'t': 'their'}, {'t': 'reading'}, {'t': 'skills'}, {'t': 'improve'}]},
+    {'g': '', 'w': [{'t': 'when'}, {'t': 'they'}, {'t': 'review'}, {'t': 'the'}, {'t': 'sentences'}, {'t': 'they'}, {'t': 'got'}, {'t': 'wrong.'}]}],
+    bad=at('막혔던'), badNote="✕ how를 '어떻게'로만 해석!", chunk=at('구문', after=70.5),
+    rows=[{'s': at('분석해서'), 'tag': '의식법', 'text': 'how 바로 뒤 {형/부} → {한 덩어리}로 묶기', 'c': 'r'},
+          {'s': at('뚫어내고'), 'tag': '해석법', 'text': 'how 형/부 주어 동사\n→ {얼마나/어떻게} 주어가 형/부 동사하는지'}],
     cycle={'s': at('정리하면'), 'text': '격일 복습!'}, foot={'s': at('해석까지'), 'items': ['안 막히는 문장은 {✕}', '→ 2주~한 달에 1번 복습']})
 FO = at('유형별')
 add(s=END, e=FO, k='m_big', y=Y + 200, size=100, lines=[{'s': END, 'text': '모르고 찍는 영어'}, {'s': at('그만'), 'text': '{이제 그만!}', 'c': '#E0473E'}], emoji={'s': at('그만'), 'n': 'cross', 'z': 150})

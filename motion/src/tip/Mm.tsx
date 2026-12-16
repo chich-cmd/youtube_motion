@@ -384,7 +384,7 @@ export const Mm: React.FC<P> = ({e, t, pop, BLUE, RED}) => {
   if (e.k === 'm_snote') {
     // 구문 패턴 노트: 예문 (S/V/C chunks + the word I tripped on) / 의식법 / 해석법 / 복습 주기
     const ch = e.chunk != null && t >= e.chunk, kc = ch ? pop(e.chunk) : 0;
-    const CC: any = {S: ['rgba(255,216,77,0.6)', '#B98900'], V: ['rgba(255,140,130,0.45)', RED], C: ['rgba(140,190,255,0.5)', BLUE]};
+    const CC: any = {S: ['rgba(255,216,77,0.6)', '#B98900'], V: ['rgba(255,140,130,0.45)', RED], C: ['', BLUE], O: ['', BLUE]};
     const bad = e.bad != null && t >= e.bad;
     const row = (r: any, j: number) => t < r.s ? null : <div key={j} style={{display: 'flex', alignItems: 'flex-start', gap: 18, marginTop: 18, opacity: Math.min(1, pop(r.s) * 1.6), transform: `translateY(${(1 - pop(r.s)) * 30}px)`}}>
       <div style={{flex: 'none', background: r.c === 'r' ? RED : BLUE, color: '#fff', fontWeight: 900, fontSize: 32, borderRadius: 12, padding: '6px 16px'}}>{r.tag}</div>
@@ -399,7 +399,7 @@ export const Mm: React.FC<P> = ({e, t, pop, BLUE, RED}) => {
         <div style={{fontFamily: DISPLAY.serif ?? 'serif', fontSize: 50, lineHeight: 1.75, color: INK}}>
           {e.chunks.map((c: any, j: number) => <span key={j} style={{position: 'relative', borderRadius: 8, padding: '2px 4px', marginRight: 6, boxDecorationBreak: 'clone', WebkitBoxDecorationBreak: 'clone'}}>
             {c.w.map((w: any, i: number) => <span key={i} style={w.bad && bad ? {color: RED, textDecoration: 'underline wavy', textDecorationColor: RED, textDecorationThickness: 3, textUnderlineOffset: 10} : {}}>{(i ? ' ' : '') + w.t}</span>)}
-            {ch ? <span style={{display: 'inline-block', marginLeft: 8, verticalAlign: 'middle', fontFamily: G, fontWeight: 900, fontSize: 26, lineHeight: 1, color: '#fff', background: CC[c.g][1], borderRadius: 8, padding: '5px 9px', transform: `scale(${kc})`}}>{c.g}</span> : null}
+            {ch && c.g ? <span style={{display: 'inline-block', marginLeft: 8, verticalAlign: 'middle', fontFamily: G, fontWeight: 900, fontSize: 26, lineHeight: 1, color: '#fff', background: CC[c.g][1], borderRadius: 8, padding: '5px 9px', transform: `scale(${kc})`}}>{c.g}</span> : null}
           </span>)}
         </div>
       </div>
