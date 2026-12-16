@@ -25,8 +25,7 @@ for j, l in enumerate(UL):
     last = [w for w in W if s0 <= w[0] < nxt]
     e = nxt if last and nxt - last[-1][1] < 0.6 else (last[-1][1] + 0.35 if last else nxt)
     t = l
-    if len(t) > 20 and ' ' in t:
-        sp = [i for i, c in enumerate(t) if c == ' ']; i = min(sp, key=lambda i: abs(i - len(t) / 2)); t = t[:i] + '\n' + t[i + 1:]
+    t = t.replace('|', '\n')
     for k in KEY:
         if k in t: t = t.replace(k, '{' + k + '}', 1); break
     out.append({'s': round(s0, 3), 'e': round(e, 3), 'text': t})
