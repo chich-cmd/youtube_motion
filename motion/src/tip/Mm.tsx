@@ -322,5 +322,61 @@ export const Mm: React.FC<P> = ({e, t, pop, BLUE, RED}) => {
           <Emo n="sparkles" z={86} /><span style={{fontFamily: G, fontWeight: 800, fontSize: 70, color: BLUE}}>{e.res.text}</span></div></div> : null}
     </div>);
   }
+  if (e.k === 'm_route') {
+    // level badge on top + book cards sliding in one by one; each card: coloured spine, title, tag chips
+    const kb = pop(e.s);
+    const books = e.books.filter((b: any) => t >= b.s);
+    return wrap(<div style={{display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+      <div style={{display: 'flex', alignItems: 'center', gap: 16, transform: `scale(${0.6 + 0.4 * kb})`, background: e.c === 'r' ? RED : BLUE, color: '#fff', borderRadius: 999, padding: '14px 44px', fontFamily: G, fontWeight: 800, fontSize: 70}}>
+        {e.badge}</div>
+      {e.sub ? <div style={{marginTop: 18, fontWeight: 900, fontSize: 46, color: INK, opacity: cl((t - e.sub.s) / 0.3)}}>{rows(e.sub.text, RED)}</div> : null}
+      <div style={{marginTop: 34, display: 'flex', flexDirection: 'column', gap: 26, width: 900}}>
+        {books.map((b: any, j: number) => { const kk = pop(b.s), last = j === books.length - 1;
+          return <div key={j} style={{display: 'flex', alignItems: 'stretch', ...card, overflow: 'hidden', opacity: Math.min(1, kk * 1.6) * (last || !e.dim ? 1 : 0.5), transform: `translateX(${(1 - kk) * 300}px)`}}>
+            <div style={{width: 120, background: b.col ?? BLUE, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontFamily: G, fontWeight: 800, fontSize: 40, writingMode: 'vertical-rl', letterSpacing: 6}}>{b.icon ?? ''}</div>
+            <div style={{flex: 1, padding: '22px 30px'}}>
+              <div style={{fontWeight: 900, fontSize: last ? 56 : 48, color: INK, letterSpacing: -1}}>{rows(b.title, BLUE)}</div>
+              <div style={{display: 'flex', flexWrap: 'wrap', gap: 12, marginTop: 12}}>{(b.tags ?? []).filter((g: any) => t >= g.s).map((g: any, i: number) =>
+                <div key={i} style={{fontWeight: 900, fontSize: 36, color: g.c === 'r' ? '#fff' : BLUE, background: g.c === 'r' ? RED : '#E3EBFF', borderRadius: 999, padding: '6px 20px', transform: `scale(${0.6 + 0.4 * pop(g.s)})`}}>{g.text}</div>)}</div>
+            </div></div>; })}
+      </div>
+    </div>);
+  }
+
+  if (e.k === 'm_graph') {
+    // score line rising with a big arrow; labels at the end
+    const p = cl((t - (e.gs ?? e.s)) / (e.gd ?? 1.4)), pe = 1 - Math.pow(1 - p, 3);
+    const pts = [[60, 470], [220, 430], [380, 380], [540, 260], [700, 150], [860, 60]];
+    const d = pts.map((q, i) => `${i ? 'L' : 'M'}${q[0]} ${q[1]}`).join(' ');
+    return wrap(<div style={{display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+      <div style={{position: 'relative', width: 920, height: 540, ...card, padding: 0}}>
+        <svg viewBox="0 0 920 540" width={920} height={540}>
+          {[120, 240, 360, 480].map((y) => <line key={y} x1={40} x2={900} y1={y} y2={y} stroke="#EEF1F6" strokeWidth={3} />)}
+          <path d={d} fill="none" stroke={RED} strokeWidth={14} strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - pe} />
+          {pe > 0.97 ? <path d="M820 70 L870 52 L852 102" fill="none" stroke={RED} strokeWidth={14} strokeLinecap="round" strokeLinejoin="round" /> : null}
+        </svg>
+        {(e.labels ?? []).filter((l: any) => t >= l.s).map((l: any, j: number) => <div key={j} style={{position: 'absolute', left: l.x, top: l.y, transform: `scale(${0.6 + 0.4 * pop(l.s)})`, background: j ? BLUE : INK, color: '#fff',
+          borderRadius: 14, padding: '8px 22px', fontWeight: 900, fontSize: 44, whiteSpace: 'nowrap'}}>{l.text}</div>)}
+      </div>
+      {e.emoji ? <div style={{marginTop: -60, marginLeft: 700}}><Emo n={e.emoji.n} z={150} k={t >= e.emoji.s ? pop(e.emoji.s) : 0} /></div> : null}
+    </div>);
+  }
+
+  if (e.k === 'm_types') {
+    // exam-type chips in a grid; scanner sweeps; the weak ones get a red flag
+    return wrap(<div style={{display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+      {e.head ? <div style={{fontWeight: 900, fontSize: 52, color: INK, marginBottom: 30}}>{rows(e.head, BLUE)}</div> : null}
+      <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 26, width: 900}}>
+        {e.items.map((it: any, j: number) => { const ki = t >= it.s ? pop(it.s) : 0, weak = it.weak != null && t >= it.weak, kw = weak ? pop(it.weak) : 0;
+          return <div key={j} style={{position: 'relative', height: 170, ...card, borderColor: weak ? RED : LINE, borderWidth: 6, display: 'flex', alignItems: 'center', justifyContent: 'center',
+            fontFamily: G, fontWeight: 800, fontSize: 72, color: weak ? RED : INK, opacity: Math.min(1, ki * 1.6), transform: `scale(${(0.6 + 0.4 * ki) * (1 + 0.06 * Math.sin(kw * Math.PI))})`, background: weak ? '#FDE7E5' : '#fff'}}>
+            {it.text}
+            {weak ? <div style={{position: 'absolute', right: -14, top: -24, background: RED, color: '#fff', fontWeight: 900, fontSize: 32, padding: '6px 16px', borderRadius: 10, transform: `rotate(8deg) scale(${kw})`}}>약점!</div> : null}
+          </div>; })}
+      </div>
+      {e.foot && t >= e.foot.s ? <div style={{marginTop: 36, display: 'flex', alignItems: 'center', gap: 16, opacity: Math.min(1, pop(e.foot.s) * 1.6), transform: `scale(${0.7 + 0.3 * pop(e.foot.s)})`}}>
+        {e.foot.emoji ? <Emo n={e.foot.emoji} z={100} /> : null}<div style={{background: INK, color: '#fff', borderRadius: 20, padding: '14px 34px', fontWeight: 900, fontSize: 50}}>{rows(e.foot.text, '#FFD84D')}</div></div> : null}
+    </div>);
+  }
   return null;
 };

@@ -42,6 +42,7 @@ import rp13f from './tip/rp13f.json';
 import rp13v2 from './tip/rp13v2.json';
 import rp14 from './tip/rp14.json';
 import rp15 from './tip/rp15.json';
+import rp16 from './tip/rp16.json';
 import {HandCover} from './tip/HandCover';
 import rp12b from './tip/rp12b.json';
 import rp9 from './tip/rp9.json';
@@ -246,6 +247,8 @@ export const RemotionRoot: React.FC = () => (
       defaultProps={{dark: true, lines: ['It is no wonder that', '{궁금하지 않다?}', '이렇게 해석하면', '3등급도 안나옵니다'], uniform: true, bg: 'cover_rp12_bg.jpg'}} />
     <Composition id="Rp14CoverDark" component={Cover} fps={30} width={1080} height={1920} durationInFrames={1}
       defaultProps={{dark: true, lines: ['진짜 통하는', '시험용', '{암기법}'], uniform: true, fitW: 1030, bg: 'cover_rp14_bg.jpg'}} />
+    <Composition id="Rp16Reel" component={Gr} fps={30} width={1080} height={1920} durationInFrames={Math.round(rp16.total * 30)}
+      defaultProps={{top: '고2 겨울방학\n{영어 역전 공부법}', head: '', heads: rp16.heads, audio: 'rp16_voice.m4a', els: rp16.els as GrEl[], lines: rp16.lines, capTop: 1330, stageY: 0, dimOld: true}} />
     <Composition id="Rp15Reel" component={Gr} fps={30} width={1080} height={1920} durationInFrames={Math.round(rp15.total * 30)}
       defaultProps={{top: '초초초 노베이스\n{영어 공부법}', head: '', heads: rp15.heads, audio: 'rp15_voice.m4a', els: rp15.els as GrEl[], lines: rp15.lines, capTop: 1330, stageY: 0, dimOld: true}} />
     <Composition id="Rp14CoverHand" component={HandCover} fps={30} width={1080} height={1920} durationInFrames={1}
