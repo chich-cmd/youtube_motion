@@ -61,8 +61,8 @@ add(s=T2, e=T3, k='m_vs', y=Y + 40, cols=[{'s': T2, 'vs': at('힘들고'), 'emoj
 add(s=T3, e=END, k='m_snote', y=Y - 10, chunks=[
     {'g': 'S', 'w': [{'t': 'Many'}, {'t': 'students'}]},
     {'g': 'V', 'w': [{'t': "don't"}, {'t': 'realize'}]},
-    {'g': 'O', 'w': [{'t': 'how', 'bad': True}, {'t': 'quickly', 'bad': True}, {'t': 'their'}, {'t': 'reading'}, {'t': 'skills'}, {'t': 'improve'}]},
-    {'g': '', 'w': [{'t': 'when'}, {'t': 'they'}, {'t': 'review'}, {'t': 'the'}, {'t': 'sentences'}, {'t': 'they'}, {'t': 'got'}, {'t': 'wrong.'}]}],
+    {'g': 'O', 'w': [{'t': 'how', 'bad': True}, {'t': 'important', 'bad': True}, {'t': 'it'}, {'t': 'is'}, {'t': 'to'}, {'t': 'review'}, {'t': 'the'}, {'t': 'sentences'}, {'t': 'they'}, {'t': 'got'}, {'t': 'wrong'}]},
+    {'g': '', 'w': [{'t': 'every'}, {'t': 'other'}, {'t': 'day.'}]}],
     bad=at('막혔던'), badNote="✕ how를 '어떻게'로만 해석!", chunk=at('구문', after=70.5),
     rows=[{'s': at('분석해서'), 'tag': '의식법', 'text': 'how 바로 뒤 {형/부} → {한 덩어리}로 묶기', 'c': 'r'},
           {'s': at('뚫어내고'), 'tag': '해석법', 'text': 'how 형/부 주어 동사\n→ {얼마나/어떻게} 주어가 형/부 동사하는지'}],
