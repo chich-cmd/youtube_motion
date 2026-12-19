@@ -502,18 +502,18 @@ export const Mm: React.FC<P> = ({e, t, pop, BLUE, RED}) => {
   if (e.k === 'm_check') {
     // vocab list: tick the ones you know; next day only the unticked stay (복습) + new words arrive
     const nx = t >= e.next.s, kn = nx ? pop(e.next.s) : 0;
-    const row = (w: any, i: number, tag?: any) => <div key={w.w + i} style={{display: 'flex', alignItems: 'center', gap: 26, padding: '16px 34px', borderBottom: `2px solid ${LINE}`, opacity: tag && tag.s ? Math.min(1, pop(tag.s) * 1.6) : 1,
-      transform: tag && tag.s ? `translateX(${(1 - pop(tag.s)) * 200}px)` : 'none'}}>
+    const row = (w: any, i: number, tag?: any) => <div key={w.w + i} style={{display: 'flex', alignItems: 'center', gap: 26, padding: '16px 34px', borderBottom: `2px solid ${LINE}`, opacity: tag && tag.slide ? Math.min(1, pop(tag.s) * 1.6) : 1,
+      transform: tag && tag.slide ? `translateX(${(1 - pop(tag.s)) * 200}px)` : 'none'}}>
       <div style={{width: 64, height: 64, borderRadius: 14, border: `5px solid ${w.ck != null && t >= w.ck && !tag ? BLUE : MUTE}`, background: w.ck != null && t >= w.ck && !tag ? BLUE : '#fff', color: '#fff',
         display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 46, fontWeight: 900, transform: w.ck != null && t >= w.ck && !tag ? `scale(${1 + 0.2 * Math.sin(cl((t - w.ck) / 0.25) * Math.PI)})` : 'none'}}>{w.ck != null && t >= w.ck && !tag ? '✓' : ''}</div>
       <div style={{fontFamily: DISPLAY.serif, fontWeight: 700, fontSize: 60, color: INK, flex: 1}}>{w.w}</div>
       <div style={{fontWeight: 800, fontSize: 40, color: '#4A5366'}}>{w.m}</div>
-      {tag ? <div style={{background: tag.c === 'r' ? RED : BLUE, color: '#fff', fontWeight: 900, fontSize: 32, borderRadius: 10, padding: '4px 14px'}}>{tag.text}</div> : null}</div>;
+      {tag && t >= tag.s ? <div style={{background: tag.c === 'r' ? RED : BLUE, color: '#fff', fontWeight: 900, fontSize: 32, borderRadius: 10, padding: '4px 14px', transform: `scale(${0.5 + 0.5 * pop(tag.s)})`}}>{tag.text}</div> : null}</div>;
     return wrap(<div style={{display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
       <div style={{fontFamily: G, fontWeight: 800, fontSize: 66, color: INK, marginBottom: 24}}>{nx ? rows('{다음 날}', RED) : rows(e.head, BLUE)}</div>
       <div style={{width: 900, ...card, overflow: 'hidden', transform: nx ? `rotateY(${(1 - kn) * 90}deg)` : 'none'}}>
         {!nx ? e.words.map((w: any, i: number) => row(w, i)) : [...e.words.filter((w: any) => w.ck == null).map((w: any, i: number) => row(w, i, {text: '복습', c: 'r', s: e.rev})),
-          ...e.fresh.words.map((w: any, i: number) => t >= e.fresh.s + i * 0.15 ? row(w, 10 + i, {text: 'NEW', s: e.fresh.s + i * 0.15}) : null)]}
+          ...e.fresh.words.map((w: any, i: number) => t >= e.fresh.s + i * 0.15 ? row(w, 10 + i, {text: 'NEW', s: e.fresh.s + i * 0.15, slide: true}) : null)]}
       </div>
     </div>);
   }
