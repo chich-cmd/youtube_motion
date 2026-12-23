@@ -26,12 +26,6 @@ for j, l in enumerate(UL):
     e = nxt if last and nxt - last[-1][1] < 0.6 else (last[-1][1] + 0.35 if last else nxt)
     t = l
     t = t.replace('|', '\n')
-    def _em(r): r = r.replace('{', '').replace('}', ''); return sum(0.55 if ' ' <= ch <= '~' else 1 for ch in r)
-    def _sp(r):
-        if _em(r) <= 15 or ' ' not in r: return r
-        sp = [i for i, ch in enumerate(r) if ch == ' ']
-        i = min(sp, key=lambda i: max(_em(r[:i]), _em(r[i + 1:])) - (1.5 if r[i - 1] == ',' else 0)); return _sp(r[:i]) + '\n' + _sp(r[i + 1:])
-    t = '\n'.join(_sp(r) for r in t.split('\n'))
     for k in KEY:
         if k in t: t = t.replace(k, '{' + k + '}', 1); break
     out.append({'s': round(s0, 3), 'e': round(e, 3), 'text': t})
@@ -45,26 +39,26 @@ SHELF, OLD, CUR = [395, 245, 738, 282], [150, 293, 925, 332], [55, 342, 325, 380
 PS = dict(box=[40, 232, 990, 392], f=[50, 240, 935, 384])
 ROW1 = dict(box=[45, 898, 925, 962], f=[50, 906, 915, 954]); ROW2 = dict(box=[45, 948, 935, 1010], f=[50, 955, 932, 1002]); ROW5 = dict(box=[45, 1096, 850, 1152], f=[50, 1101, 845, 1146])
 HL = [dict(s=0, type='hl', r=SHELF), dict(s=0, type='hl', r=OLD, c='b'), dict(s=0, type='hl', r=CUR, c='b')]
-add(s=0.0, e=3.1, k='m_big', y=430, size=92, lines=[{'s': 0.0, 'text': '영어 시험 볼 때'}, {'s': 0.9, 'text': '다음 중 하나라도'}, {'s': 2.0, 'text': '해당되면'}, {'s': 2.4, 'text': '성적 안 오릅니다.', 'pill': R, 'size': 92}])
-add(s=3.1, e=13.0, k='m_list', y=Y + 40, title='하나라도 해당되면 {주목!}', items=[{'s': 3.1, 'ck': 5.9, 'text': '감으로 푸는 것 같다'}, {'s': 6.6, 'ck': 8.8, 'text': '둘 중 하나 고르면 {꼭 틀린다}'}, {'s': 9.7, 'ck': 11.8, 'text': '답 고민하다 {시간 날린다}'}])
-add(s=13.0, e=17.3, k='m_big', y=Y + 180, size=92, lines=[{'s': 13.0, 'text': '하나라도 해당되면'}, {'s': 14.2, 'text': '{선지 이해}를'}, {'s': 15.2, 'text': '건너뛰는 중!', 'pill': R, 'size': 92}])
-add(s=17.3, e=20.6, k='m_big', y=Y + 180, size=92, lines=[{'s': 17.3, 'text': '쌤이 확실히'}, {'s': 18.9, 'text': '알려드릴게요'}, {'s': 17.7, 'text': '감풀이 해결법', 'pill': B, 'size': 92}])
-add(s=20.6, e=26.9, k='m_big', y=Y + 20, size=92, lines=[{'s': 20.6, 'text': '문제 풀이는 {딱 3단계}'}])
-add(s=23.1, e=26.9, k='m_steps', y=Y + 200, sc=1.2, items=[{'s': 23.1, 'text': '지문 이해'}, {'s': 24.5, 'text': '선지 이해'}, {'s': 25.8, 'text': '매칭'}])
-add(s=26.9, e=35.6, k='m_sheet', y=Y - 40, **SH, cams=[dict(s=26.9, box=FULL), dict(s=29.2, box=[360, 236, 770, 292], f=[388, 241, 745, 286]), dict(s=31.2, box=[40, 286, 990, 386], f=[50, 289, 935, 383]), dict(s=34.1, box=FULL)],
+add(s=0.0, e=3.1, clean=True, k='m_big', y=430, size=92, lines=[{'s': 0.0, 'text': '영어 시험 볼 때'}, {'s': 0.9, 'text': '다음 중 하나라도'}, {'s': 2.0, 'text': '해당되면'}, {'s': 2.4, 'text': '성적 안 오릅니다.', 'pill': R, 'size': 92}])
+add(s=3.1, e=13.0, clean=True, k='m_list', y=Y + 40, title='하나라도 해당되면 {주목!}', items=[{'s': 3.1, 'ck': 5.9, 'text': '감으로 푸는 것 같다'}, {'s': 6.6, 'ck': 8.8, 'text': '둘 중 하나 고르면 {꼭 틀린다}'}, {'s': 9.7, 'ck': 11.8, 'text': '답 고민하다 {시간 날린다}'}])
+add(s=13.0, e=17.3, clean=True, k='m_big', y=Y + 180, size=92, lines=[{'s': 13.0, 'text': '하나라도 해당되면'}, {'s': 14.2, 'text': '{선지 이해}를'}, {'s': 15.2, 'text': '건너뛰는 중!', 'pill': R, 'size': 92}])
+add(s=17.3, e=20.6, clean=True, k='m_big', y=Y + 180, size=92, lines=[{'s': 17.3, 'text': '쌤이 확실히'}, {'s': 18.9, 'text': '알려드릴게요'}, {'s': 17.7, 'text': '감풀이 해결법', 'pill': B, 'size': 92}])
+add(s=20.6, e=26.9, clean=True, k='m_big', y=Y + 20, size=92, lines=[{'s': 20.6, 'text': '문제 풀이는 {딱 3단계}'}])
+add(s=23.1, e=26.9, clean=True, k='m_steps', y=Y + 200, sc=1.2, items=[{'s': 23.1, 'text': '지문 이해'}, {'s': 24.5, 'text': '선지 이해'}, {'s': 25.8, 'text': '매칭'}])
+add(s=26.9, e=35.6, clean=True, k='m_sheet', y=Y - 40, **SH, cams=[dict(s=26.9, box=FULL), dict(s=29.2, box=[360, 236, 770, 292], f=[388, 241, 745, 286]), dict(s=31.2, box=[40, 286, 990, 386], f=[50, 289, 935, 383]), dict(s=34.1, box=FULL)],
     marks=[dict(s=30.1, type='hl', r=SHELF), dict(s=31.7, type='hl', r=OLD, c='b'), dict(s=32.6, type='hl', r=CUR, c='b')],
     labels=[dict(s=30.6, e=31.2, text='= 수명이 길다', bg='y'), dict(s=33.1, e=34.1, text='= 예전 기사 → 최신 기사 맥락', bg='b')])
-add(s=35.6, e=43.2, k='m_big', y=Y + 120, size=92, lines=[{'s': 37.9, 'text': '비슷한 단어 찾기 ✕', 'c': R}, {'s': 39.4, 'text': '이게 답이 되려면'}, {'s': 40.9, 'text': '지문에 {뭐가}', 'c': R}, {'s': 41.6, 'text': '나와야 하지?'}])
-add(s=43.2, e=83.2, k='m_sheet', y=Y - 40, **SH, cams=[dict(s=43.2, **ROW1), dict(s=45.8, box=[385, 898, 925, 962], f=[395, 906, 915, 954]), dict(s=54.1, **PS), dict(s=63.9, box=[385, 898, 925, 962], f=[395, 906, 915, 954]), dict(s=65.5, **ROW2), dict(s=66.3, box=[45, 948, 600, 1010], f=[50, 955, 410, 1002]), dict(s=75.7, **ROW5), dict(s=77.6, box=[45, 1096, 560, 1152], f=[50, 1101, 370, 1146])],
+add(s=35.6, e=43.2, clean=True, k='m_big', y=Y + 120, size=92, lines=[{'s': 37.9, 'text': '비슷한 단어 찾기 ✕', 'c': R}, {'s': 39.4, 'text': '이게 답이 되려면'}, {'s': 40.9, 'text': '지문에 {뭐가}', 'c': R}, {'s': 41.6, 'text': '나와야 하지?'}])
+add(s=43.2, e=83.2, clean=True, k='m_sheet', y=Y - 40, **SH, cams=[dict(s=43.2, **ROW1), dict(s=45.8, box=[385, 898, 925, 962], f=[395, 906, 915, 954]), dict(s=54.1, **PS), dict(s=63.9, box=[385, 898, 925, 962], f=[395, 906, 915, 954]), dict(s=65.5, **ROW2), dict(s=66.3, box=[45, 948, 600, 1010], f=[50, 955, 410, 1002]), dict(s=75.7, **ROW5), dict(s=77.6, box=[45, 1096, 560, 1152], f=[50, 1101, 370, 1146])],
     marks=HL + [dict(s=46.1, type='box', r=[405, 912, 592, 950], c='y'), dict(s=46.7, type='box', r=[640, 912, 908, 950]), dict(s=66.6, type='box', r=[100, 960, 398, 998], c='r'), dict(s=78.2, type='box', r=[100, 1104, 358, 1142], c='r')],
     labels=[dict(s=50.4, e=54.1, text='필요 ① {길게 유지}'), dict(s=52.1, e=54.1, text='필요 ② {여러 맥락}'),
             dict(s=57.4, e=63.9, text='수명이 길다 = {더 오래 간다} ✓', bg='y'), dict(s=62.7, e=63.9, text='예전↔최신 연결 = {여러 맥락} ✓', bg='b'),
             dict(s=71.4, e=75.7, text='필요: {최신성}', c='r'), dict(s=73.9, e=75.7, text='지문에 없음 ✕', c='r'),
             dict(s=80.1, e=83.2, text='필요: {미래 이야기}', c='r'), dict(s=81.3, e=83.2, text='지문에 없음 ✕', c='r')],
     stamps=[dict(s=64.1, e=65.5, text='① 정답'), dict(s=75.0, e=75.7, text='② 탈락', c='r'), dict(s=82.1, text='⑤ 탈락', c='r')])
-add(s=83.2, e=96.1, k='m_think', y=Y + 0, head='틀리는 친구들은\n꼭 {끼워 맞춘다}', bubbles=[{'s': 86.1, 'text': '길게 살아남으니까..\n{최신적인 건가? ②번?}'}, {'s': 90.3, 'text': '미래에도 있다는 거니까\n{전망이겠지? ⑤번}'}], stamp={'s': 95.5, 'text': '낚였다!'})
-add(s=96.1, e=103.5, k='m_big', y=Y + 140, size=92, lines=[{'s': 96.1, 'text': '선지 분석만'}, {'s': 97.6, 'text': '제대로 하면'}, {'s': 98.2, 'text': '{매력적인 오답}', 'c': R}, {'s': 99.4, 'text': '다 거른다!'}])
-add(s=103.5, e=106.1, k='m_big', y=Y + 260, size=92, lines=[{'s': 103.5, 'text': '"에이,'}, {'s': 104.2, 'text': '이걸 {낚시}라고~"'}])
+add(s=83.2, e=96.1, clean=True, k='m_think', y=Y - 40, head='틀리는 친구들은\n꼭 {끼워 맞춘다}', bubbles=[{'s': 86.1, 'text': '길게 살아남으니까..\n{최신적인 건가? ②번?}'}, {'s': 90.3, 'text': '미래에도 있다는 거니까\n{전망이겠지? ⑤번}'}], stamp={'s': 95.5, 'text': '낚였다!'})
+add(s=96.1, e=103.5, clean=True, k='m_big', y=Y + 140, size=92, lines=[{'s': 96.1, 'text': '선지 분석만'}, {'s': 97.6, 'text': '제대로 하면'}, {'s': 98.2, 'text': '{매력적인 오답}', 'c': R}, {'s': 99.4, 'text': '다 거른다!'}])
+add(s=103.5, e=106.1, clean=True, k='m_big', y=Y + 260, size=92, lines=[{'s': 103.5, 'text': '"에이,'}, {'s': 104.2, 'text': '이걸 {낚시}라고~"'}])
 add(s=106.1, k='follow', y=Y + 40, tap=109.5, avatar='nouve_avatar.png', name='nou.ve', sub='수능영어·고등영어·노베이스 전문')
 for e in E:
     if 'as_' in e: e['as'] = e.pop('as_')

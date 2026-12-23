@@ -23,9 +23,9 @@ export const Mm: React.FC<P> = ({e, t, pop, BLUE, RED}) => {
     // punchy title: words drop in one by one, optional emoji pops at the side
     return wrap(<div style={{textAlign: 'center'}}>
       {e.lines.map((ln: any, j: number) => { const kl = t >= ln.s ? pop(ln.s) : 0;
-        if (ln.pill) return <div key={j} style={{display: 'flex', justifyContent: 'center', margin: '10px 0', opacity: Math.min(1, kl * 1.6), transform: `scale(${(0.5 + 0.5 * kl) * (1 + 0.04 * Math.sin(t * 5))})`}}>
-          <div style={{background: ln.pill, color: '#fff', fontFamily: G, fontWeight: 800, fontSize: ln.size ?? 130, borderRadius: 999, padding: '20px 70px', letterSpacing: -2, boxShadow: '0 18px 44px rgba(20,30,60,0.25)'}}>{ln.text}</div></div>;
-        return <div key={j} style={{fontFamily: G, fontWeight: 800, fontSize: ln.size ?? e.size ?? 96, lineHeight: 1.2, color: INK, letterSpacing: -2, opacity: Math.min(1, kl * 1.6),
+        if (ln.pill) return <div key={j} style={{display: 'flex', justifyContent: 'center', margin: '10px 0', opacity: Math.min(1, kl * 1.6), transform: `scale(${(0.5 + 0.5 * kl) * (e.clean ? 1 : 1 + 0.04 * Math.sin(t * 5))})`}}>
+          <div style={{background: ln.pill, color: '#fff', fontFamily: G, fontWeight: 800, fontSize: ln.size ?? 130, borderRadius: 999, padding: e.clean ? '18px 60px' : '20px 70px', letterSpacing: e.clean ? 2 : -2, boxShadow: e.clean ? 'none' : '0 18px 44px rgba(20,30,60,0.25)'}}>{ln.text}</div></div>;
+        return <div key={j} style={{fontFamily: G, fontWeight: 800, fontSize: ln.size ?? e.size ?? 96, lineHeight: e.clean ? 1.42 : 1.2, color: INK, letterSpacing: e.clean ? 2 : -2, opacity: Math.min(1, kl * 1.6),
           transform: `translateY(${(1 - kl) * -60}px) scale(${0.7 + 0.3 * kl})`}}>{rows(ln.text, ln.c ?? BLUE)}</div>; })}
       {e.emoji ? <div style={{display: 'flex', justifyContent: 'center', marginTop: 24}}><Emo n={e.emoji.n} z={e.emoji.z ?? 170} k={t >= e.emoji.s ? pop(e.emoji.s) : 0}
         style={{transform: `scale(${Math.min(1.15, (t >= e.emoji.s ? pop(e.emoji.s) : 0) * 1.15)}) rotate(${Math.sin(t * 4) * 8}deg)`}} /></div> : null}
@@ -92,9 +92,9 @@ export const Mm: React.FC<P> = ({e, t, pop, BLUE, RED}) => {
           {j ? <div style={{width: hz ? 70 * ki : 8, height: hz ? 8 : 64 * ki, background: MUTE, borderRadius: 4, position: 'relative', margin: hz ? '0 6px' : '6px 0'}}>
             <div style={{position: 'absolute', ...(hz ? {right: -10, top: -12, borderTop: '16px solid transparent', borderBottom: '16px solid transparent', borderLeft: `22px solid ${MUTE}`} : {left: -12, bottom: -10, borderLeft: '16px solid transparent', borderRight: '16px solid transparent', borderTop: `22px solid ${MUTE}`}), width: 0, height: 0}} /></div> : null}
           <div style={{display: 'flex', alignItems: 'center', gap: 22, opacity: Math.min(1, ki * 1.6), transform: `scale(${0.6 + 0.4 * ki})`, background: hot ? BLUE : '#fff', color: hot ? '#fff' : INK,
-            border: `4px solid ${hot ? BLUE : LINE}`, borderRadius: 24, padding: hz ? '22px 28px' : '22px 40px', boxShadow: hot ? '0 14px 36px rgba(35,82,232,0.3)' : 'none', minWidth: hz ? 0 : 640}}>
+            border: `4px solid ${hot ? BLUE : LINE}`, borderRadius: 24, padding: hz ? '22px 28px' : '22px 40px', boxShadow: hot && !e.clean ? '0 14px 36px rgba(35,82,232,0.3)' : 'none', minWidth: hz ? 0 : 640}}>
             {e.num !== false ? <div style={{width: 64, height: 64, borderRadius: '50%', background: hot ? '#fff' : BLUE, color: hot ? BLUE : '#fff', fontWeight: 900, fontSize: 40, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0}}>{j + 1}</div> : null}
-            <div style={{fontWeight: 900, fontSize: hz ? 54 : 56, letterSpacing: -1, whiteSpace: 'nowrap'}}>{it.text}</div>
+            <div style={{fontWeight: 900, fontSize: hz ? 54 : 56, letterSpacing: e.clean ? 1.5 : -1, whiteSpace: 'nowrap'}}>{it.text}</div>
           </div></React.Fragment>; })}
       {e.last && t >= e.last.s ? <div style={{marginTop: hz ? 0 : 40, opacity: Math.min(1, pop(e.last.s) * 1.6), transform: `scale(${0.6 + 0.4 * pop(e.last.s)}) rotate(-4deg)`,
         fontFamily: G, fontWeight: 800, fontSize: 72, color: RED, border: `6px solid ${RED}`, borderRadius: 18, padding: '10px 34px', background: '#fff'}}>{e.last.text}</div> : null}
@@ -436,13 +436,13 @@ export const Mm: React.FC<P> = ({e, t, pop, BLUE, RED}) => {
   if (e.k === 'm_list') {
     // checklist: title, rows slide in, check pops at ck
     return wrap(<div style={{display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-      {e.title ? <div style={{fontFamily: G, fontWeight: 800, fontSize: 80, color: INK, marginBottom: 46, letterSpacing: -2}}>{rows(e.title, RED)}</div> : null}
+      {e.title ? <div style={{fontFamily: G, fontWeight: 800, fontSize: 80, color: INK, marginBottom: 46, letterSpacing: e.clean ? 2 : -2}}>{rows(e.title, RED)}</div> : null}
       {e.items.map((it: any, j: number) => { const ki = t >= it.s ? pop(it.s) : 0, kc = it.ck != null && t >= it.ck ? pop(it.ck) : 0, cur = e.items.filter((x: any) => t >= x.s).length - 1 === j;
-        return <div key={j} style={{...card, width: 920, boxSizing: 'border-box', display: 'flex', alignItems: 'center', gap: 34, padding: '34px 44px', marginBottom: 30, opacity: ki ? (cur ? 1 : 0.55) * Math.min(1, ki * 1.6) : 0,
+        return <div key={j} style={{...card, ...(e.clean ? {boxShadow: 'none'} : {}), width: 920, boxSizing: 'border-box', display: 'flex', alignItems: 'center', gap: 34, padding: '34px 44px', marginBottom: 30, opacity: ki ? (cur ? 1 : 0.55) * Math.min(1, ki * 1.6) : 0,
           transform: `translateX(${(1 - ki) * 80}px) scale(${cur ? 1.04 : 0.97})`, border: `4px solid ${cur ? BLUE : LINE}`}}>
           <div style={{flex: 'none', width: 100, height: 100, borderRadius: 22, border: `7px solid ${BLUE}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 84, fontWeight: 900, color: BLUE}}>
             <span style={{transform: `scale(${kc ? 1.6 - 0.6 * kc : 0})`}}>✓</span></div>
-          <div style={{fontWeight: 900, fontSize: 66, letterSpacing: -1.5, color: INK}}>{rows(it.text, RED)}</div></div>; })}
+          <div style={{fontWeight: 900, fontSize: e.clean ? 60 : 66, letterSpacing: e.clean ? 1 : -1.5, color: INK, whiteSpace: 'nowrap'}}>{rows(it.text, RED)}</div></div>; })}
     </div>);
   }
 
@@ -461,7 +461,7 @@ export const Mm: React.FC<P> = ({e, t, pop, BLUE, RED}) => {
     const labs = (e.labels ?? []).filter((l: any) => t >= l.s && (l.e == null || t < l.e));
     const st = (e.stamps ?? []).find((m: any) => t >= m.s && (m.e == null || t < m.e));
     return wrap(<div style={{position: 'relative', width: VW, height: VH, overflow: 'hidden'}}>
-      <div style={{position: 'absolute', left: 0, top: 0, width: IW, height: e.ih, transformOrigin: '0 0', transform: `translate(${tx}px, ${ty}px) scale(${sc})`, background: '#fff', boxShadow: '0 20px 60px rgba(20,30,60,0.18)'}}>
+      <div style={{position: 'absolute', left: 0, top: 0, width: IW, height: e.ih, transformOrigin: '0 0', transform: `translate(${tx}px, ${ty}px) scale(${sc})`, background: '#fff', boxShadow: e.clean ? `0 0 0 ${2 / sc}px ${LINE}` : '0 20px 60px rgba(20,30,60,0.18)'}}>
         <Img src={staticFile(e.img)} style={{width: IW, height: e.ih, display: 'block'}} />
         {(e.marks ?? []).filter((m: any) => t >= m.s).map((m: any, i: number) => { const kw = cl((t - m.s) / 0.45), r = m.r;
           if (m.type === 'hl') return <div key={i} style={{position: 'absolute', ...R4(r), width: (r[2] - r[0]) * kw, background: m.c === 'b' ? 'rgba(110,150,255,0.42)' : 'rgba(255,215,40,0.5)', mixBlendMode: 'multiply', borderRadius: 4}} />;
@@ -470,10 +470,10 @@ export const Mm: React.FC<P> = ({e, t, pop, BLUE, RED}) => {
       </div>
       <div style={{position: 'absolute', left: 0, right: 0, top: VH * 0.66, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 22}}>
         {(st ? [] : labs).map((l: any, i: number) => { const kl = pop(l.s);
-          return <div key={i} style={{fontFamily: G, fontWeight: 800, fontSize: l.size ?? 66, letterSpacing: -1.5, color: l.c === 'r' ? RED : INK, background: l.bg === 'y' ? '#FFE45C' : l.bg === 'b' ? '#C9D9FF' : '#fff',
-            borderRadius: 18, padding: '10px 30px', boxShadow: '0 10px 28px rgba(20,30,60,0.12)', opacity: Math.min(1, kl * 1.6), transform: `scale(${0.6 + 0.4 * kl})`, whiteSpace: 'nowrap'}}>{rows(l.text, l.c === 'r' ? RED : BLUE)}</div>; })}
+          return <div key={i} style={{fontFamily: G, fontWeight: 800, fontSize: l.size ?? 66, letterSpacing: e.clean ? 1.5 : -1.5, color: l.c === 'r' ? RED : INK, background: l.bg === 'y' ? '#FFE45C' : l.bg === 'b' ? '#C9D9FF' : '#fff',
+            borderRadius: 18, padding: '10px 30px', boxShadow: e.clean ? 'none' : '0 10px 28px rgba(20,30,60,0.12)', border: e.clean && !l.bg ? `3px solid ${LINE}` : 'none', opacity: Math.min(1, kl * 1.6), transform: `scale(${0.6 + 0.4 * kl})`, whiteSpace: 'nowrap'}}>{rows(l.text, l.c === 'r' ? RED : BLUE)}</div>; })}
         {st ? <div style={{marginTop: 20, fontFamily: G, fontWeight: 800, fontSize: 120, color: '#fff', background: st.c === 'r' ? RED : BLUE, borderRadius: 26, padding: '12px 50px', whiteSpace: 'nowrap',
-          transform: `rotate(-5deg) scale(${2 - pop(st.s)})`, opacity: pop(st.s), boxShadow: '0 14px 34px rgba(20,30,60,0.3)'}}>{st.text}</div> : null}
+          letterSpacing: e.clean ? 3 : 0, transform: `rotate(${e.clean ? -3 : -5}deg) scale(${2 - pop(st.s)})`, opacity: pop(st.s), boxShadow: e.clean ? 'none' : '0 14px 34px rgba(20,30,60,0.3)'}}>{st.text}</div> : null}
       </div>
     </div>);
   }
@@ -482,11 +482,11 @@ export const Mm: React.FC<P> = ({e, t, pop, BLUE, RED}) => {
     // wrong-student thought bubbles one by one (latest bright), then stamp
     const bs = e.bubbles.filter((b: any) => t >= b.s), ks = e.stamp && t >= e.stamp.s ? pop(e.stamp.s) : 0;
     return wrap(<div style={{display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-      {e.head ? <div style={{fontFamily: G, fontWeight: 800, fontSize: 82, color: INK, marginBottom: 50, letterSpacing: -2, textAlign: 'center', lineHeight: 1.25}}>{rows(e.head, RED)}</div> : null}
+      {e.head ? <div style={{fontFamily: G, fontWeight: 800, fontSize: 82, color: INK, marginBottom: e.clean ? 34 : 50, letterSpacing: e.clean ? 2 : -2, textAlign: 'center', lineHeight: e.clean ? 1.4 : 1.25}}>{rows(e.head, RED)}</div> : null}
       {bs.map((b: any, i: number) => { const kb = pop(b.s), cur = i === bs.length - 1;
-        return <div key={i} style={{...card, width: 900, boxSizing: 'border-box', borderRadius: 70, padding: '36px 50px', marginBottom: 34, fontWeight: 800, fontSize: 60, lineHeight: 1.35, letterSpacing: -1,
+        return <div key={i} style={{...card, ...(e.clean ? {boxShadow: 'none'} : {}), width: 900, boxSizing: 'border-box', borderRadius: 70, padding: '36px 50px', marginBottom: 34, fontWeight: 800, fontSize: 60, lineHeight: 1.45, letterSpacing: e.clean ? 1.5 : -1,
           opacity: (cur ? 1 : 0.5) * Math.min(1, kb * 1.6), transform: `translateY(${(1 - kb) * 50}px) scale(${cur ? 1 : 0.95})`}}>{rows(b.text, RED)}</div>; })}
-      {ks ? <div style={{marginTop: 20, fontFamily: G, fontWeight: 800, fontSize: 120, color: '#fff', background: RED, borderRadius: 26, padding: '12px 50px', transform: `rotate(-5deg) scale(${2 - ks})`, opacity: ks, boxShadow: '0 14px 34px rgba(224,71,62,0.4)'}}>{e.stamp.text}</div> : null}
+      {ks ? <div style={{marginTop: e.clean ? 0 : 20, fontFamily: G, fontWeight: 800, fontSize: e.clean ? 100 : 120, color: '#fff', background: RED, borderRadius: 26, padding: '12px 50px', letterSpacing: e.clean ? 3 : 0, transform: `rotate(${e.clean ? -3 : -5}deg) scale(${2 - ks})`, opacity: ks, boxShadow: e.clean ? 'none' : '0 14px 34px rgba(224,71,62,0.4)'}}>{e.stamp.text}</div> : null}
     </div>);
   }
 

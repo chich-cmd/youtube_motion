@@ -37,12 +37,12 @@ export type GrEl =
   | {s: number; e?: number; k: 'bars'; y: number; items: {s: number; label: string; strong?: boolean; but?: boolean}[]}
   | {s: number; e?: number; k: 'tick'; x: number; y: number; size: number; type: 'x' | 'check'; c?: C}
   | {s: number; e?: number; k: `m_${string}`; y: number; [x: string]: any};
-export type GrProps = {theme?: GrTheme; top: string; step?: string; head: string; heads?: {s: number; step?: string; head: string}[]; audio?: string; zooms?: {s: number; e: number; z: number; x: number; y: number}[]; els: GrEl[]; lines: {s: number; e: number; text: string}[]; capTop?: number; stageY?: number; dimOld?: boolean};
+export type GrProps = {theme?: GrTheme; top: string; step?: string; head: string; heads?: {s: number; step?: string; head: string}[]; audio?: string; zooms?: {s: number; e: number; z: number; x: number; y: number}[]; els: GrEl[]; lines: {s: number; e: number; text: string}[]; capTop?: number; stageY?: number; dimOld?: boolean; capLs?: number};
 const rows = (t: string, key: string) => t.split('\n').map((r, i) => (
   <div key={i}>{r.split(/(\{[^}]+\})/).filter(Boolean).map((p, j) => p.startsWith('{') ? <span key={j} style={{color: key}}>{p.slice(1, -1)}</span> : <React.Fragment key={j}>{p}</React.Fragment>)}</div>));
 const em = (s: string) => [...s.replace(/[{}]/g, '')].reduce((a, c) => a + (/[ -~]/.test(c) ? 0.55 : 1), 0);
 
-export const Gr: React.FC<GrProps> = ({theme = DEF, top, step: step0, head: head0, heads, audio, zooms = [], els, lines, capTop = 1470, stageY = 60, dimOld = false}) => {
+export const Gr: React.FC<GrProps> = ({theme = DEF, top, step: step0, head: head0, heads, audio, zooms = [], els, lines, capTop = 1470, stageY = 60, dimOld = false, capLs}) => {
   const BLUE = theme.main;
   const PAL = {red: {bd: theme.sub, bg: theme.subBg, ink: theme.sub}, blue: {bd: theme.main, bg: theme.mainBg, ink: theme.main}, gray: {bd: '#9AA3B5', bg: '#F1F3F7', ink: '#4A5468'}};
   const f = useCurrentFrame();
@@ -398,7 +398,7 @@ export const Gr: React.FC<GrProps> = ({theme = DEF, top, step: step0, head: head
         </div>;
       })}</div>
       {l ? <div style={{position: 'absolute', left: 0, right: 0, top: capTop - (l.text.split('\n').length - 1) * 50, display: 'flex', justifyContent: 'center', zIndex: 20}}>
-        <div style={{background: '#111', color: '#fff', fontWeight: 800, fontSize: Math.min(62, 930 / Math.max(...l.text.split('\n').map(em))), lineHeight: 1.3, textAlign: 'center', padding: '14px 34px', whiteSpace: 'nowrap', letterSpacing: -1}}>{rows(l.text, '#FFD84D')}</div></div> : null}
+        <div style={{background: '#111', color: '#fff', fontWeight: 800, fontSize: Math.min(62, 930 / Math.max(...l.text.split('\n').map(em))), lineHeight: capLs != null ? 1.4 : 1.3, textAlign: 'center', padding: capLs != null ? '16px 40px' : '14px 34px', whiteSpace: 'nowrap', letterSpacing: capLs ?? -1}}>{rows(l.text, '#FFD84D')}</div></div> : null}
       <div style={{position: 'absolute', bottom: 150, left: 0, right: 0, textAlign: 'center', fontFamily: DISPLAY.gothic, fontWeight: 800, fontSize: 52, color: BLUE}}>누보영어</div>
     </AbsoluteFill>
   );
