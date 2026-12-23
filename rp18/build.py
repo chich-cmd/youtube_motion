@@ -33,7 +33,7 @@ E = []
 def add(**k): E.append(k)
 Y = 360
 R, B = '#E0473E', '#2352E8'
-add(s=0.0, e=5.6, k='m_big', y=400, size=110, lines=[{'s': 0.0, 'text': '5등급 → 1등급', 'pill': R, 'size': 72}, {'s': 0.0, 'text': '시험에 통하는'}, {'s': 0.0, 'text': '진짜 {암기법}', 'size': 200, 'c': R}])
+add(s=0.0, e=5.6, k='m_big', y=400, size=110, lines=[{'s': 0.0, 'text': '5등급 → 1등급', 'pill': R, 'size': 72}, {'s': 0.0, 'text': '시험에 통하는', 'size': 150}, {'s': 0.0, 'text': '진짜 {암기법}', 'size': 150, 'c': R}])
 add(s=5.6, e=8.4, k='m_exam', y=Y + 60, sc=1.32, q='춘향전의 주제는?', blank=7.7, emoji={'s': 8.2, 'n': 'persevere'})
 add(s=8.4, e=12.1, k='m_gauge', y=Y + 100, sc=1.15, rows=[{'s': 8.4, 'label': '암기력 (넣는 힘)', 'v': 0.9}, {'s': 9.9, 'label': '꺼내 쓰는 힘', 'v': 0.18, 'c': 'red'}],
     marks=[{'s': 9.7, 'i': 0, 'type': 'x'}, {'s': 11.0, 'i': 1, 'type': 'check'}])
