@@ -26,7 +26,8 @@ export const Mm: React.FC<P> = ({e, t, pop, BLUE, RED}) => {
         if (ln.pill) return <div key={j} style={{display: 'flex', justifyContent: 'center', margin: '10px 0', opacity: Math.min(1, kl * 1.6), transform: `scale(${(0.5 + 0.5 * kl) * (e.clean ? 1 : 1 + 0.04 * Math.sin(t * 5))})`}}>
           <div style={{background: ln.pill, color: '#fff', fontFamily: G, fontWeight: 800, fontSize: ln.size ?? 130, borderRadius: 999, padding: e.clean ? '18px 60px' : '20px 70px', letterSpacing: e.clean ? 2 : -2, boxShadow: e.clean ? 'none' : '0 18px 44px rgba(20,30,60,0.25)'}}>{ln.text}</div></div>;
         return <div key={j} style={{fontFamily: G, fontWeight: 800, fontSize: ln.size ?? e.size ?? 96, lineHeight: e.clean ? 1.42 : 1.2, color: INK, letterSpacing: e.clean ? 2 : -2, opacity: Math.min(1, kl * 1.6),
-          transform: `translateY(${(1 - kl) * -60}px) scale(${0.7 + 0.3 * kl})`}}>{rows(ln.text, ln.c ?? BLUE)}</div>; })}
+          transform: `translateY(${(1 - kl) * -60}px) scale(${0.7 + 0.3 * kl})`}}>{ln.hl ? <span style={{display: 'inline-block', padding: '0 14px', backgroundImage: `linear-gradient(transparent 52%, ${ln.hl.c ?? '#FFE45C'} 52%, ${ln.hl.c ?? '#FFE45C'} 92%, transparent 92%)`,
+            backgroundRepeat: 'no-repeat', backgroundSize: `${cl((t - ln.hl.s) / (ln.hl.d ?? 0.4)) * 100}% 100%`}}>{ln.text}</span> : rows(ln.text, ln.c ?? BLUE)}</div>; })}
       {e.emoji ? <div style={{display: 'flex', justifyContent: 'center', marginTop: 24}}><Emo n={e.emoji.n} z={e.emoji.z ?? 170} k={t >= e.emoji.s ? pop(e.emoji.s) : 0}
         style={{transform: `scale(${Math.min(1.15, (t >= e.emoji.s ? pop(e.emoji.s) : 0) * 1.15)}) rotate(${Math.sin(t * 4) * 8}deg)`}} /></div> : null}
     </div>);
