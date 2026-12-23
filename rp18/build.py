@@ -47,7 +47,8 @@ add(s=39.5, e=44.2, k='m_flash', y=Y + 110, sc=1.12, cards=[{'s': 41.0, 'flip': 
     {'s': 41.7, 'flip': 42.1, 'tag': '뜻 → 단어', 'front': '버리다', 'back': 'abandon', 'backSerif': True}])
 add(s=44.2, e=55.3, k='m_cal', y=Y + 40, big=45.8, hits=[{'d': 1, 's': 46.4, 'label': '첫날\n끝날 때', 'c': 'end'}, {'d': 3, 's': 49.0, 'label': '3일째\n시작 전'}, {'d': 7, 's': 49.7, 'label': '7일째\n시작 전'}], ltm=53.6)
 add(s=55.3, e=60.0, k='m_steps', y=Y + 60, sc=1.15, items=[{'s': 55.3, 'text': '묻고'}, {'s': 55.9, 'text': '답하고'}, {'s': 56.5, 'text': '꺼내기'}], last={'s': 58.0, 'text': '진짜 시험 때 써먹기!'})
-add(s=60.0, k='follow', y=Y + 40, tap=63.8, avatar='nouve_avatar.png', name='nou.ve', sub='수능영어·고등영어·노베이스 전문')
+add(s=60.0, e=63.1, k='m_pdf', y=Y - 10, w=540, head='{암기법} 정리 자료', pages=[f'rp18pdf/p{i}.jpg' for i in range(1, 8)], flip=60.9, gap=0.27, badge={'s': 62.6, 'text': '댓글 "암기법" → 받기'})
+add(s=63.1, k='follow', y=Y + 40, tap=63.8, avatar='nouve_avatar.png', name='nou.ve', sub='수능영어·고등영어·노베이스 전문')
 add(s=64.2, k='m_comment', y=Y + 640, text='암기법', ts=65.0)
 for e in E:
     if 'as_' in e: e['as'] = e.pop('as_')
@@ -66,6 +67,7 @@ for e in E:
     ev.append(['whoosh', e['s'] - 0.12]); acc = []
     walk({k: v for k, v in e.items() if k not in ('s', 'e')}, acc)
     ev += [['pop', x] for x in acc if x > e['s'] + 0.05]
+    if e['k'] == 'm_pdf': ev += [['swipe', e['flip'] + i * e['gap']] for i in range(len(e['pages']) - 1)]
 ev = sorted(ev, key=lambda x: x[1]); dd = []
 for x in ev:
     if x[1] < 0: continue

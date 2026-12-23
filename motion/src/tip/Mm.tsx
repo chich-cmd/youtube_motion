@@ -433,6 +433,27 @@ export const Mm: React.FC<P> = ({e, t, pop, BLUE, RED}) => {
     </div>);
   }
 
+  if (e.k === 'm_pdf') {
+    // PDF handout: page stack drops in, then pages flip away one by one (파라락), last page stays + badge
+    const n = e.pages.length, W = e.w ?? 600, H = Math.round(W * 1287 / 910);
+    const kb = e.badge && t >= e.badge.s ? pop(e.badge.s) : 0;
+    return wrap(<div style={{display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+      {e.head ? <div style={{fontFamily: G, fontWeight: 800, fontSize: 72, color: INK, marginBottom: 34, letterSpacing: -2}}>{rows(e.head, BLUE)}</div> : null}
+      <div style={{position: 'relative', width: W, height: H, transform: `rotate(${-5 * (1 - k) + Math.sin(t * 1.4) * 0.8}deg)`}}>
+        {[3, 2, 1].map((d) => <div key={d} style={{position: 'absolute', inset: 0, transform: `translate(${d * 9}px, ${d * 9}px)`, background: '#fff', borderRadius: 10, border: `2px solid ${LINE}`, boxShadow: d === 3 ? '0 26px 50px rgba(20,30,60,0.3)' : 'none'}} />)}
+        {e.pages.map((_: string, i: number) => i).reverse().map((i: number) => {
+          const ft = e.flip + i * e.gap, p = i < n - 1 ? cl((t - ft) / 0.32) : 0;
+          if (p >= 1) return null;
+          return <div key={i} style={{position: 'absolute', inset: 0, transformOrigin: '0% 50%', transform: `perspective(2400px) rotateY(${-175 * p * p}deg)`, backfaceVisibility: 'hidden', borderRadius: 10, overflow: 'hidden', border: `2px solid ${LINE}`}}>
+            <Img src={staticFile(e.pages[i])} style={{width: W, height: H, display: 'block'}} />
+            {p > 0 ? <div style={{position: 'absolute', inset: 0, background: `rgba(20,30,60,${0.35 * p})`}} /> : null}
+          </div>; })}
+        <div style={{position: 'absolute', right: -40, top: -36, background: BLUE, color: '#fff', fontFamily: G, fontWeight: 800, fontSize: 50, borderRadius: 999, padding: '8px 28px', transform: 'rotate(8deg)', boxShadow: '0 10px 24px rgba(35,82,232,0.35)'}}>{e.tag ?? `PDF ${n}p`}</div>
+        {kb ? <div style={{position: 'absolute', left: '50%', bottom: -60, background: RED, color: '#fff', fontFamily: G, fontWeight: 800, fontSize: 64, borderRadius: 22, padding: '12px 36px', whiteSpace: 'nowrap',
+          transform: `translateX(-50%) rotate(-4deg) scale(${(2 - kb) * (1 + 0.04 * Math.sin(t * 6))})`, opacity: kb, boxShadow: '0 12px 26px rgba(224,71,62,0.4)'}}>{e.badge.text}</div> : null}
+      </div>
+    </div>);
+  }
   if (e.k === 'm_book') {
     // one book in the spotlight: big cover drops in, name + title, then tag chips one at a time (newest = big), stamp on the cover
     const kc = pop(e.s), ks = e.stamp && t >= e.stamp.s ? pop(e.stamp.s) : 0;
