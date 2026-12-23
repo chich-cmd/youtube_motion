@@ -76,10 +76,10 @@ def walk(o, acc):
 for e in E:
     ev.append(['whoosh', e['s'] - 0.12]); acc = []
     walk({k: v for k, v in e.items() if k not in ('s', 'e')}, acc)
-    ev += [['pop', x] for x in acc if x > e['s'] + 0.05]
+    if e['k'] == 'm_sheet': ev += [['ding', m['s']] for m in e.get('stamps', [])]
+    if e['k'] == 'm_think' and e.get('stamp'): ev.append(['ding', e['stamp']['s']])
     for ln in e.get('lines', []):
         if 'hl' in ln: ev = [x for x in ev if not (x[0] == 'pop' and x[1] == ln['hl']['s'])] + [['swipe', ln['hl']['s']]]
-    if e['k'] == 'm_sheet': ev += [['swipe', c['s']] for c in e['cams'][1:]]
 ev = sorted(ev, key=lambda x: x[1]); dd = []
 for x in ev:
     if x[1] < 0: continue
