@@ -77,13 +77,20 @@ for e in E:
     ev.append(['whoosh', e['s'] - 0.12]); acc = []
     walk({k: v for k, v in e.items() if k not in ('s', 'e')}, acc)
     if e['k'] == 'm_sheet': ev += [['ding', m['s']] for m in e.get('stamps', [])]
+    P = []
+    if e['k'] == 'm_list': P += [it['ck'] for it in e['items']]
+    if e['k'] == 'm_big': P += [ln['s'] for ln in e['lines'][1:] if ln['s'] > e['s'] + 0.05 and 'hl' not in ln]
+    if e['k'] == 'm_steps': P += [it['s'] for it in e['items'][1:]]
+    if e['k'] == 'm_sheet': P += [m['s'] for m in e.get('marks', []) if m['s'] > 0]
+    if e['k'] == 'm_think': P += [b['s'] for b in e['bubbles']]
+    ev += [['pop', x] for x in P]
     if e['k'] == 'm_think' and e.get('stamp'): ev.append(['ding', e['stamp']['s']])
     for ln in e.get('lines', []):
         if 'hl' in ln: ev = [x for x in ev if not (x[0] == 'pop' and x[1] == ln['hl']['s'])] + [['swipe', ln['hl']['s']]]
 ev = sorted(ev, key=lambda x: x[1]); dd = []
 for x in ev:
     if x[1] < 0: continue
-    if dd and x[1] - dd[-1][1] < 0.12: continue
+    if dd and x[1] - dd[-1][1] < (0.6 if x[0] == 'pop' else 0.12): continue
     dd.append(x)
 json.dump(dd, open('sfx.json', 'w'))
 def ts(x): return f'{int(x//3600):02d}:{int(x%3600//60):02d}:{int(x%60):02d},{int(x*1000%1000):03d}'
