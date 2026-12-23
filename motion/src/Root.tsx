@@ -44,6 +44,7 @@ import rp14 from './tip/rp14.json';
 import rp15 from './tip/rp15.json';
 import rp16 from './tip/rp16.json';
 import rp17 from './tip/rp17.json';
+import rp18 from './tip/rp18.json';
 import {HandCover} from './tip/HandCover';
 import rp12b from './tip/rp12b.json';
 import rp9 from './tip/rp9.json';
@@ -250,6 +251,8 @@ export const RemotionRoot: React.FC = () => (
       defaultProps={{dark: true, lines: ['진짜 통하는', '시험용', '{암기법}'], uniform: true, fitW: 1030, bg: 'cover_rp14_bg.jpg'}} />
     <Composition id="Rp16CoverDark" component={Cover} fps={30} width={1080} height={1920} durationInFrames={1}
       defaultProps={{dark: true, lines: ['예비 고2', '{1등급} 받는', '영어 공부법'], uniform: true, fitW: 1000, maxSize: 220, bg: 'cover_rp16_bg.jpg'}} />
+    <Composition id="Rp18Reel" component={Gr} fps={30} width={1080} height={1920} durationInFrames={Math.round(rp18.total * 30)}
+      defaultProps={{top: '시험에 통하는\n{진짜 암기법}', head: '', heads: rp18.heads, audio: 'rp18_voice.m4a', els: rp18.els as GrEl[], lines: rp18.lines, capTop: 1330, stageY: 0, dimOld: true}} />
     <Composition id="Rp17Reel" component={Gr} fps={30} width={1080} height={1920} durationInFrames={Math.round(rp17.total * 30)}
       defaultProps={{top: '예비 고3 겨울방학\n{영어 두 등급 UP}', head: '', heads: rp17.heads, audio: 'rp17_voice.m4a', els: rp17.els as GrEl[], lines: rp17.lines, capTop: 1330, stageY: 0, dimOld: true}} />
     <Composition id="Rp16Reel" component={Gr} fps={30} width={1080} height={1920} durationInFrames={Math.round(rp16.total * 30)}
