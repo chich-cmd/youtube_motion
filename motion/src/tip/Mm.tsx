@@ -433,6 +433,63 @@ export const Mm: React.FC<P> = ({e, t, pop, BLUE, RED}) => {
     </div>);
   }
 
+  if (e.k === 'm_list') {
+    // checklist: title, rows slide in, check pops at ck
+    return wrap(<div style={{display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+      {e.title ? <div style={{fontFamily: G, fontWeight: 800, fontSize: 80, color: INK, marginBottom: 46, letterSpacing: -2}}>{rows(e.title, RED)}</div> : null}
+      {e.items.map((it: any, j: number) => { const ki = t >= it.s ? pop(it.s) : 0, kc = it.ck != null && t >= it.ck ? pop(it.ck) : 0, cur = e.items.filter((x: any) => t >= x.s).length - 1 === j;
+        return <div key={j} style={{...card, width: 920, boxSizing: 'border-box', display: 'flex', alignItems: 'center', gap: 34, padding: '34px 44px', marginBottom: 30, opacity: ki ? (cur ? 1 : 0.55) * Math.min(1, ki * 1.6) : 0,
+          transform: `translateX(${(1 - ki) * 80}px) scale(${cur ? 1.04 : 0.97})`, border: `4px solid ${cur ? BLUE : LINE}`}}>
+          <div style={{flex: 'none', width: 100, height: 100, borderRadius: 22, border: `7px solid ${BLUE}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 84, fontWeight: 900, color: BLUE}}>
+            <span style={{transform: `scale(${kc ? 1.6 - 0.6 * kc : 0})`}}>✓</span></div>
+          <div style={{fontWeight: 900, fontSize: 66, letterSpacing: -1.5, color: INK}}>{rows(it.text, RED)}</div></div>; })}
+    </div>);
+  }
+
+  if (e.k === 'm_sheet') {
+    // exam sheet image with a camera: eased zoom between boxes, focus spotlight (rest whitened), highlighter wipes, outline boxes, labels below, stamp
+    const IW = e.iw, VW = 1080, VH = e.vh ?? 1000, cy = e.cy ?? 0.4;
+    const ez = (x: number) => x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+    const cams = e.cams; let ci = 0; cams.forEach((c: any, i: number) => { if (t >= c.s) ci = i; });
+    const cur = cams[ci], prev = cams[Math.max(0, ci - 1)], q = ci === 0 ? 1 : ez(cl((t - cur.s) / 0.7));
+    const bx = cur.box.map((v: number, i: number) => prev.box[i] + (v - prev.box[i]) * q);
+    const bw = bx[2] - bx[0], bh = bx[3] - bx[1], lp = (f: (c: any) => number) => f(prev) + (f(cur) - f(prev)) * q;
+    const hf = lp((c) => c.f ? 0.55 : 1), cyv = lp((c) => c.f ? cy : 0.5);
+    const sc = Math.min(VW / bw, VH * hf / bh), tx = VW / 2 - (bx[0] + bw / 2) * sc, ty = VH * cyv - (bx[1] + bh / 2) * sc;
+    const fa = cur.f ? (prev === cur || prev.f ? 1 : q) : (prev.f ? 1 - q : 0), fr = cur.f ?? prev.f;
+    const R4 = (r: number[]) => ({left: r[0], top: r[1], width: r[2] - r[0], height: r[3] - r[1]});
+    const labs = (e.labels ?? []).filter((l: any) => t >= l.s && (l.e == null || t < l.e));
+    const st = (e.stamps ?? []).find((m: any) => t >= m.s && (m.e == null || t < m.e));
+    return wrap(<div style={{position: 'relative', width: VW, height: VH, overflow: 'hidden'}}>
+      <div style={{position: 'absolute', left: 0, top: 0, width: IW, height: e.ih, transformOrigin: '0 0', transform: `translate(${tx}px, ${ty}px) scale(${sc})`, background: '#fff', boxShadow: '0 20px 60px rgba(20,30,60,0.18)'}}>
+        <Img src={staticFile(e.img)} style={{width: IW, height: e.ih, display: 'block'}} />
+        {(e.marks ?? []).filter((m: any) => t >= m.s).map((m: any, i: number) => { const kw = cl((t - m.s) / 0.45), r = m.r;
+          if (m.type === 'hl') return <div key={i} style={{position: 'absolute', ...R4(r), width: (r[2] - r[0]) * kw, background: m.c === 'b' ? 'rgba(110,150,255,0.42)' : 'rgba(255,215,40,0.5)', mixBlendMode: 'multiply', borderRadius: 4}} />;
+          const kb = pop(m.s); return <div key={i} style={{position: 'absolute', ...R4([r[0] - 8, r[1] - 6, r[2] + 8, r[3] + 6]), border: `${5}px solid ${m.c === 'r' ? RED : m.c === 'y' ? '#E2B300' : BLUE}`, borderRadius: 10, opacity: kb, transform: `scale(${1.25 - 0.25 * kb})`}} />; })}
+        {fr ? <div style={{position: 'absolute', ...R4([fr[0] - 10, fr[1] - 8, fr[2] + 10, fr[3] + 8]), borderRadius: 8, boxShadow: `0 0 0 4000px rgba(255,255,255,${0.8 * fa})`}} /> : null}
+      </div>
+      <div style={{position: 'absolute', left: 0, right: 0, top: VH * 0.66, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 22}}>
+        {(st ? [] : labs).map((l: any, i: number) => { const kl = pop(l.s);
+          return <div key={i} style={{fontFamily: G, fontWeight: 800, fontSize: l.size ?? 66, letterSpacing: -1.5, color: l.c === 'r' ? RED : INK, background: l.bg === 'y' ? '#FFE45C' : l.bg === 'b' ? '#C9D9FF' : '#fff',
+            borderRadius: 18, padding: '10px 30px', boxShadow: '0 10px 28px rgba(20,30,60,0.12)', opacity: Math.min(1, kl * 1.6), transform: `scale(${0.6 + 0.4 * kl})`, whiteSpace: 'nowrap'}}>{rows(l.text, l.c === 'r' ? RED : BLUE)}</div>; })}
+        {st ? <div style={{marginTop: 20, fontFamily: G, fontWeight: 800, fontSize: 120, color: '#fff', background: st.c === 'r' ? RED : BLUE, borderRadius: 26, padding: '12px 50px', whiteSpace: 'nowrap',
+          transform: `rotate(-5deg) scale(${2 - pop(st.s)})`, opacity: pop(st.s), boxShadow: '0 14px 34px rgba(20,30,60,0.3)'}}>{st.text}</div> : null}
+      </div>
+    </div>);
+  }
+
+  if (e.k === 'm_think') {
+    // wrong-student thought bubbles one by one (latest bright), then stamp
+    const bs = e.bubbles.filter((b: any) => t >= b.s), ks = e.stamp && t >= e.stamp.s ? pop(e.stamp.s) : 0;
+    return wrap(<div style={{display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+      {e.head ? <div style={{fontFamily: G, fontWeight: 800, fontSize: 82, color: INK, marginBottom: 50, letterSpacing: -2, textAlign: 'center', lineHeight: 1.25}}>{rows(e.head, RED)}</div> : null}
+      {bs.map((b: any, i: number) => { const kb = pop(b.s), cur = i === bs.length - 1;
+        return <div key={i} style={{...card, width: 900, boxSizing: 'border-box', borderRadius: 70, padding: '36px 50px', marginBottom: 34, fontWeight: 800, fontSize: 60, lineHeight: 1.35, letterSpacing: -1,
+          opacity: (cur ? 1 : 0.5) * Math.min(1, kb * 1.6), transform: `translateY(${(1 - kb) * 50}px) scale(${cur ? 1 : 0.95})`}}>{rows(b.text, RED)}</div>; })}
+      {ks ? <div style={{marginTop: 20, fontFamily: G, fontWeight: 800, fontSize: 120, color: '#fff', background: RED, borderRadius: 26, padding: '12px 50px', transform: `rotate(-5deg) scale(${2 - ks})`, opacity: ks, boxShadow: '0 14px 34px rgba(224,71,62,0.4)'}}>{e.stamp.text}</div> : null}
+    </div>);
+  }
+
   if (e.k === 'm_pdf') {
     // PDF handout: page stack drops in, then pages flip away one by one (파라락), last page stays + badge
     const n = e.pages.length, W = e.w ?? 600, H = Math.round(W * 1287 / 910);
