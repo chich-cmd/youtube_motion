@@ -39,7 +39,7 @@ SHELF, OLD, CUR = [395, 245, 738, 282], [150, 293, 925, 332], [55, 342, 325, 380
 PS = dict(box=[40, 232, 990, 392], f=[50, 240, 935, 384])
 ROW1 = dict(box=[45, 898, 925, 962], f=[50, 906, 915, 954]); ROW2 = dict(box=[45, 948, 935, 1010], f=[50, 955, 932, 1002]); ROW5 = dict(box=[45, 1096, 850, 1152], f=[50, 1101, 845, 1146])
 HL = [dict(s=0, type='hl', r=SHELF), dict(s=0, type='hl', r=OLD, c='b'), dict(s=0, type='hl', r=CUR, c='b')]
-add(s=0.0, e=3.1, clean=True, k='m_big', y=430, size=92, lines=[{'s': 0.0, 'text': '영어 시험 볼 때'}, {'s': 0.9, 'text': '다음 중 하나라도'}, {'s': 2.0, 'text': '해당되면'}, {'s': 2.4, 'text': '성적 안 오릅니다.', 'pill': R, 'size': 92}])
+add(s=0.0, e=3.1, clean=True, k='m_big', y=430, size=92, lines=[{'s': 0.0, 'text': '영어 시험 볼 때'}, {'s': 0.9, 'text': '여기 해당되면'}, {'s': 2.0, 'text': '등급 안 오릅니다', 'pill': R, 'size': 92}])
 add(s=3.1, e=13.0, clean=True, k='m_list', y=Y + 40, title='하나라도 해당되면 {주목!}', items=[{'s': 3.1, 'ck': 5.9, 'text': '감으로 푸는 것 같다'}, {'s': 6.6, 'ck': 8.8, 'text': '둘 중 하나 고르면 {꼭 틀린다}'}, {'s': 9.7, 'ck': 11.8, 'text': '답 고민하다 {시간 날린다}'}])
 add(s=13.0, e=17.3, clean=True, k='m_big', y=Y + 180, size=92, lines=[{'s': 13.0, 'text': '하나라도 해당되면'}, {'s': 14.2, 'text': '{선지 이해}를'}, {'s': 15.2, 'text': '건너뛰는 중!', 'pill': R, 'size': 92}])
 add(s=17.3, e=20.6, clean=True, k='m_big', y=Y + 180, size=92, lines=[{'s': 17.3, 'text': '쌤이 확실히'}, {'s': 18.9, 'text': '알려드릴게요'}, {'s': 17.7, 'text': '감풀이 해결법', 'pill': B, 'size': 92}])
