@@ -45,7 +45,8 @@ import rp15 from './tip/rp15.json';
 import rp16 from './tip/rp16.json';
 import rp17 from './tip/rp17.json';
 import rp18 from './tip/rp18.json';
-import rp19 from './tip/rp19.json';
+import rp19 from './tip/rp19.json'
+import {Wr} from './tip/Wr';
 import {HandCover} from './tip/HandCover';
 import rp12b from './tip/rp12b.json';
 import rp9 from './tip/rp9.json';
@@ -252,6 +253,10 @@ export const RemotionRoot: React.FC = () => (
       defaultProps={{dark: true, lines: ['진짜 통하는', '시험용', '{암기법}'], uniform: true, fitW: 1030, bg: 'cover_rp14_bg.jpg'}} />
     <Composition id="Rp16CoverDark" component={Cover} fps={30} width={1080} height={1920} durationInFrames={1}
       defaultProps={{dark: true, lines: ['예비 고2', '{1등급} 받는', '영어 공부법'], uniform: true, fitW: 1000, maxSize: 220, bg: 'cover_rp16_bg.jpg'}} />
+    <Composition id="Rp20Reel" component={Wr} fps={30} width={1080} height={1920} durationInFrames={930}
+      defaultProps={{video: 'rp20_cut.mp4', bg: '#F4F2EF', vcrop: [250, 20, 1.5, 720], vy: 110, area: [50, 860, 980, 840],
+        shots: [{s: 1.9, img: 'rp20pdf/p1.jpg', box: [0, 0, 1241, 900]}, {s: 4.2, img: 'rp20pdf/p2.jpg', box: [0, 110, 1241, 1000]}, {s: 9.8, img: 'rp20pdf/p4.jpg', box: [0, 110, 1241, 1210]}],
+        end: 14.0}} />
     <Composition id="Rp19Reel" component={Gr} fps={30} width={1080} height={1920} durationInFrames={Math.round(rp19.total * 30)}
       defaultProps={{top: '감풀이 완전 해결하는\n{선지 분석법}', head: '', heads: rp19.heads, audio: 'rp19_voice.m4a', els: rp19.els as GrEl[], lines: rp19.lines, capTop: 1330, stageY: 0, dimOld: true}} />
     <Composition id="Rp18Reel" component={Gr} fps={30} width={1080} height={1920} durationInFrames={Math.round(rp18.total * 30)}
