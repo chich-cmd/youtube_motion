@@ -5,9 +5,9 @@ import '../fonts';
 
 /** Handwriting reel: iPad writing video on top (paper bg), PDF page crops below at matching moments, final page flip + badge. */
 type Shot = {s: number; img: string; box: number[]};
-export type WrProps = {video: string; bg: string; vcrop: number[]; vy: number; shots: Shot[]; flip?: {s: number; pages: string[]; gap: number; badge?: {s: number; text: string}}; area: number[]; end?: number};
+export type WrProps = {video: string; bg: string; vcrop: number[]; vy: number; shots: Shot[]; flip?: {s: number; pages: string[]; gap: number; badge?: {s: number; text: string}}; area: number[]; end?: number; centers?: number[][]};
 const PW = 1241, PH = 1754, cl = (x: number) => Math.max(0, Math.min(1, x));
-export const Wr: React.FC<WrProps> = ({video, bg, vcrop, vy, shots, flip, area, end = 999}) => {
+export const Wr: React.FC<WrProps> = ({video, bg, vcrop, vy, shots, flip, area, end = 999, centers = []}) => {
   const f = useCurrentFrame(), {fps} = useVideoConfig(), t = f / fps;
   const [ax, ay, aw, ah] = area;
   const sp = (s: number) => spring({frame: f - Math.round(s * fps), fps, config: {damping: 16, stiffness: 140}});
@@ -15,9 +15,13 @@ export const Wr: React.FC<WrProps> = ({video, bg, vcrop, vy, shots, flip, area, 
   const cur = [...shots].reverse().find((x) => t >= x.s);
   const inFlip = flip && t >= flip.s;
   return <AbsoluteFill style={{background: bg, overflow: 'hidden'}}>
-    <div style={{position: 'absolute', left: 0, top: vy, width: 1080, height: ch, overflow: 'hidden', WebkitMaskImage: 'linear-gradient(transparent, #000 8%, #000 92%, transparent)'}}>
-      <OffthreadVideo src={staticFile(video)} style={{position: 'absolute', left: -sx * K, top: -sy * K, width: 1080 * K, height: 810 * K}} />
-    </div>
+    {(() => {
+      const c = [...centers].reverse().find((x) => t >= x[0]) ?? [0, 540, 633];
+      const m = cl((t - end) / 0.5), e2 = m * m * (3 - 2 * m), KK = K + (vcrop[4] ?? K) * 0 + ((vcrop[4] ?? K) - K) * e2, Y = (vy + ch / 2) * (1 - e2) + 940 * e2;
+      return <div style={{position: 'absolute', left: 540 - c[1] * KK, top: Y - c[2] * KK, width: 1080 * KK, height: 1266 * KK,
+        WebkitMaskImage: 'linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent), linear-gradient(transparent, #000 6%, #000 94%, transparent)', WebkitMaskComposite: 'source-in'}}>
+        <OffthreadVideo src={staticFile(video)} style={{width: '100%', height: '100%', display: 'block'}} />
+      </div>; })()}
     {shots.map((x, i) => {
       const nx = i < shots.length - 1 ? shots[i + 1].s : (flip ? flip.s : end);
       if (t < x.s || t > nx + 0.5) return null;
