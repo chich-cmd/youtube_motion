@@ -34,22 +34,19 @@ E = []
 def add(**k): E.append(k)
 Y = 360
 C = lambda s, t, ko=False: dict(s=s, text=t, ko=ko)
-add(s=0.0, e=3.15, clean=True, k='m_big', y=470, size=96, lines=[{'s': 0.0, 'text': '영어 지문'}, {'s': 0.3, 'text': '다 해석 못해도'}, {'s': 1.5, 'text': '이 신호가 정답', 'hl': {'s': 2.1, 'd': 0.6}}])
+d = lambda t: dict(k='d', t=t); p = lambda t: dict(k='p', t=t); bx = lambda t, s, c='b': dict(k='b', t=t, s=s, c=c); h = lambda t, s: dict(k='h', t=t, s=s)
+R_ = lambda s, pre, key, fs=None: dict(s=s, pre=pre, key=key, **({'fs': fs} if fs else {}))
+PY = Y - 10
+add(s=0.0, e=3.15, clean=True, k='m_big', y=470, size=96, lines=[{'s': 0.0, 'text': '영어 지문'}, {'s': 0.3, 'text': '다 안 읽어도'}, {'s': 1.5, 'text': '여기가 보이면 정답', 'hl': {'s': 2.1, 'd': 0.6}}])
 add(s=3.15, e=7.6, clean=True, k='m_big', y=470, size=96, lines=[{'s': 3.2, 'text': '저장만 말고'}, {'s': 4.7, 'text': '지금 한 번'}, {'s': 6.1, 'text': '등급이 오릅니다', 'hl': {'s': 6.6, 'd': 0.6}}])
-add(s=7.6, e=18.3, clean=True, k='m_sig', y=Y + 10, n=1, title='역접 · 통념', groups=[
-    dict(chips=[C(9.6, 'However'), C(10.6, 'But'), C(11.4, 'Yet')], rule=dict(s=13.0, pre='→ 뒤가 ', key='진짜')),
-    dict(chips=[C(14.0, 'Many people believe')], rule=dict(s=16.7, pre='→ 뒤에서 ', key='뒤집힘'))])
-add(s=18.3, e=25.3, clean=True, k='m_sig', y=Y + 10, n=2, title='결과 · 요약', groups=[
-    dict(chips=[C(20.1, 'Therefore'), C(21.0, 'In other words'), C(22.0, 'In short')], rule=dict(s=23.8, pre='앞 내용 묶음 = ', key='핵심'))])
-add(s=25.3, e=33.9, clean=True, k='m_sig', y=Y + 10, n=3, title='강조 · 예시', groups=[
-    dict(chips=[C(27.5, 'In fact')], rule=dict(s=28.4, pre='→ 뒤는 ', key='꼭 읽기')),
-    dict(chips=[C(29.5, 'For example'), C(30.6, '지명 · 숫자', True)], rule=dict(s=32.5, pre='→ ', key='그 앞 문장'))])
-add(s=33.9, e=41.4, clean=True, k='m_sig', y=Y + 10, n=4, title='명령문 · 의무', groups=[
-    dict(chips=[C(36.2, '동사원형 ~', True), C(38.1, 'must'), C(38.6, 'should'), C(39.1, 'have to')], rule=dict(s=40.2, pre='= ', key='필자의 주장'))])
-add(s=41.4, e=54.0, clean=True, k='m_sig', y=Y + 10, n=5, title='중요 형용사 · 어감', groups=[
-    dict(chips=[C(44.0, 'It is important'), C(45.2, 'essential'), C(46.1, 'clear')], rule=dict(s=47.2, pre='중요 · 명백 → ', key='체크')),
-    dict(chips=[C(49.3, 'better'), C(50.3, 'frustrate')], rule=dict(s=51.5, pre='강한 어감 → ', key='체크'))])
-add(s=54.0, e=66.5, clean=True, k='m_list', y=Y + 60, fs=58, title='+ 추가 팁 {3}', items=[{'s': 55.9, 'ck': 58.9, 'text': '대명사로 시작 = {정리}'}, {'s': 59.5, 'ck': 62.8, 'text': '질문 뒤 = {필자의 답}'}, {'s': 63.6, 'ck': 66.1, 'text': '이중 부정 · 도치 = {강조}'}])
+add(s=7.6, e=13.9, clean=True, k='m_psg', y=PY, n=1, title='역접 · 통념', segs=[d('Many people believe that talent decides success. '), bx('However,', 9.6), p(' '), h('steady practice matters far more.', 13.0)], rules=[R_(13.3, '→ 뒤가 ', '진짜')])
+add(s=13.9, e=18.3, clean=True, k='m_psg', y=PY, n=1, title='역접 · 통념', segs=[bx('Many people believe', 14.0, 'r'), d(' that talent decides success. '), p('However, '), h('steady practice matters far more.', 16.7)], rules=[R_(17.2, '통념은 → ', '뒤집힘')])
+add(s=18.3, e=25.3, clean=True, k='m_psg', y=PY, n=2, title='결과 · 요약', segs=[d('Sleep repairs the body. It also stores new memories. '), bx('In short,', 22.0), p(' '), h('sleep is part of learning.', 23.8)], rules=[R_(24.4, '앞 내용 묶음 = ', '핵심')])
+add(s=25.3, e=29.4, clean=True, k='m_psg', y=PY, n=3, title='강조 · 예시', segs=[d('Some think breakfast is optional. '), bx('In fact,', 27.5), p(' '), h('it shapes your focus all morning.', 28.4)], rules=[R_(28.7, '→ 뒤는 ', '꼭 읽기')])
+add(s=29.4, e=33.9, clean=True, k='m_psg', y=PY, n=3, title='강조 · 예시', segs=[h('Small habits change lives.', 32.5), p(' '), bx('For example,', 29.5), d(' a student in '), bx('Busan', 30.6), d(' read '), bx('10', 31.1), d(' pages a day.')], rules=[R_(33.0, '예시 앞 = ', '중요 문장')])
+add(s=33.9, e=41.4, clean=True, k='m_psg', y=PY, n=4, title='명령문 · 의무', segs=[d('Many students cram before exams. '), bx('Review', 36.2), h(' a little every day.', 40.2), p(' '), bx('You should', 38.6), h(' start tonight.', 40.4)], rules=[R_(40.9, '= ', '필자의 주장')])
+add(s=41.4, e=54.0, clean=True, k='m_psg', y=PY, n=5, title='중요 형용사 · 어감', segs=[bx('It is essential', 44.8), p(' '), h('to rest your eyes.', 47.2), d(' Long screen time can '), bx('frustrate', 50.3, 'r'), d(' even patient learners.')], rules=[R_(48.2, '중요 · 명백 → ', '체크'), R_(51.5, '강한 어감 → ', '체크')])
+add(s=54.0, e=66.5, clean=True, k='m_psg', y=PY, title='+ 추가 팁 {3}', segs=[h('Talent helps, but effort wins.', 58.0), p(' '), bx('This', 55.9), d(' is why we practice. '), bx('Is talent enough?', 59.5), p(' '), h('No, effort matters more.', 61.8), p(' '), bx('Never have I', 63.6), d(' seen a lazy winner.')], rules=[R_(58.4, '대명사 시작 = ', '앞 내용 정리', 58), R_(62.2, '질문 뒤 = ', '필자의 답', 58), R_(65.7, '이중 부정 · 도치 = ', '강조', 58)])
 add(s=66.5, e=71.0, clean=True, k='m_big', y=470, size=96, lines=[{'s': 66.6, 'text': '헷갈릴수록'}, {'s': 68.2, 'text': '신호 근처에'}, {'s': 69.9, 'text': '집중', 'hl': {'s': 70.4, 'd': 0.5}}])
 add(s=71.0, k='follow', y=520, tap=74.34, avatar='nouve_avatar.png', name='nou.ve', sub='수능영어·고등영어·노베이스 전문')
 json.dump({'total': TOT, 'els': E, 'lines': out, 'heads': [{'s': 0, 'head': ''}]}, open('../motion/src/tip/rp21.json', 'w'), ensure_ascii=False)
@@ -69,6 +66,7 @@ for e in E:
     P = []
     if e['k'] == 'm_list': P += [it['ck'] for it in e['items']]
     if e['k'] == 'm_sig': P += [g['rule']['s'] for g in e['groups']]
+    if e['k'] == 'm_psg': P += [g['s'] for g in e['segs'] if g['k'] == 'b'] + [r['s'] for r in e.get('rules', [])]
     if e['k'] == 'm_big': P += [ln['s'] for ln in e['lines'][1:] if ln['s'] > e['s'] + 0.05 and 'hl' not in ln]
     if e['k'] == 'm_steps': P += [it['s'] for it in e['items'][1:]]
     if e['k'] == 'm_sheet': P += [m['s'] for m in e.get('marks', []) if m['s'] > 0]

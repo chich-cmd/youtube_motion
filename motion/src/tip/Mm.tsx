@@ -434,6 +434,28 @@ export const Mm: React.FC<P> = ({e, t, pop, BLUE, RED}) => {
     </div>);
   }
 
+  if (e.k === 'm_psg') {
+    // calm passage card: progress dots + numbered head, serif passage (dim / plain / signal box / highlighter wipe), rule lines below
+    const wipe = (s0: number) => `${cl((t - s0) / 0.6) * 100}% 100%`;
+    return wrap(<div style={{display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+      {e.n ? <div style={{display: 'flex', gap: 16, marginBottom: 30}}>{Array.from({length: 5}, (_, i) => <div key={i} style={{width: i + 1 === e.n ? 54 : 18, height: 18, borderRadius: 9, background: i + 1 <= e.n ? BLUE : LINE}} />)}</div> : null}
+      <div style={{display: 'flex', alignItems: 'center', gap: 26, fontFamily: G, fontWeight: 800, fontSize: 76, color: INK, letterSpacing: 3, marginBottom: 34}}>{e.n ? <span style={{color: BLUE}}>{e.n}</span> : null}<div>{rows(e.title, RED)}</div></div>
+      <div style={{...card, boxShadow: 'none', width: 960, boxSizing: 'border-box', padding: '44px 46px', fontFamily: 'Georgia, "Times New Roman", serif', fontSize: 52, lineHeight: 1.75, color: '#333'}}>
+        {e.segs.map((g: any, i: number) => {
+          if (g.k === 'd') return <span key={i} style={{color: '#C3C8D2'}}>{g.t}</span>;
+          if (g.k === 'b') { const kb = t >= g.s ? pop(g.s) : 0, col = g.c === 'r' ? RED : BLUE;
+            return <span key={i} style={{whiteSpace: 'nowrap', borderRadius: 10, padding: '0 6px', fontWeight: 700, color: kb > 0.5 ? col : '#333', boxShadow: `inset 0 0 0 ${5 * Math.min(1, kb * 1.3)}px ${col}`, transition: 'none'}}>{g.t}</span>; }
+          if (g.k === 'h') return <span key={i} style={{padding: '0 4px', backgroundImage: 'linear-gradient(transparent 12%, #FFE58A 12%, #FFE58A 92%, transparent 92%)', backgroundRepeat: 'no-repeat', backgroundSize: wipe(g.s), color: t >= g.s ? '#111' : '#333'}}>{g.t}</span>;
+          return <span key={i}>{g.t}</span>; })}
+      </div>
+      <div style={{marginTop: 50, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16}}>
+        {(e.rules ?? []).map((r: any, i: number) => { const kr = t >= r.s ? pop(r.s) : 0;
+          return <div key={i} style={{fontFamily: G, fontWeight: 800, fontSize: r.fs ?? 72, color: INK, letterSpacing: 2, opacity: Math.min(1, kr * 1.4), transform: `translateY(${(1 - kr) * 20}px)`, whiteSpace: 'nowrap'}}>
+            {r.pre}<span style={{padding: '0 12px', backgroundImage: 'linear-gradient(transparent 55%, #FFE58A 55%, #FFE58A 92%, transparent 92%)', backgroundRepeat: 'no-repeat', backgroundSize: wipe(r.s + 0.2)}}>{r.key}</span></div>; })}
+      </div>
+    </div>);
+  }
+
   if (e.k === 'm_sig') {
     // calm signal card: progress dots, number disc, title, groups of serif chips each followed by a highlighted rule line
     const hlb = (s: number) => `${cl((t - s) / 0.5) * 100}% 100%`;
