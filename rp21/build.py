@@ -37,7 +37,7 @@ C = lambda s, t, ko=False: dict(s=s, text=t, ko=ko)
 d = lambda t: dict(k='d', t=t); p = lambda t: dict(k='p', t=t); bx = lambda t, s, c='b': dict(k='b', t=t, s=s, c=c); h = lambda t, s: dict(k='h', t=t, s=s)
 R_ = lambda s, pre, key, fs=None: dict(s=s, pre=pre, key=key, **({'fs': fs} if fs else {}))
 PY = Y - 10
-add(s=0.0, e=3.15, clean=True, k='m_big', y=470, size=100, lines=[{'s': 0.0, 'text': '해석 다 못해도'}, {'s': 0.0, 'text': '이 표현들 보면'}, {'s': 0.0, 'text': '답 나옵니다', 'hl': {'s': 2.1, 'd': 0.6}}])
+add(s=0.0, e=3.15, clean=True, k='m_big', y=470, size=100, lines=[{'s': 0.0, 'text': '해석 다 못해도'}, {'s': 0.0, 'text': '이 표현들 알면'}, {'s': 0.0, 'text': '정답 맞춥니다', 'hl': {'s': 2.1, 'd': 0.6}}])
 add(s=3.15, e=7.6, clean=True, k='m_big', y=470, size=96, lines=[{'s': 3.2, 'text': '저장만 말고'}, {'s': 3.2, 'text': '지금 한 번'}, {'s': 3.2, 'text': '등급이 오릅니다', 'hl': {'s': 6.6, 'd': 0.6}}])
 add(s=7.6, e=13.9, clean=True, k='m_psg', y=PY, n=1, title='역접 · 통념', segs=[d('Many people believe that talent decides success. '), bx('However,', 9.6), p(' '), h('steady practice matters far more.', 13.0)], chips=[C(9.6, 'However'), C(10.6, 'But'), C(11.4, 'Yet')], rules=[R_(13.3, '→ 뒤가 ', '진짜')])
 add(s=13.9, e=18.3, clean=True, k='m_psg', y=PY, n=1, title='역접 · 통념', segs=[bx('Many people believe', 14.0, 'r'), d(' that talent decides success. '), p('However, '), h('steady practice matters far more.', 16.7)], chips=[C(14.0, 'Many people believe')], rules=[R_(17.2, '통념은 → ', '뒤집힘')])
