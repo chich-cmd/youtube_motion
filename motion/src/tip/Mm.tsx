@@ -448,7 +448,14 @@ export const Mm: React.FC<P> = ({e, t, pop, BLUE, RED}) => {
           if (g.k === 'h') return <span key={i} style={{padding: '0 4px', backgroundImage: 'linear-gradient(transparent 12%, #FFE58A 12%, #FFE58A 92%, transparent 92%)', backgroundRepeat: 'no-repeat', backgroundSize: wipe(g.s), color: t >= g.s ? '#111' : '#333'}}>{g.t}</span>;
           return <span key={i}>{g.t}</span>; })}
       </div>
-      <div style={{marginTop: 50, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16}}>
+      {e.chips ? <div style={{marginTop: 40, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 16, maxWidth: 980}}>
+        {e.chips.map((c: any, i: number) => { const kc = t >= c.s ? pop(c.s) : 0;
+          return <div key={i} style={{display: 'flex', alignItems: 'center', gap: 12, background: '#fff', border: `3px solid ${BLUE}`, borderRadius: 16, padding: '6px 22px 6px 14px', whiteSpace: 'nowrap',
+            opacity: Math.min(1, kc * 1.5), transform: `scale(${0.6 + 0.4 * kc})`}}>
+            <div style={{width: 40, height: 40, borderRadius: 10, background: BLUE, color: '#fff', fontSize: 30, fontWeight: 900, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>✓</div>
+            <span style={{fontFamily: c.ko ? G : 'Georgia, "Times New Roman", serif', fontWeight: c.ko ? 800 : 700, fontSize: c.ko ? 44 : 48, color: BLUE}}>{c.text}</span></div>; })}
+      </div> : null}
+      <div style={{marginTop: e.chips ? 36 : 50, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16}}>
         {(e.rules ?? []).map((r: any, i: number) => { const kr = t >= r.s ? pop(r.s) : 0;
           return <div key={i} style={{fontFamily: G, fontWeight: 800, fontSize: r.fs ?? 72, color: INK, letterSpacing: 2, opacity: Math.min(1, kr * 1.4), transform: `translateY(${(1 - kr) * 20}px)`, whiteSpace: 'nowrap'}}>
             {r.pre}<span style={{padding: '0 12px', backgroundImage: 'linear-gradient(transparent 55%, #FFE58A 55%, #FFE58A 92%, transparent 92%)', backgroundRepeat: 'no-repeat', backgroundSize: wipe(r.s + 0.2)}}>{r.key}</span></div>; })}
