@@ -450,9 +450,8 @@ export const Mm: React.FC<P> = ({e, t, pop, BLUE, RED}) => {
       </div>
       {e.chips ? <div style={{marginTop: 40, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 16, maxWidth: 980}}>
         {e.chips.map((c: any, i: number) => { const kc = t >= c.s ? pop(c.s) : 0;
-          return <div key={i} style={{display: 'flex', alignItems: 'center', gap: 12, background: '#fff', border: `3px solid ${BLUE}`, borderRadius: 16, padding: '6px 22px 6px 14px', whiteSpace: 'nowrap',
+          return <div key={i} style={{display: 'flex', alignItems: 'center', gap: 12, background: '#fff', border: `3px solid ${BLUE}`, borderRadius: 16, padding: '6px 24px', whiteSpace: 'nowrap',
             opacity: Math.min(1, kc * 1.5), transform: `scale(${0.6 + 0.4 * kc})`}}>
-            <div style={{width: 40, height: 40, borderRadius: 10, background: BLUE, color: '#fff', fontSize: 30, fontWeight: 900, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>✓</div>
             <span style={{fontFamily: c.ko ? G : 'Georgia, "Times New Roman", serif', fontWeight: c.ko ? 800 : 700, fontSize: c.ko ? 44 : 48, color: BLUE}}>{c.text}</span></div>; })}
       </div> : null}
       <div style={{marginTop: e.chips ? 36 : 50, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16}}>
