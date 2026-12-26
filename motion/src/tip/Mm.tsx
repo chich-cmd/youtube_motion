@@ -434,6 +434,25 @@ export const Mm: React.FC<P> = ({e, t, pop, BLUE, RED}) => {
     </div>);
   }
 
+  if (e.k === 'm_sig') {
+    // calm signal card: progress dots, number disc, title, groups of serif chips each followed by a highlighted rule line
+    const hlb = (s: number) => `${cl((t - s) / 0.5) * 100}% 100%`;
+    return wrap(<div style={{display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+      <div style={{display: 'flex', gap: 18, marginBottom: 40}}>{Array.from({length: e.total ?? 5}, (_, i) => <div key={i} style={{width: i + 1 === e.n ? 54 : 18, height: 18, borderRadius: 9, background: i + 1 <= e.n ? BLUE : LINE}} />)}</div>
+      <div style={{width: 132, height: 132, borderRadius: '50%', border: `5px solid ${BLUE}`, color: BLUE, fontFamily: G, fontWeight: 800, fontSize: 76, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>{e.n}</div>
+      <div style={{fontFamily: G, fontWeight: 800, fontSize: 88, color: INK, marginTop: 30, letterSpacing: 3}}>{e.title}</div>
+      {e.groups.map((g: any, gi: number) => <div key={gi} style={{display: 'flex', flexDirection: 'column', alignItems: 'center', marginTop: gi ? 34 : 56, opacity: t >= g.chips[0].s ? 1 : 0}}>
+        <div style={{display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 18, maxWidth: 960}}>
+          {g.chips.map((c: any, ci: number) => { const kc = t >= c.s ? pop(c.s) : 0;
+            return <div key={ci} style={{fontFamily: c.ko ? G : 'Georgia, "Times New Roman", serif', fontWeight: c.ko ? 800 : 700, fontSize: c.ko ? 50 : 56, color: BLUE, border: `3px solid ${BLUE}`, borderRadius: 16, padding: '6px 26px', background: '#fff',
+              opacity: Math.min(1, kc * 1.4), transform: `translateY(${(1 - kc) * 24}px)`, whiteSpace: 'nowrap'}}>{c.text}</div>; })}
+        </div>
+        {g.rule ? <div style={{marginTop: 26, fontFamily: G, fontWeight: 800, fontSize: 70, color: INK, letterSpacing: 2, opacity: t >= g.rule.s ? Math.min(1, pop(g.rule.s) * 1.4) : 0, whiteSpace: 'nowrap'}}>
+          {g.rule.pre ?? ''}<span style={{padding: '0 12px', backgroundImage: 'linear-gradient(transparent 55%, #FFE58A 55%, #FFE58A 92%, transparent 92%)', backgroundRepeat: 'no-repeat', backgroundSize: hlb(g.rule.s + 0.2)}}>{g.rule.key}</span></div> : null}
+      </div>)}
+    </div>);
+  }
+
   if (e.k === 'm_list') {
     // checklist: title, rows slide in, check pops at ck
     return wrap(<div style={{display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
@@ -443,7 +462,7 @@ export const Mm: React.FC<P> = ({e, t, pop, BLUE, RED}) => {
           transform: `translateX(${(1 - ki) * 80}px) scale(${cur ? 1.04 : 0.97})`, border: `4px solid ${cur ? BLUE : LINE}`}}>
           <div style={{flex: 'none', width: 100, height: 100, borderRadius: 22, border: `7px solid ${BLUE}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 84, fontWeight: 900, color: BLUE}}>
             <span style={{transform: `scale(${kc ? 1.6 - 0.6 * kc : 0})`}}>✓</span></div>
-          <div style={{fontWeight: 900, fontSize: e.clean ? 60 : 66, letterSpacing: e.clean ? 1 : -1.5, color: INK, whiteSpace: 'nowrap'}}>{rows(it.text, RED)}</div></div>; })}
+          <div style={{fontWeight: 900, fontSize: e.fs ?? (e.clean ? 60 : 66), letterSpacing: e.clean ? 1 : -1.5, color: INK, whiteSpace: 'nowrap'}}>{rows(it.text, RED)}</div></div>; })}
     </div>);
   }
 
