@@ -450,9 +450,9 @@ export const Mm: React.FC<P> = ({e, t, pop, BLUE, RED}) => {
       </div>
       {e.chips ? <div style={{marginTop: 40, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 16, maxWidth: 980}}>
         {e.chips.map((c: any, i: number) => { const kc = t >= c.s ? pop(c.s) : 0;
-          return <div key={i} style={{display: 'flex', alignItems: 'center', gap: 12, background: '#fff', border: `3px solid ${BLUE}`, borderRadius: 16, padding: '6px 24px', whiteSpace: 'nowrap',
+          return <React.Fragment key={i}>{c.br ? <div style={{flexBasis: '100%', height: 0}} /> : null}<div style={{display: 'flex', alignItems: 'center', gap: 12, background: '#fff', border: `3px solid ${BLUE}`, borderRadius: 16, padding: '6px 24px', whiteSpace: 'nowrap',
             opacity: Math.min(1, kc * 1.5), transform: `scale(${0.6 + 0.4 * kc})`}}>
-            <span style={{fontFamily: c.ko ? G : 'Georgia, "Times New Roman", serif', fontWeight: c.ko ? 800 : 700, fontSize: c.ko ? 44 : 48, color: BLUE}}>{c.text}</span></div>; })}
+            <span style={{fontFamily: c.ko ? G : 'Georgia, "Times New Roman", serif', fontWeight: c.ko ? 800 : 700, fontSize: c.ko ? 44 : 48, color: BLUE}}>{c.text}</span></div></React.Fragment>; })}
       </div> : null}
       <div style={{marginTop: e.chips ? 36 : 50, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16}}>
         {(e.rules ?? []).map((r: any, i: number) => { const kr = t >= r.s ? pop(r.s) : 0;
