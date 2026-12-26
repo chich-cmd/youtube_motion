@@ -255,7 +255,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Rp16CoverDark" component={Cover} fps={30} width={1080} height={1920} durationInFrames={1}
       defaultProps={{dark: true, lines: ['예비 고2', '{1등급} 받는', '영어 공부법'], uniform: true, fitW: 1000, maxSize: 220, bg: 'cover_rp16_bg.jpg'}} />
     <Composition id="Rp21Reel" component={Gr} fps={30} width={1080} height={1920} durationInFrames={Math.round(rp21.total * 30)}
-      defaultProps={{theme: {main: '#2F55D4', mainBg: '#E6ECFB', sub: '#C0574A', subBg: '#F8E7E4', paper: '#FFFFFF'}, top: '해석 다 못해도 보이는\n{정답 신호}', head: '', heads: rp21.heads, audio: 'rp21_voice.m4a', els: rp21.els as GrEl[], lines: rp21.lines, capTop: 1330, stageY: 0, dimOld: true}} />
+      defaultProps={{theme: {main: '#2F55D4', mainBg: '#E6ECFB', sub: '#C0574A', subBg: '#F8E7E4', paper: '#FFFFFF'}, top: '영어 지문 다 안 읽어도\n{여기가 보이면 정답입니다}', head: '', heads: rp21.heads, audio: 'rp21_voice.m4a', els: rp21.els as GrEl[], lines: rp21.lines, capTop: 1330, stageY: 0, dimOld: true}} />
     <Composition id="Rp20Reel" component={Wr} fps={30} width={1080} height={1920} durationInFrames={930}
       defaultProps={{video: 'rp20_cut.mp4', bg: '#F4F2EF', vcrop: [0, 0, 1.5, 720, 1.8], vy: 110, centers: [[0, 556, 514], [3.92, 538, 404], [8.88, 586, 419], [14.33, 556, 480], [18.83, 612, 432], [21.57, 548, 441], [24.79, 610, 542]], area: [50, 860, 980, 840],
         shots: [{s: 1.9, img: 'rp20pdf/p1.jpg', box: [0, 0, 1241, 900]}, {s: 4.2, img: 'rp20pdf/p2.jpg', box: [0, 110, 1241, 1000]}, {s: 9.8, img: 'rp20pdf/p4.jpg', box: [0, 110, 1241, 1210]}],
