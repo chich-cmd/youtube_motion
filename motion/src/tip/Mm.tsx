@@ -459,6 +459,13 @@ export const Mm: React.FC<P> = ({e, t, pop, BLUE, RED}) => {
           return <div key={i} style={{fontFamily: G, fontWeight: 800, fontSize: r.fs ?? 72, color: INK, letterSpacing: 2, opacity: Math.min(1, kr * 1.4), transform: `translateY(${(1 - kr) * 20}px)`, whiteSpace: 'nowrap'}}>
             {r.pre}<span style={{padding: '0 12px', backgroundImage: 'linear-gradient(transparent 55%, #FFE58A 55%, #FFE58A 92%, transparent 92%)', backgroundRepeat: 'no-repeat', backgroundSize: wipe(r.s + 0.2)}}>{r.key}</span></div>; })}
       </div>
+      {e.warn && t >= e.warn.s ? (() => { const kw = pop(e.warn.s);
+        return <div style={{marginTop: 24, width: 960, boxSizing: 'border-box', background: '#FFF6DB', border: '4px solid #E3A400', borderRadius: 22, padding: '16px 26px', opacity: Math.min(1, kw * 1.4), transform: `translateY(${(1 - kw) * 24}px)`}}>
+          <div style={{display: 'flex', alignItems: 'center', gap: 14, whiteSpace: 'nowrap'}}>
+            <span style={{background: '#E3A400', color: '#fff', borderRadius: 12, padding: '2px 14px', fontFamily: G, fontWeight: 800, fontSize: 36}}>⚠ 주의</span>
+            <span style={{fontFamily: 'Georgia, "Times New Roman", serif', fontWeight: 700, fontSize: 42, color: '#333'}}>{e.warn.en}</span></div>
+          <div style={{marginTop: 6, fontFamily: G, fontWeight: 800, fontSize: 42, color: '#7A5600', letterSpacing: 1}}>{e.warn.ko}</div>
+        </div>; })() : null}
     </div>);
   }
 
