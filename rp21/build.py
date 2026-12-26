@@ -51,7 +51,7 @@ add(s=41.4, e=54.0, clean=True, k='m_sig', y=Y + 10, n=5, title='중요 형용�
     dict(chips=[C(49.3, 'better'), C(50.3, 'frustrate')], rule=dict(s=51.5, pre='강한 어감 → ', key='체크'))])
 add(s=54.0, e=66.5, clean=True, k='m_list', y=Y + 60, fs=58, title='+ 추가 팁 {3}', items=[{'s': 55.9, 'ck': 58.9, 'text': '대명사로 시작 = {정리}'}, {'s': 59.5, 'ck': 62.8, 'text': '질문 뒤 = {필자의 답}'}, {'s': 63.6, 'ck': 66.1, 'text': '이중 부정 · 도치 = {강조}'}])
 add(s=66.5, e=71.0, clean=True, k='m_big', y=470, size=96, lines=[{'s': 66.6, 'text': '헷갈릴수록'}, {'s': 68.2, 'text': '신호 근처에'}, {'s': 69.9, 'text': '집중', 'hl': {'s': 70.4, 'd': 0.5}}])
-add(s=71.0, k='follow', y=520, tap=72.4, avatar='nouve_avatar.png', name='nou.ve', sub='수능영어·고등영어·노베이스 전문')
+add(s=71.0, k='follow', y=520, tap=74.34, avatar='nouve_avatar.png', name='nou.ve', sub='수능영어·고등영어·노베이스 전문')
 json.dump({'total': TOT, 'els': E, 'lines': out, 'heads': [{'s': 0, 'head': ''}]}, open('../motion/src/tip/rp21.json', 'w'), ensure_ascii=False)
 
 ev = []
