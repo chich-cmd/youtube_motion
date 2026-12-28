@@ -18,7 +18,7 @@ export type GrEl =
   | {s: number; e?: number; k: 'img'; x: number; y: number; w: number; src: string; cap?: string; rad?: number}
   | {s: number; e?: number; k: 'arrow'; x: number; y: number; w: number}
   | {s: number; e?: number; k: 'follow'; y: number; tap: number; avatar: string; name: string; sub: string}
-  | {s: number; e?: number; k: 'igshot'; y: number; img: string; w?: number; avatar?: string}
+  | {s: number; e?: number; k: 'igshot'; y: number; img?: string; w?: number; avatar?: string; txt?: any}
   | {s: number; e?: number; k: 'igprof'; y: number; avatar: string; name: string; stats: {v: string; l: string}[]; title: string; bio: string}
   | {s: number; e?: number; k: 'point'; x: number; y: number; label?: string; v?: 'arrow' | 'curve' | 'ring' | 'tap' | 'line'}
   | {s: number; e?: number; k: 'igcard'; y: number; avatar: string; name: string; bio: string; stats: [string, string][]}
@@ -216,7 +216,15 @@ export const Gr: React.FC<GrProps> = ({theme = DEF, top, step: step0, head: head
               <div style={{display: 'flex', alignItems: 'center', gap: 30}}>
                 {E.avatar ? <div style={{width: 210, height: 210, borderRadius: '50%', padding: 7, background: 'conic-gradient(from 200deg, #FEDA75, #FA7E1E, #D62976, #962FBF, #4F5BD5, #FEDA75)', flexShrink: 0}}>
                   <Img src={staticFile(E.avatar)} style={{width: '100%', height: '100%', borderRadius: '50%', border: '6px solid #fff', boxSizing: 'border-box'}} /></div> : null}
-                <Img src={staticFile(E.img)} style={{width: E.w ?? 860, display: 'block'}} /></div></div>
+                {E.txt ? <div style={{fontFamily: 'Pretendard, sans-serif', color: '#111', whiteSpace: 'nowrap'}}>
+                  <div style={{display: 'flex', alignItems: 'center', gap: 12, fontWeight: 800, fontSize: 56, lineHeight: 1.1}}>{E.txt.name}
+                    <svg viewBox="0 0 40 40" width={44} height={44}><path d="M20 2 l5 4 6-1 2 6 5 3-2 6 2 6-5 3-2 6-6-1-5 4-5-4-6 1-2-6-5-3 2-6-2-6 5-3 2-6 6 1z" fill="#0095F6" /><path d="M13 20 l5 5 9-10" stroke="#fff" strokeWidth={4} fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                    <span style={{fontWeight: 700, fontSize: 34, color: '#333', marginLeft: 6, letterSpacing: 2}}>···</span></div>
+                  <div style={{fontWeight: 500, fontSize: 31, marginTop: 14}}>{E.txt.title}</div>
+                  <div style={{display: 'flex', gap: 34, fontSize: 31, marginTop: 18}}>{E.txt.stats.map((st: any, j: number) => <span key={j} style={{fontWeight: 500}}>{st[0]} <b style={{fontWeight: 700}}>{st[1]}</b></span>)}</div>
+                  <div style={{fontWeight: 500, fontSize: 27, color: '#737373', marginTop: 24}}>{E.txt.cat}</div>
+                  <div style={{display: 'flex', alignItems: 'center', gap: 10, fontWeight: 500, fontSize: 30, marginTop: 8}}><span style={{width: 26, height: 26, borderRadius: '50%', background: 'radial-gradient(circle at 35% 30%, #7FB2FF, #2A5BD7 70%)', display: 'inline-block'}} />{E.txt.bio}</div>
+                </div> : <Img src={staticFile(E.img)} style={{width: E.w ?? 860, display: 'block'}} />}</div></div>
           </div>;
         }
         if (e.k === 'igprof') {
