@@ -36,7 +36,7 @@ Y = 360
 RED = '#E0473E'
 sg = lambda t: dict(k='p', t=t); bx = lambda t, s: dict(k='b', t=t, s=s)
 add(s=0.0, e=4.3, clean=True, k='m_big', y=460, size=90, lines=[{'s': 0.0, 'text': '고등 노베이스'}, {'s': 0.0, 'text': '단어장 {아무리 외워도}', 'c': RED}, {'s': 0.0, 'text': '해석 못 합니다', 'hl': {'s': 3.0, 'd': 0.6}}])
-add(s=4.3, e=7.5, k='igprof', y=470, avatar='nouve_avatar.png', name='nou.ve', stats=[dict(v='10만', l='팔로워')], title='누보쌤 · 13년 차 영어 강사', bio='수능영어·고등영어·노베이스 전문')
+add(s=4.3, e=7.5, k='igshot', y=560, img='rp22_ig.png', w=860)
 add(s=7.5, e=14.6, clean=True, k='m_big', y=470, size=90, lines=[{'s': 9.1, 'text': '단어장은 외웠는데'}, {'s': 11.5, 'text': '아는 단어인데도'}, {'s': 13.1, 'text': '해석 안 되죠?', 'hl': {'s': 13.4, 'd': 0.5}}])
 add(s=14.6, e=19.1, clean=True, k='m_tr', y=Y + 40, word=dict(s=14.75, t='present'), memo=[dict(s=17.38, t='선물'), dict(s=17.68, t='현재')])
 add(s=19.1, e=28.35, clean=True, k='m_tr', y=Y + 40, ss=21.1, segs=[sg('This '), bx('presents', 21.34), sg(' a serious challenge.')], wrong=dict(s=23.06, t='이것은 선물.. 현재..(?)|심각한 도전을?', x=27.18), right=dict(s=27.5, pre='심각한 문제를 ', key='제기한다'))

@@ -18,6 +18,7 @@ export type GrEl =
   | {s: number; e?: number; k: 'img'; x: number; y: number; w: number; src: string; cap?: string; rad?: number}
   | {s: number; e?: number; k: 'arrow'; x: number; y: number; w: number}
   | {s: number; e?: number; k: 'follow'; y: number; tap: number; avatar: string; name: string; sub: string}
+  | {s: number; e?: number; k: 'igshot'; y: number; img: string; w?: number}
   | {s: number; e?: number; k: 'igprof'; y: number; avatar: string; name: string; stats: {v: string; l: string}[]; title: string; bio: string}
   | {s: number; e?: number; k: 'point'; x: number; y: number; label?: string; v?: 'arrow' | 'curve' | 'ring' | 'tap' | 'line'}
   | {s: number; e?: number; k: 'igcard'; y: number; avatar: string; name: string; bio: string; stats: [string, string][]}
@@ -53,7 +54,7 @@ export const Gr: React.FC<GrProps> = ({theme = DEF, top, step: step0, head: head
   const popS = (s: number) => spring({frame: f - Math.round(s * fps), fps, config: {damping: 20, stiffness: 90}});
   const l = lines.find((x) => t >= x.s && t < x.e);
   // eye-flow: only the newest element stays at full strength; earlier ones step back
-  const ANCHOR = ['psg', 'sent', 'chips', 'opts', 'bars', 'hlcard', 'pat', 'follow', 'igprof', 'focus', 'igcard', 'hltext', 'arrow'];
+  const ANCHOR = ['psg', 'sent', 'chips', 'opts', 'bars', 'hlcard', 'pat', 'follow', 'igprof', 'igshot', 'focus', 'igcard', 'hltext', 'arrow'];
   const isA = (e: GrEl) => ANCHOR.includes(e.k) || e.k.startsWith('m_');
   const vis = els.filter((e) => t >= e.s && (e.e === undefined || t < e.e) && !isA(e));
   const latest = vis.length ? Math.max(...vis.map((e) => e.s)) : 0;
@@ -205,6 +206,14 @@ export const Gr: React.FC<GrProps> = ({theme = DEF, top, step: step0, head: head
                 </div>
               </div>
             </div>
+          </div>;
+        }
+        if (e.k === 'igshot') {
+          // plain screenshot of the real profile, soft rise-in, thin rounded frame
+          const E = e as any;
+          return <div key={i} style={{position: 'absolute', left: 0, right: 0, top: E.y, display: 'flex', justifyContent: 'center', opacity: o, transform: `translateY(${(1 - k) * 30}px)`}}>
+            <div style={{background: '#fff', borderRadius: 24, padding: '26px 30px', boxShadow: '0 10px 34px rgba(20,30,60,0.10)'}}>
+              <Img src={staticFile(E.img)} style={{width: E.w ?? 860, display: 'block'}} /></div>
           </div>;
         }
         if (e.k === 'igprof') {
