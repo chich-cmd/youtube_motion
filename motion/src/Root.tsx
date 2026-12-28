@@ -256,7 +256,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Rp16CoverDark" component={Cover} fps={30} width={1080} height={1920} durationInFrames={1}
       defaultProps={{dark: true, lines: ['예비 고2', '{1등급} 받는', '영어 공부법'], uniform: true, fitW: 1000, maxSize: 220, bg: 'cover_rp16_bg.jpg'}} />
     <Composition id="Rp22CoverDark" component={Cover} fps={30} width={1080} height={1920} durationInFrames={1}
-      defaultProps={{dark: true, lines: ['고등 노베이스,', '단어장 {아무리 외워도}', '해석 못합니다'], uniform: true, fitW: 1230, maxSize: 200, bg: 'cover_rp22_bg.jpg'}} />
+      defaultProps={{dark: true, lines: ['고등 노베이스,', '단어장 {외워봤자}', '해석 못합니다'], uniform: true, fitW: 1150, maxSize: 200, bg: 'cover_rp22_bg.jpg'}} />
     <Composition id="Rp22Reel" component={Gr} fps={30} width={1080} height={1920} durationInFrames={Math.round(rp22.total * 30)}
       defaultProps={{theme: {main: '#2F55D4', mainBg: '#E6ECFB', sub: '#C0574A', subBg: '#F8E7E4', paper: '#FFFFFF'}, top: '단어만 외우면\n{해석 안 되는 이유}', head: '', heads: rp22.heads, audio: 'rp22_voice.m4a', els: rp22.els as GrEl[], lines: rp22.lines, capTop: 1330, stageY: 0, dimOld: true}} />
     <Composition id="Rp21Reel" component={Gr} fps={30} width={1080} height={1920} durationInFrames={Math.round(rp21.total * 30)}
