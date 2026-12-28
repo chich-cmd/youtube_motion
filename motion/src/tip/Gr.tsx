@@ -221,13 +221,15 @@ export const Gr: React.FC<GrProps> = ({theme = DEF, top, step: step0, head: head
                 <div style={{fontWeight: 700, fontSize: 36, color: '#6B7280', marginTop: 6}}>{e.sub}</div>
               </div>
             </div>
-            <div style={{position: 'relative', marginTop: 40}}>
+            {(e as any).followers ? <div style={{marginTop: 36, paddingTop: 30, borderTop: '3px solid #EEF0F4', display: 'flex', justifyContent: 'center', alignItems: 'baseline', gap: 20, fontWeight: 800, color: '#111'}}>
+              <span style={{fontSize: 48, color: '#6B7280'}}>팔로워</span><span style={{fontSize: 84, fontWeight: 900}}>{(e as any).followers}</span></div> : null}
+            {(e as any).noBtn ? null : <div style={{position: 'relative', marginTop: 40}}>
               <div style={{background: done ? '#EFEFEF' : '#0095F6', color: done ? '#111' : '#fff', fontWeight: 900, fontSize: 76, textAlign: 'center', padding: '28px 0', borderRadius: 24,
                 border: done ? '4px solid #DBDBDB' : '4px solid #0095F6',
                 transform: `scale(${done ? 0.96 + 0.04 * kt : 1 + 0.045 * Math.sin((t - e.s) * 7)})`}}>{done ? '팔로잉 ✓' : '+ 팔로우'}</div>
               {rip > 0 && rip < 1 ? <div style={{position: 'absolute', left: '50%', top: '50%', width: 420 * rip, height: 420 * rip, marginLeft: -210 * rip, marginTop: -210 * rip,
                 borderRadius: '50%', background: 'rgba(0,149,246,0.25)', opacity: 1 - rip}} /> : null}
-            </div>
+            </div>}
           </div>
           </div>;
         }
