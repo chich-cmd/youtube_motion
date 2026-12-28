@@ -18,6 +18,7 @@ export type GrEl =
   | {s: number; e?: number; k: 'img'; x: number; y: number; w: number; src: string; cap?: string; rad?: number}
   | {s: number; e?: number; k: 'arrow'; x: number; y: number; w: number}
   | {s: number; e?: number; k: 'follow'; y: number; tap: number; avatar: string; name: string; sub: string}
+  | {s: number; e?: number; k: 'igprof'; y: number; avatar: string; name: string; stats: {v: string; l: string}[]; title: string; bio: string}
   | {s: number; e?: number; k: 'point'; x: number; y: number; label?: string; v?: 'arrow' | 'curve' | 'ring' | 'tap' | 'line'}
   | {s: number; e?: number; k: 'igcard'; y: number; avatar: string; name: string; bio: string; stats: [string, string][]}
   | {s: number; e?: number; k: 'hlcard'; y: number; chunks: {s: number; d: number; text: string; gloss: string}[]}
@@ -52,7 +53,7 @@ export const Gr: React.FC<GrProps> = ({theme = DEF, top, step: step0, head: head
   const popS = (s: number) => spring({frame: f - Math.round(s * fps), fps, config: {damping: 20, stiffness: 90}});
   const l = lines.find((x) => t >= x.s && t < x.e);
   // eye-flow: only the newest element stays at full strength; earlier ones step back
-  const ANCHOR = ['psg', 'sent', 'chips', 'opts', 'bars', 'hlcard', 'pat', 'follow', 'focus', 'igcard', 'hltext', 'arrow'];
+  const ANCHOR = ['psg', 'sent', 'chips', 'opts', 'bars', 'hlcard', 'pat', 'follow', 'igprof', 'focus', 'igcard', 'hltext', 'arrow'];
   const isA = (e: GrEl) => ANCHOR.includes(e.k) || e.k.startsWith('m_');
   const vis = els.filter((e) => t >= e.s && (e.e === undefined || t < e.e) && !isA(e));
   const latest = vis.length ? Math.max(...vis.map((e) => e.s)) : 0;
@@ -203,6 +204,27 @@ export const Gr: React.FC<GrProps> = ({theme = DEF, top, step: step0, head: head
                   {e.stats.map(([n, l], j) => <div key={j}><div style={{fontWeight: 800, fontSize: 42}}>{n}</div><div style={{fontWeight: 500, fontSize: 30}}>{l}</div></div>)}
                 </div>
               </div>
+            </div>
+          </div>;
+        }
+        if (e.k === 'igprof') {
+          // instagram profile header: avatar ring left, stat columns right, name + bio below (no buttons)
+          const E = e as any;
+          return <div key={i} style={{position: 'absolute', left: 60, right: 60, top: E.y, opacity: o, transform: `scale(${0.85 + 0.15 * k})`}}>
+            <div style={{background: '#fff', border: '3px solid #DDE2EC', borderRadius: 36, padding: '44px 46px 50px'}}>
+              <div style={{display: 'flex', alignItems: 'center', gap: 10, fontWeight: 800, fontSize: 60, color: '#111', marginBottom: 34}}>{E.name}
+                <svg viewBox="0 0 40 40" width={46} height={46}><path d="M20 2 l5 4 6-1 2 6 5 3-2 6 2 6-5 3-2 6-6-1-5 4-5-4-6 1-2-6-5-3 2-6-2-6 5-3 2-6 6 1z" fill="#3897F0" /><path d="M13 20 l5 5 9-10" stroke="#fff" strokeWidth={4} fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg></div>
+              <div style={{display: 'flex', alignItems: 'center', gap: 40}}>
+                <div style={{width: 230, height: 230, borderRadius: '50%', padding: 8, background: 'conic-gradient(from 200deg, #FEDA75, #FA7E1E, #D62976, #962FBF, #4F5BD5, #FEDA75)', flexShrink: 0}}>
+                  <Img src={staticFile(E.avatar)} style={{width: '100%', height: '100%', borderRadius: '50%', border: '7px solid #fff', boxSizing: 'border-box'}} /></div>
+                <div style={{flex: 1, display: 'flex', justifyContent: 'space-around'}}>
+                  {E.stats.map((st: any, j: number) => <div key={j} style={{textAlign: 'center'}}>
+                    <div style={{fontWeight: 900, fontSize: 76, color: '#111', lineHeight: 1.1}}>{st.v}</div>
+                    <div style={{fontWeight: 700, fontSize: 40, color: '#555', marginTop: 6}}>{st.l}</div></div>)}
+                </div>
+              </div>
+              <div style={{marginTop: 30, fontWeight: 800, fontSize: 46, color: '#111'}}>{E.title}</div>
+              <div style={{marginTop: 8, fontWeight: 700, fontSize: 40, color: '#444', lineHeight: 1.4}}>{E.bio}</div>
             </div>
           </div>;
         }
