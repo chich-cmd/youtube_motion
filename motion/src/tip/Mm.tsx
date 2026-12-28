@@ -30,7 +30,7 @@ export const Mm: React.FC<P> = ({e, t, pop, BLUE, RED}) => {
             backgroundRepeat: 'no-repeat', backgroundSize: `${cl((t - ln.hl.s) / (ln.hl.d ?? 0.4)) * 100}% 100%`}}>{ln.text}</span> : rows(ln.text, ln.c ?? BLUE)}</div>; })}
       {e.emoji ? (() => { const seq = e.emoji.seq ?? [{n: e.emoji.n, s: e.emoji.s}]; const cur = [...seq].reverse().find((q: any) => t >= q.s) ?? seq[0];
         const ke = e.instant && cur.s <= e.s ? 1 : t >= cur.s ? pop(cur.s) : 0;
-        return <div style={{display: 'flex', justifyContent: 'center', marginTop: 24}}><Emo n={cur.n} z={e.emoji.z ?? 170} k={ke}
+        return <div style={{display: 'flex', justifyContent: 'center', marginTop: 24}}><Emo n={cur.n} z={cur.z ?? e.emoji.z ?? 170} k={ke}
         style={{transform: `scale(${Math.min(1.15, ke * 1.15)}) rotate(${Math.sin(t * 4) * 8}deg)`}} /></div>; })() : null}
     </div>);
   }
