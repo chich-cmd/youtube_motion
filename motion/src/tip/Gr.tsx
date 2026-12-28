@@ -83,7 +83,7 @@ export const Gr: React.FC<GrProps> = ({theme = DEF, top, step: step0, head: head
       </div>
       )}
       {(() => null)()}<div style={{position: 'absolute', inset: 0, transformOrigin: `${(zooms.find((q) => t >= q.s - 0.4 && t < q.e + 0.4) ?? {x: 540}).x}px ${(zooms.find((q) => t >= q.s - 0.4 && t < q.e + 0.4) ?? {y: 900}).y}px`, transform: `translateY(${stageY}px) scale(${(() => { const q = zooms.find((z) => t >= z.s - 0.4 && t < z.e + 0.4); if (!q) return 1; const a = Math.min(1, (t - q.s + 0.4) / 0.4, (q.e + 0.4 - t) / 0.4); return 1 + (q.z - 1) * a; })()})`}}>{els.filter((e) => t >= e.s && (e.e === undefined || t < e.e)).map((e, i) => {
-        const k = pop(e.s);
+        const k = (e as any).instant ? 1 : pop(e.s);
         const o = Math.min(1, k * 1.4) * dimOf(e);
         if (e.k.startsWith('m_')) return <Mm key={i} e={e} t={t} pop={pop} BLUE={BLUE} RED={theme.sub} />;
         if (e.k === 'sent') {

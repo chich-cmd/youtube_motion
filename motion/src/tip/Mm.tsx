@@ -14,7 +14,7 @@ const Emo = ({n, z, k = 1, style}: {n: string; z: number; k?: number; style?: Re
 const card: React.CSSProperties = {background: '#fff', border: `3px solid ${LINE}`, borderRadius: 28, boxShadow: '0 16px 44px rgba(20,30,60,0.14)'};
 
 export const Mm: React.FC<P> = ({e, t, pop, BLUE, RED}) => {
-  const k = pop(e.s), out = e.e != null ? cl((t - (e.e - 0.25)) / 0.25) : 0;
+  const k = e.instant ? 1 : pop(e.s), out = e.e != null ? cl((t - (e.e - 0.25)) / 0.25) : 0;
   const wrap = (child: React.ReactNode, extra: React.CSSProperties = {}) =>
     <div style={{position: 'absolute', left: 0, right: 0, top: e.y, opacity: Math.min(1, k * 1.6) * (1 - out), transform: `translateY(${(1 - k) * 40 - out * 20}px) scale(${e.sc ?? 1})`, transformOrigin: '50% 0', ...extra}}>{child}</div>;
   const G = DISPLAY.gothic;
@@ -22,14 +22,15 @@ export const Mm: React.FC<P> = ({e, t, pop, BLUE, RED}) => {
   if (e.k === 'm_big') {
     // punchy title: words drop in one by one, optional emoji pops at the side
     return wrap(<div style={{textAlign: 'center'}}>
-      {e.lines.map((ln: any, j: number) => { const kl = t >= ln.s ? pop(ln.s) : 0;
+      {e.lines.map((ln: any, j: number) => { const kl = e.instant ? 1 : t >= ln.s ? pop(ln.s) : 0;
         if (ln.pill) return <div key={j} style={{display: 'flex', justifyContent: 'center', margin: '10px 0', opacity: Math.min(1, kl * 1.6), transform: `scale(${(0.5 + 0.5 * kl) * (e.clean ? 1 : 1 + 0.04 * Math.sin(t * 5))})`}}>
           <div style={{background: ln.pill, color: '#fff', fontFamily: G, fontWeight: 800, fontSize: ln.size ?? 130, borderRadius: 999, padding: e.clean ? '18px 60px' : '20px 70px', letterSpacing: e.clean ? 2 : -2, boxShadow: e.clean ? 'none' : '0 18px 44px rgba(20,30,60,0.25)'}}>{ln.text}</div></div>;
         return <div key={j} style={{fontFamily: G, fontWeight: 800, fontSize: ln.size ?? e.size ?? 96, lineHeight: e.clean ? 1.42 : 1.2, color: INK, letterSpacing: e.ls ?? (e.clean ? 2 : -2), whiteSpace: 'nowrap', opacity: Math.min(1, kl * 1.6),
           transform: `translateY(${(1 - kl) * -60}px) scale(${0.7 + 0.3 * kl})`}}>{ln.hl ? <span style={{display: 'inline-block', padding: '0 14px', backgroundImage: `linear-gradient(transparent 52%, ${ln.hl.c ?? '#FFE45C'} 52%, ${ln.hl.c ?? '#FFE45C'} 92%, transparent 92%)`,
             backgroundRepeat: 'no-repeat', backgroundSize: `${cl((t - ln.hl.s) / (ln.hl.d ?? 0.4)) * 100}% 100%`}}>{ln.text}</span> : rows(ln.text, ln.c ?? BLUE)}</div>; })}
-      {e.emoji ? <div style={{display: 'flex', justifyContent: 'center', marginTop: 24}}><Emo n={e.emoji.n} z={e.emoji.z ?? 170} k={t >= e.emoji.s ? pop(e.emoji.s) : 0}
-        style={{transform: `scale(${Math.min(1.15, (t >= e.emoji.s ? pop(e.emoji.s) : 0) * 1.15)}) rotate(${Math.sin(t * 4) * 8}deg)`}} /></div> : null}
+      {e.emoji ? (() => { const ke = e.instant && e.emoji.s <= e.s ? 1 : t >= e.emoji.s ? pop(e.emoji.s) : 0;
+        return <div style={{display: 'flex', justifyContent: 'center', marginTop: 24}}><Emo n={e.emoji.n} z={e.emoji.z ?? 170} k={ke}
+        style={{transform: `scale(${Math.min(1.15, ke * 1.15)}) rotate(${Math.sin(t * 4) * 8}deg)`}} /></div>; })() : null}
     </div>);
   }
 
@@ -462,6 +463,7 @@ export const Mm: React.FC<P> = ({e, t, pop, BLUE, RED}) => {
       {e.right && t >= e.right.s ? <div style={{...ap(e.right.s), marginTop: 40, display: 'flex', alignItems: 'center', gap: 22, width: 960, boxSizing: 'border-box', padding: '0 20px'}}>
         {badge(BLUE, '○')}
         <div style={{fontFamily: G, fontWeight: 900, fontSize: 60, color: INK, letterSpacing: 1, whiteSpace: 'nowrap'}}>{e.right.pre}<span style={{padding: '0 10px', backgroundImage: 'linear-gradient(transparent 52%, #FFE45C 52%, #FFE45C 92%, transparent 92%)', backgroundRepeat: 'no-repeat', backgroundSize: wipe(e.right.h ?? e.right.s + 0.3)}}>{e.right.key}</span>{e.right.post ?? ''}</div></div> : null}
+      {e.emoji && t >= e.emoji.s ? <div style={{display: 'flex', justifyContent: 'center', marginTop: 40}}><Emo n={e.emoji.n} z={e.emoji.z ?? 150} k={pop(e.emoji.s)} style={{transform: `scale(${Math.min(1.15, pop(e.emoji.s) * 1.15)}) rotate(${Math.sin(t * 4) * 6}deg)`}} /></div> : null}
     </div>);
   }
 

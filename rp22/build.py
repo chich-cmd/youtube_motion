@@ -35,17 +35,17 @@ def add(**k): E.append(k)
 Y = 360
 RED = '#E0473E'
 sg = lambda t: dict(k='p', t=t); bx = lambda t, s: dict(k='b', t=t, s=s)
-add(s=0.0, e=4.3, clean=True, k='m_big', y=460, size=90, lines=[{'s': 0.0, 'text': '고등 노베이스'}, {'s': 0.0, 'text': '단어장 {아무리 외워도}', 'c': RED}, {'s': 0.0, 'text': '해석 못 합니다', 'hl': {'s': 3.0, 'd': 0.6}}])
+add(s=0.0, e=4.3, clean=True, k='m_big', y=420, size=90, instant=True, emoji=dict(n='books', s=0.0, z=190), lines=[{'s': 0.0, 'text': '고등 노베이스'}, {'s': 0.0, 'text': '단어장 {아무리 외워도}', 'c': RED}, {'s': 0.0, 'text': '해석 못 합니다', 'hl': {'s': 3.0, 'd': 0.6}}])
 add(s=4.3, e=7.5, k='igshot', y=620, avatar='nouve_avatar.png', txt=dict(name='nou.ve', title='누보영어과외 | 수능영어, 고등영어, 노베이스 전문', stats=[['게시물', '62'], ['팔로워', '10.2만'], ['팔로우', '107']]))
-add(s=7.5, e=14.6, clean=True, k='m_big', y=470, size=90, lines=[{'s': 9.1, 'text': '단어장은 외웠는데'}, {'s': 11.5, 'text': '아는 단어인데도'}, {'s': 13.1, 'text': '해석 안 되죠?', 'hl': {'s': 13.4, 'd': 0.5}}])
-add(s=14.6, e=19.1, clean=True, k='m_tr', y=Y + 40, word=dict(s=14.75, t='present'), memo=[dict(s=17.38, t='선물'), dict(s=17.68, t='현재')])
-add(s=19.1, e=28.35, clean=True, k='m_tr', y=Y + 40, ss=21.1, segs=[sg('This '), bx('presents', 21.34), sg(' a serious challenge.')], wrong=dict(s=23.06, t='이것은 선물.. 현재..(?)|심각한 도전을?', x=27.18), right=dict(s=27.5, pre='심각한 문제를 ', key='제기한다'))
-add(s=28.35, e=34.2, clean=True, k='m_tr', y=Y + 40, word=dict(s=29.36, t='appreciate'), memo=[dict(s=30.42, t='감사하다')])
-add(s=34.2, e=48.3, clean=True, k='m_tr', y=Y + 40, ss=34.25, fs=54, segs=[bx('Appreciate', 34.28), sg(' the importance of sleep.')], wrong=dict(s=36.56, t='수면의 중요성에|감사하라?', x=39.74), note=dict(s=40.62, t='appreciate = {가치를 제대로 알다}'), right=dict(s=44.44, pre='수면의 중요성을 ', key='제대로 인식하다', h=46.44))
-add(s=48.3, e=55.0, clean=True, k='m_big', y=470, size=90, lines=[{'s': 49.38, 'text': '단어만 외우면 ✕'}, {'s': 51.42, 'text': '시험지 속 {쓰임}을'}, {'s': 52.78, 'text': '봐야 실력이 늡니다', 'hl': {'s': 54.5, 'd': 0.5}}])
+add(s=7.5, e=14.6, clean=True, k='m_big', y=470, size=90, emoji=dict(n='persevere', s=13.4, z=180), lines=[{'s': 9.1, 'text': '단어장은 외웠는데'}, {'s': 11.5, 'text': '아는 단어인데도'}, {'s': 13.1, 'text': '해석 안 되죠?', 'hl': {'s': 13.4, 'd': 0.5}}])
+add(s=14.6, e=19.1, clean=True, k='m_tr', y=Y + 40, word=dict(s=14.75, t='present'), emoji=dict(n='thinking', s=15.42), memo=[dict(s=17.38, t='선물'), dict(s=17.68, t='현재')])
+add(s=19.1, e=28.35, clean=True, k='m_tr', y=Y + 40, ss=21.1, segs=[sg('This '), bx('presents', 21.34), sg(' a serious challenge.')], wrong=dict(s=23.06, t='이것은 선물.. 현재..(?)|심각한 도전을?', x=27.18), right=dict(s=27.5, pre='present = ', key='제기하다'), emoji=dict(n='eyebrow', s=27.18, z=130))
+add(s=28.35, e=34.2, clean=True, k='m_tr', y=Y + 40, word=dict(s=29.36, t='appreciate'), emoji=dict(n='monocle', s=31.78), memo=[dict(s=30.42, t='감사하다')])
+add(s=34.2, e=48.3, clean=True, k='m_tr', y=Y + 40, ss=34.25, fs=54, segs=[bx('Appreciate', 34.28), sg(' the importance of sleep.')], wrong=dict(s=36.56, t='수면의 중요성에|감사하라?', x=39.74), note=dict(s=40.62, t='appreciate = {가치를 제대로 알다}'), right=dict(s=44.44, pre='수면의 중요성을 ', key='제대로 인식하다', h=46.44), emoji=dict(n='bulb', s=40.62, z=120))
+add(s=48.3, e=55.0, clean=True, k='m_big', y=470, size=90, emoji=dict(n='okhand', s=54.5, z=170), lines=[{'s': 49.38, 'text': '단어만 외우면 ✕'}, {'s': 51.42, 'text': '시험지 속 {쓰임}을'}, {'s': 52.78, 'text': '봐야 실력이 늡니다', 'hl': {'s': 54.5, 'd': 0.5}}])
 add(s=55.0, e=71.3, clean=True, k='m_list', y=Y + 20, title='딱 {3개}만 바꾸세요', fs=56, items=[dict(s=57.6, ck=60.44, text='매일 기출 20문장 해석'), dict(s=60.98, ck=64.28, text='어색하면 표시하기'), dict(s=64.86, ck=70.82, text='문맥 뜻 · 뉘앙스 알아두기')])
-add(s=71.3, e=75.4, clean=True, k='m_big', y=520, size=96, lines=[{'s': 72.2, 'text': '단어 암기'}, {'s': 74.4, 'text': '= 해석', 'hl': {'s': 74.4, 'd': 0.5}}])
-add(s=75.4, e=79.7, clean=True, k='m_big', y=470, size=90, lines=[{'s': 75.4, 'text': '다음 편'}, {'s': 76.78, 'text': '겨울방학 영어'}, {'s': 77.82, 'text': '1등급 로드맵', 'hl': {'s': 78.36, 'd': 0.5}}])
+add(s=71.3, e=75.4, clean=True, k='m_big', y=470, size=96, emoji=dict(n='sparkles', s=74.4, z=180), lines=[{'s': 72.2, 'text': '단어 암기'}, {'s': 74.4, 'text': '= 해석', 'hl': {'s': 74.4, 'd': 0.5}}])
+add(s=75.4, e=79.7, clean=True, k='m_big', y=470, size=90, emoji=dict(n='fire', s=77.82, z=170), lines=[{'s': 75.4, 'text': '다음 편'}, {'s': 76.78, 'text': '겨울방학 영어'}, {'s': 77.82, 'text': '1등급 로드맵', 'hl': {'s': 78.36, 'd': 0.5}}])
 add(s=79.7, k='follow', y=520, tap=80.68, avatar='nouve_avatar.png', name='nou.ve', sub='수능영어·고등영어·노베이스 전문')
 json.dump({'total': TOT, 'els': E, 'lines': out, 'heads': [{'s': 0, 'head': ''}]}, open('../motion/src/tip/rp22.json', 'w'), ensure_ascii=False)
 
@@ -67,6 +67,7 @@ for e in E:
     if e['k'] == 'm_tr': P += [x['s'] for x in [e.get('wrong'), e.get('note'), e.get('right')] if x] + [m['s'] for m in e.get('memo', [])] + [g['s'] for g in e.get('segs', []) if g['k'] == 'b']
     if e['k'] == 'm_psg': P += [c['s'] for c in e.get('chips', [])] + [r['s'] for r in e.get('rules', [])] + ([g['s'] for g in e['segs'] if g['k'] == 'b'] if not e.get('chips') else [])
     if e['k'] == 'm_big': P += [ln['s'] for ln in e['lines'][1:] if ln['s'] > e['s'] + 0.05 and 'hl' not in ln]
+    if e.get('emoji') and e['emoji']['s'] > e['s'] + 0.05: P.append(e['emoji']['s'])
     if e['k'] == 'm_steps': P += [it['s'] for it in e['items'][1:]]
     if e['k'] == 'm_sheet': P += [m['s'] for m in e.get('marks', []) if m['s'] > 0]
     if e['k'] == 'm_think': P += [b['s'] for b in e['bubbles']]
