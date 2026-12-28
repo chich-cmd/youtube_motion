@@ -5,10 +5,10 @@ card=f'background:#fff;border:3px solid {LINE};border-radius:28px;'
 SER='font-family:Georgia,serif'
 HL=lambda t,c='#FFE45C': f'<span style="background:linear-gradient(transparent 52%,{c} 52%,{c} 92%,transparent 92%);padding:0 12px">{t}</span>'
 def scene(body,cap):
-    return f'''<div class="sc"><div class="top"><div style="color:#3BF0D0">단어 2천 개 외워도</div><div style="color:#FFE600">문장 못 읽는 이유</div></div>
+    return f'''<div class="sc"><div class="top"><div style="color:#3BF0D0">단어만 외우면</div><div style="color:#FFE600">해석 안 되는 이유</div></div>
 <div class="stage">{body}</div><div class="cap">{kw(cap).replace('|','<br>')}</div><div class="brand">누보영어</div></div>'''
-hook=f'<div style="text-align:center;margin-top:170px;font-weight:900;font-size:90px;line-height:1.42;letter-spacing:2px">고등 노베이스<br>단어장 <span style="color:{R}">아무리 외워도</span><br>{HL("지문 해석 못합니다")}</div>'
-c_hook='고등 노베이스,|단어장 아무리 외워도 {지문 해석 못합니다.}'
+hook=f'<div style="text-align:center;margin-top:170px;font-weight:900;font-size:90px;line-height:1.42;letter-spacing:2px">고등 노베이스<br>단어장 <span style="color:{R}">아무리 외워도</span><br>{HL("해석 못 합니다")}</div>'
+c_hook='고등 노베이스, 단어장 아무리 외워도|{해석 못 합니다.}'
 c_pres='This presents|a serious {challenge.}'
 c_app='Appreciate는 원래|{가치를 제대로 안다}는 뉘앙스'
 c_rule='첫째, 매일 {기출 20문장씩} 해석하기.'
