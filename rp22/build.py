@@ -37,7 +37,7 @@ RED = '#E0473E'
 sg = lambda t: dict(k='p', t=t); bx = lambda t, s: dict(k='b', t=t, s=s)
 add(s=0.0, e=4.3, clean=True, k='m_big', y=420, size=90, instant=True, emoji=dict(n='books', s=0.0, z=190), lines=[{'s': 0.0, 'text': '고등 노베이스'}, {'s': 0.0, 'text': '단어장 {아무리 외워도}', 'c': RED}, {'s': 0.0, 'text': '해석 못 합니다', 'hl': {'s': 3.0, 'd': 0.6}}])
 add(s=4.3, e=7.5, k='igshot', y=620, avatar='nouve_avatar.png', txt=dict(name='nou.ve', title='누보영어과외 | 수능영어, 고등영어, 노베이스 전문', stats=[['게시물', '62'], ['팔로워', '10.2만'], ['팔로우', '107']]))
-add(s=7.5, e=14.6, clean=True, k='m_big', y=470, size=90, emoji=dict(n='persevere', s=13.4, z=180), lines=[{'s': 9.1, 'text': '단어장은 외웠는데'}, {'s': 11.5, 'text': '아는 단어인데도'}, {'s': 13.1, 'text': '해석 안 되죠?', 'hl': {'s': 13.4, 'd': 0.5}}])
+add(s=7.5, e=14.6, clean=True, k='m_big', y=470, size=90, emoji=dict(n='nerd', s=7.6, z=180, seq=[dict(n='nerd', s=7.6), dict(n='persevere', s=13.18)]), lines=[{'s': 9.1, 'text': '단어장은 외웠는데'}, {'s': 11.5, 'text': '아는 단어인데도'}, {'s': 13.1, 'text': '해석 안 되죠?', 'hl': {'s': 13.4, 'd': 0.5}}])
 add(s=14.6, e=19.1, clean=True, k='m_tr', y=Y + 40, word=dict(s=14.75, t='present'), emoji=dict(n='thinking', s=15.42), memo=[dict(s=17.38, t='선물'), dict(s=17.68, t='현재')])
 add(s=19.1, e=28.35, clean=True, k='m_tr', y=Y + 40, ss=21.1, segs=[sg('This '), bx('presents', 21.34), sg(' a serious challenge.')], wrong=dict(s=23.06, t='이것은 선물.. 현재..(?)|심각한 도전을?', x=27.18), right=dict(s=27.5, pre='present = ', key='제기하다'), emoji=dict(n='eyebrow', s=27.18, z=130))
 add(s=28.35, e=34.2, clean=True, k='m_tr', y=Y + 40, word=dict(s=29.36, t='appreciate'), emoji=dict(n='monocle', s=31.78), memo=[dict(s=30.42, t='감사하다')])
@@ -67,7 +67,7 @@ for e in E:
     if e['k'] == 'm_tr': P += [x['s'] for x in [e.get('wrong'), e.get('note'), e.get('right')] if x] + [m['s'] for m in e.get('memo', [])] + [g['s'] for g in e.get('segs', []) if g['k'] == 'b']
     if e['k'] == 'm_psg': P += [c['s'] for c in e.get('chips', [])] + [r['s'] for r in e.get('rules', [])] + ([g['s'] for g in e['segs'] if g['k'] == 'b'] if not e.get('chips') else [])
     if e['k'] == 'm_big': P += [ln['s'] for ln in e['lines'][1:] if ln['s'] > e['s'] + 0.05 and 'hl' not in ln]
-    if e.get('emoji') and e['emoji']['s'] > e['s'] + 0.05: P.append(e['emoji']['s'])
+    if e.get('emoji'): P += [q['s'] for q in e['emoji'].get('seq', [e['emoji']]) if q['s'] > e['s'] + 0.05]
     if e['k'] == 'm_steps': P += [it['s'] for it in e['items'][1:]]
     if e['k'] == 'm_sheet': P += [m['s'] for m in e.get('marks', []) if m['s'] > 0]
     if e['k'] == 'm_think': P += [b['s'] for b in e['bubbles']]

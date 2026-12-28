@@ -28,8 +28,9 @@ export const Mm: React.FC<P> = ({e, t, pop, BLUE, RED}) => {
         return <div key={j} style={{fontFamily: G, fontWeight: 800, fontSize: ln.size ?? e.size ?? 96, lineHeight: e.clean ? 1.42 : 1.2, color: INK, letterSpacing: e.ls ?? (e.clean ? 2 : -2), whiteSpace: 'nowrap', opacity: Math.min(1, kl * 1.6),
           transform: `translateY(${(1 - kl) * -60}px) scale(${0.7 + 0.3 * kl})`}}>{ln.hl ? <span style={{display: 'inline-block', padding: '0 14px', backgroundImage: `linear-gradient(transparent 52%, ${ln.hl.c ?? '#FFE45C'} 52%, ${ln.hl.c ?? '#FFE45C'} 92%, transparent 92%)`,
             backgroundRepeat: 'no-repeat', backgroundSize: `${cl((t - ln.hl.s) / (ln.hl.d ?? 0.4)) * 100}% 100%`}}>{ln.text}</span> : rows(ln.text, ln.c ?? BLUE)}</div>; })}
-      {e.emoji ? (() => { const ke = e.instant && e.emoji.s <= e.s ? 1 : t >= e.emoji.s ? pop(e.emoji.s) : 0;
-        return <div style={{display: 'flex', justifyContent: 'center', marginTop: 24}}><Emo n={e.emoji.n} z={e.emoji.z ?? 170} k={ke}
+      {e.emoji ? (() => { const seq = e.emoji.seq ?? [{n: e.emoji.n, s: e.emoji.s}]; const cur = [...seq].reverse().find((q: any) => t >= q.s) ?? seq[0];
+        const ke = e.instant && cur.s <= e.s ? 1 : t >= cur.s ? pop(cur.s) : 0;
+        return <div style={{display: 'flex', justifyContent: 'center', marginTop: 24}}><Emo n={cur.n} z={e.emoji.z ?? 170} k={ke}
         style={{transform: `scale(${Math.min(1.15, ke * 1.15)}) rotate(${Math.sin(t * 4) * 8}deg)`}} /></div>; })() : null}
     </div>);
   }
