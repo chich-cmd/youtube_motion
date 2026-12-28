@@ -434,6 +434,37 @@ export const Mm: React.FC<P> = ({e, t, pop, BLUE, RED}) => {
     </div>);
   }
 
+  if (e.k === 'm_tr') {
+    // translation card: big serif word + memorized-meaning chips, OR serif sentence with boxed word; ✕ wrong reading (strike), note box, ○ right reading (highlighted key)
+    const wipe = (s0: number, d = 0.6) => `${cl((t - s0) / d) * 100}% 100%`;
+    const SER = 'Georgia, "Times New Roman", serif';
+    const ap = (s: number) => { const kk = t >= s ? pop(s) : 0; return {opacity: Math.min(1, kk * 1.5), transform: `translateY(${(1 - kk) * 24}px)`}; };
+    const badge = (c: string, ch: string) => <span style={{flex: 'none', background: c, color: '#fff', borderRadius: 999, width: 76, height: 56, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontFamily: G, fontWeight: 900, fontSize: 40}}>{ch}</span>;
+    return wrap(<div style={{display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+      {e.word ? <div style={{...ap(e.word.s), fontFamily: SER, fontWeight: 700, fontSize: 150, color: BLUE, marginTop: 40}}>{e.word.t}</div> : null}
+      {e.memo ? <div style={{display: 'flex', alignItems: 'center', gap: 22, marginTop: 40}}>
+        {t >= e.memo[0].s ? <span style={{fontFamily: G, fontWeight: 800, fontSize: 44, color: MUTE, ...ap(e.memo[0].s)}}>외운 뜻</span> : null}
+        {e.memo.map((m: any, i: number) => { const kc = t >= m.s ? pop(m.s) : 0;
+          return <div key={i} style={{background: '#fff', border: `3px solid ${LINE}`, borderRadius: 18, padding: '8px 30px', fontFamily: G, fontWeight: 800, fontSize: 62, color: INK, opacity: Math.min(1, kc * 1.5), transform: `scale(${0.6 + 0.4 * kc})`}}>{m.t}</div>; })}
+      </div> : null}
+      {e.q ? <div style={{...ap(e.q.s), marginTop: 60, fontFamily: G, fontWeight: 800, fontSize: 72, color: INK, letterSpacing: 2}}>{rows(e.q.t, RED)}</div> : null}
+      {e.segs ? <div style={{...card, boxShadow: 'none', width: 960, boxSizing: 'border-box', padding: '44px 40px', fontFamily: SER, fontSize: e.fs ?? 60, lineHeight: 1.6, color: '#222', textAlign: 'center', ...ap(e.ss ?? e.s)}}>
+        {e.segs.map((g: any, i: number) => {
+          if (g.k === 'b') { const kb = t >= g.s ? pop(g.s) : 0;
+            return <span key={i} style={{whiteSpace: 'nowrap', borderRadius: 10, padding: '0 8px', fontWeight: 700, color: kb > 0.5 ? RED : '#222', boxShadow: `inset 0 0 0 ${5 * Math.min(1, kb * 1.3)}px ${RED}`}}>{g.t}</span>; }
+          return <span key={i}>{g.t}</span>; })}
+      </div> : null}
+      {e.wrong && t >= e.wrong.s ? <div style={{...ap(e.wrong.s), marginTop: 50, display: 'flex', alignItems: 'center', gap: 22, width: 960, boxSizing: 'border-box', padding: '0 20px'}}>
+        {badge(RED, '✕')}
+        <div style={{fontFamily: G, fontWeight: 800, fontSize: 56, lineHeight: 1.35, color: t >= (e.wrong.x ?? 1e9) ? '#9AA0AA' : INK, letterSpacing: 1}}>
+          {e.wrong.t.split('|').map((r: string, i: number) => <div key={i}><span style={{backgroundImage: `linear-gradient(transparent 50%, ${RED} 50%, ${RED} 58%, transparent 58%)`, backgroundRepeat: 'no-repeat', backgroundSize: e.wrong.x != null ? wipe(e.wrong.x, 0.4) : '0% 100%'}}>{r}</span></div>)}</div></div> : null}
+      {e.note && t >= e.note.s ? <div style={{...ap(e.note.s), marginTop: 36, background: '#EEF3FF', border: `3px solid ${BLUE}`, borderRadius: 22, padding: '18px 30px', fontFamily: G, fontWeight: 800, fontSize: 50, color: INK, letterSpacing: 1, whiteSpace: 'nowrap'}}>{rows(e.note.t, BLUE)}</div> : null}
+      {e.right && t >= e.right.s ? <div style={{...ap(e.right.s), marginTop: 40, display: 'flex', alignItems: 'center', gap: 22, width: 960, boxSizing: 'border-box', padding: '0 20px'}}>
+        {badge(BLUE, '○')}
+        <div style={{fontFamily: G, fontWeight: 900, fontSize: 60, color: INK, letterSpacing: 1, whiteSpace: 'nowrap'}}>{e.right.pre}<span style={{padding: '0 10px', backgroundImage: 'linear-gradient(transparent 52%, #FFE45C 52%, #FFE45C 92%, transparent 92%)', backgroundRepeat: 'no-repeat', backgroundSize: wipe(e.right.h ?? e.right.s + 0.3)}}>{e.right.key}</span>{e.right.post ?? ''}</div></div> : null}
+    </div>);
+  }
+
   if (e.k === 'm_psg') {
     // calm passage card: progress dots + numbered head, serif passage (dim / plain / signal box / highlighter wipe), rule lines below
     const wipe = (s0: number) => `${cl((t - s0) / 0.6) * 100}% 100%`;
