@@ -18,7 +18,7 @@ export type GrEl =
   | {s: number; e?: number; k: 'img'; x: number; y: number; w: number; src: string; cap?: string; rad?: number}
   | {s: number; e?: number; k: 'arrow'; x: number; y: number; w: number}
   | {s: number; e?: number; k: 'follow'; y: number; tap: number; avatar: string; name: string; sub: string}
-  | {s: number; e?: number; k: 'igshot'; y: number; img: string; w?: number}
+  | {s: number; e?: number; k: 'igshot'; y: number; img: string; w?: number; avatar?: string}
   | {s: number; e?: number; k: 'igprof'; y: number; avatar: string; name: string; stats: {v: string; l: string}[]; title: string; bio: string}
   | {s: number; e?: number; k: 'point'; x: number; y: number; label?: string; v?: 'arrow' | 'curve' | 'ring' | 'tap' | 'line'}
   | {s: number; e?: number; k: 'igcard'; y: number; avatar: string; name: string; bio: string; stats: [string, string][]}
@@ -213,7 +213,10 @@ export const Gr: React.FC<GrProps> = ({theme = DEF, top, step: step0, head: head
           const E = e as any;
           return <div key={i} style={{position: 'absolute', left: 0, right: 0, top: E.y, display: 'flex', justifyContent: 'center', opacity: o, transform: `translateY(${(1 - k) * 30}px)`}}>
             <div style={{background: '#fff', borderRadius: 24, padding: '26px 30px', boxShadow: '0 10px 34px rgba(20,30,60,0.10)'}}>
-              <Img src={staticFile(E.img)} style={{width: E.w ?? 860, display: 'block'}} /></div>
+              <div style={{display: 'flex', alignItems: 'center', gap: 30}}>
+                {E.avatar ? <div style={{width: 210, height: 210, borderRadius: '50%', padding: 7, background: 'conic-gradient(from 200deg, #FEDA75, #FA7E1E, #D62976, #962FBF, #4F5BD5, #FEDA75)', flexShrink: 0}}>
+                  <Img src={staticFile(E.avatar)} style={{width: '100%', height: '100%', borderRadius: '50%', border: '6px solid #fff', boxSizing: 'border-box'}} /></div> : null}
+                <Img src={staticFile(E.img)} style={{width: E.w ?? 860, display: 'block'}} /></div></div>
           </div>;
         }
         if (e.k === 'igprof') {
