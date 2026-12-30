@@ -468,6 +468,41 @@ export const Mm: React.FC<P> = ({e, t, pop, BLUE, RED}) => {
     </div>);
   }
 
+  if (e.k === 'm_solve') {
+    // solve-on-passage: full passage card; after dimAt, everything greys except segs whose `on` time has passed.
+    // seg kinds: p plain, b box (+ optional tag chip above), h highlighter wipe, u underline wipe, blank (fills with ans at e.ans.s)
+    const SER = 'Georgia, "Times New Roman", serif';
+    const wipe = (s0: number, d = 0.6) => `${cl((t - s0) / d) * 100}% 100%`;
+    const col = (g: any) => (e.dimAt != null && t >= e.dimAt && !(g.on != null && t >= g.on)) ? '#C9CED8' : '#2A2A2A';
+    const seg = (g: any, i: number): React.ReactNode => {
+      if (g.k === 'u') return <span key={i} style={{color: col({on: g.s}), backgroundImage: `linear-gradient(transparent 88%, ${BLUE} 88%, ${BLUE} 100%)`, backgroundRepeat: 'no-repeat', backgroundSize: wipe(g.s, 0.8)}}>{g.c.map((x: any, j: number) => seg(x, j))}</span>;
+      if (g.k === 'b') { const kb = t >= g.s ? pop(g.s) : 0, cc = g.c === 'b' ? BLUE : RED;
+        return <span key={i} style={{position: 'relative', whiteSpace: 'nowrap', borderRadius: 8, padding: '0 4px', fontWeight: kb > 0.5 ? 700 : 400, color: kb > 0.5 ? cc : col(g), boxShadow: `inset 0 0 0 ${4 * Math.min(1, kb * 1.3)}px ${cc}`}}>{g.t}
+          {g.tag && t >= g.tag.s ? (() => { const kt = pop(g.tag.s); return <span style={{position: 'absolute', left: '50%', bottom: '100%', transform: `translate(-50%, ${(1 - kt) * 10 - 2}px) scale(${0.6 + 0.4 * kt})`, opacity: Math.min(1, kt * 1.5), background: cc, color: '#fff', fontFamily: G, fontWeight: 800, fontSize: 24, lineHeight: 1.15, borderRadius: 8, padding: '1px 10px', whiteSpace: 'nowrap'}}>{g.tag.t}</span>; })() : null}</span>; }
+      if (g.k === 'h') return <span key={i} style={{padding: '0 2px', backgroundImage: 'linear-gradient(transparent 15%, #FFE58A 15%, #FFE58A 90%, transparent 90%)', backgroundRepeat: 'no-repeat', backgroundSize: wipe(g.s), color: t >= g.s ? '#111' : col(g)}}>{g.t}</span>;
+      if (g.k === 'blank') { const ka = e.ans && t >= e.ans.s ? pop(e.ans.s) : 0;
+        return <span key={i} style={{display: 'inline-block', minWidth: 190, textAlign: 'center', borderBottom: `3px solid ${ka ? RED : '#2A2A2A'}`, lineHeight: 1.1, color: RED, fontWeight: 700}}>
+          <span style={{display: 'inline-block', opacity: Math.min(1, ka * 1.5), transform: `scale(${0.6 + 0.4 * ka})`}}>{ka ? e.ans.t : '\u00A0'}</span></span>; }
+      return <span key={i} style={{color: col(g)}}>{g.t}</span>;
+    };
+    const cur = [...(e.steps ?? [])].reverse().find((q: any) => t >= q.s);
+    const kc = cur ? pop(cur.s) : 0;
+    return wrap(<div style={{display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+      <div style={{...card, boxShadow: 'none', width: 1000, boxSizing: 'border-box', padding: '34px 40px', fontFamily: SER, fontSize: e.fs ?? 35, lineHeight: e.lh ?? 1.6, textAlign: 'left'}}>
+        <span style={{fontFamily: G, fontWeight: 800, color: BLUE, marginRight: 10}}>{e.no}</span>{e.segs.map(seg)}
+        {e.opts ? <div style={{display: 'flex', flexWrap: 'wrap', columnGap: 34, rowGap: 4, marginTop: 18}}>
+          {e.opts.map((o: string, j: number) => { const isA = e.ans && j + 1 === e.ans.n, ko = e.ans && t >= e.ans.s ? pop(e.ans.s) : 0;
+            return <span key={j} style={{position: 'relative', whiteSpace: 'nowrap', color: ko && !isA ? '#C9CED8' : '#2A2A2A', fontWeight: ko && isA ? 700 : 400}}>{'①②③④⑤'[j]} {o}
+              {isA && ko ? <span style={{position: 'absolute', left: -14, top: -4, right: -14, bottom: -4, border: `4px solid ${RED}`, borderRadius: 999, transform: `scale(${0.7 + 0.3 * ko})`, opacity: Math.min(1, ko * 1.5)}} /> : null}</span>; })}
+        </div> : null}
+      </div>
+      <div style={{height: 110, marginTop: 26, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+        {cur ? <div key={cur.s} style={{fontFamily: G, fontWeight: 800, fontSize: cur.fs ?? 60, color: INK, letterSpacing: 2, whiteSpace: 'nowrap', opacity: Math.min(1, kc * 1.4), transform: `translateY(${(1 - kc) * 20}px)`}}>
+          {cur.pre}<span style={{padding: '0 12px', backgroundImage: 'linear-gradient(transparent 55%, #FFE58A 55%, #FFE58A 92%, transparent 92%)', backgroundRepeat: 'no-repeat', backgroundSize: wipe(cur.s + 0.2, 0.5)}}>{cur.key}</span>{cur.post ?? ''}</div> : null}
+      </div>
+    </div>);
+  }
+
   if (e.k === 'm_psg') {
     // calm passage card: progress dots + numbered head, serif passage (dim / plain / signal box / highlighter wipe), rule lines below
     const wipe = (s0: number) => `${cl((t - s0) / 0.6) * 100}% 100%`;
