@@ -9,7 +9,7 @@ P=lambda t,on=None:dict(k='p',t=t,on=on)
 add(s=12,e=45,clean=True,k='m_solve',y=330,no='31.',dimAt=13.0,fs=37,lh=1.85,
  segs=[P('“What’s in a name? That which we call a rose, by any other name would smell as sweet.” This thought of Shakespeare’s points up a difference between roses and, say, paintings. '),
   dict(k='u',s=12.4,c=[dict(k='b',t='Natural objects, such as roses,',s=14.6,c='b',on=12.4),P(' are not ',12.4),dict(k='blank'),P('.',12.4)]),
-  P(' '),dict(k='b',t='They',s=20.5,tag=dict(s=21.5,t='= 자연물'),on=20.5),P(' are not taken as ',22.5),dict(k='h',t='vehicles of meanings and messages',s=23.5,on=22.5),P('. They belong to no tradition, strictly speaking have no style, and are not understood within a framework of culture and convention. Rather, they are ',30),
+  P(' '),dict(k='b',t='They',s=20.5,on=20.5),P(' are not taken as ',22.5),dict(k='h',t='vehicles of meanings and messages',s=23.5,on=22.5),P('. They belong to no tradition, strictly speaking have no style, and are not understood within a framework of culture and convention. Rather, they are ',30),
   dict(k='h',t='sensed and savored relatively directly, without intellectual mediation',s=31,on=30),
   P(', and so what they are called, either individually or collectively, has little bearing on our experience of them. ……')],
  opts=['changed','classified','preserved','controlled','interpreted'],ans=dict(s=37,n=5,t='interpreted'),
