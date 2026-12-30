@@ -13,11 +13,11 @@ add(s=15.4,e=64.0,clean=True,k='m_solve',y=330,no='31.',dimAt=15.62,fs=37,lh=1.8
   dict(k='h',t='sensed and savored relatively directly, without intellectual mediation',s=50.82,on=49.12),dict(k='note',items='N3'),
   P(', and so what they are called, either individually or collectively, has little bearing on our experience of them. ……')],
  opts=['changed','classified','preserved','controlled','interpreted'],ans=dict(s=55.88,n=5,t='interpreted'),
- )
-NT={'N1':[dict(s=15.62,pre='',key='빈칸 문장부터!'),dict(s=22.42,pre='타깃 = ',key='자연물'),dict(s=56.3,pre='not + ',key='interpreted',post=' = 해석되지 않는다',fs=44)],
+ steps=[dict(s=56.3,pre='not + ',key='interpreted',post=' = 해석되지 않는다',fs=50)])
+NT={'N1':[dict(s=15.62,pre='',key='빈칸 문장부터!'),dict(s=22.42,pre='타깃 = ',key='자연물')],
  'N2':[dict(s=32.5,pre='They = ',key='자연물'),dict(s=41.9,pre='',key='의미·메시지 전달 ✕')],'N3':[dict(s=51.88,pre='',key='생각 없이 그냥 느낌')]}
 allN=sorted([x for v in NT.values() for x in v],key=lambda x:x['s'])
-for a_,b_ in zip(allN,allN[1:]+[dict(s=64.0)]): a_['e']=b_['s']
+for a_,b_ in zip(allN,allN[1:]+[dict(s=55.88)]): a_['e']=b_['s']
 for g in E[-1]['segs']:
     if g.get('k')=='note': g['items']=NT[g['items']]
 add(s=64.0,e=72.0,clean=True,k='m_big',y=470,size=90,emoji=dict(n='okhand',s=66.94,z=170),lines=[{'s':64.04,'text':'빈칸은'},{'s':64.62,'text':'{타게팅}이 생명','c':RED},{'s':67.96,'text':'한두 문장으로 답','hl':{'s':69.3,'d':0.5}}])
@@ -32,7 +32,7 @@ for e in E:
     if e['k']=='m_big': Pp+=[ln['s'] for ln in e['lines'][1:] if ln['s']>e['s']+0.05 and 'hl' not in ln]
     if e.get('emoji') and e['emoji']['s']>e['s']+0.05: Pp.append(e['emoji']['s'])
     if e['k']=='m_solve':
-        Pp+=[g['s'] for g in e['segs'] if g.get('k')=='b']+[16.42]+[e['ans']['s']]+[x['s'] for g in e['segs'] if g.get('k')=='note' for x in g['items']]
+        Pp+=[g['s'] for g in e['segs'] if g.get('k')=='b']+[16.42]+[e['ans']['s']]+[x['s'] for g in e['segs'] if g.get('k')=='note' for x in g['items']]+[x['s'] for x in e.get('steps',[])]
         ev+=[['swipe',g['s']] for g in e['segs'] if g.get('k')=='h']
     ev+=[['pop',x] for x in Pp]
     for ln in e.get('lines',[]):
