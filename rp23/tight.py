@@ -15,7 +15,7 @@ def f(t):
     return round(t-r,3)
 fl=';'.join(f'[0]atrim={a:.3f}:{b:.3f},asetpts=PTS-STARTPTS[k{i}]' for i,(a,b) in enumerate(keep))+';'+''.join(f'[k{i}]' for i in range(len(keep)))+f'concat=n={len(keep)}:v=0:a=1[o]'
 subprocess.run(['ffmpeg','-v','error','-y','-i','voice_full.wav','-filter_complex',fl,'-map','[o]','-c:a','pcm_s16le','voice.wav'],check=True)
-TK={'s','e','on','dimAt','tap','total'}
+TK={'s','e','on','dimAt','tap','total','h'}
 def walk(o):
     if isinstance(o,dict):
         for k,v in o.items():

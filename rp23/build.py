@@ -5,7 +5,7 @@ E=[];add=lambda **k:E.append(k)
 RED='#E0473E'
 P=lambda t,on=None:dict(k='p',t=t,on=on)
 add(s=0,e=6.4,clean=True,k='m_big',y=560,size=90,instant=True,lines=[{'s':0,'text':'오답률 70% 빈칸'},{'s':0,'text':'{영어 1등급들은}','c':RED},{'s':0,'text':'이렇게 1분컷 합니다','hl':{'s':4.8,'d':0.6}}])
-add(s=6.4,e=15.4,clean=True,k='m_big',y=470,size=90,emoji=dict(n='point',s=6.5,z=180),lines=[{'s':7.0,'text':'빈칸은 무조건'},{'s':8.44,'text':'{빈칸 문장}부터','c':RED},{'s':12.22,'text':'타게팅!','hl':{'s':12.3,'d':0.5}}])
+add(s=6.4,e=15.4,clean=True,k='m_big',y=430,size=90,emoji=dict(n='point',s=6.5,z=150),card=dict(s=8.44,h=9.8,pre='The key to success is not ',post='.'),lines=[{'s':7.0,'text':'빈칸은 무조건'},{'s':8.44,'text':'{빈칸 문장}부터','c':RED},{'s':12.22,'text':'타게팅!','hl':{'s':12.3,'d':0.5}}])
 add(s=15.4,e=64.0,clean=True,k='m_solve',y=330,no='31.',dimAt=15.62,fs=37,lh=1.85,
  segs=[P('“What’s in a name? That which we call a rose, by any other name would smell as sweet.” This thought of Shakespeare’s points up a difference between roses and, say, paintings. '),
   dict(k='u',s=15.62,c=[dict(k='b',t='Natural objects, such as roses,',s=16.42,c='b',on=15.62),P(' are not ',15.62),dict(k='blank'),P('.',15.62)]),dict(k='note',items='N1'),
@@ -31,6 +31,7 @@ for e in E:
     Pp=[]
     if e['k']=='m_big': Pp+=[ln['s'] for ln in e['lines'][1:] if ln['s']>e['s']+0.05 and 'hl' not in ln]
     if e.get('emoji') and e['emoji']['s']>e['s']+0.05: Pp.append(e['emoji']['s'])
+    if e.get('card'): Pp.append(e['card']['s']); ev.append(['swipe',e['card']['h']])
     if e['k']=='m_solve':
         Pp+=[g['s'] for g in e['segs'] if g.get('k')=='b']+[16.42]+[e['ans']['s']]+[x['s'] for g in e['segs'] if g.get('k')=='note' for x in g['items']]+[x['s'] for x in e.get('steps',[])]
         ev+=[['swipe',g['s']] for g in e['segs'] if g.get('k')=='h']

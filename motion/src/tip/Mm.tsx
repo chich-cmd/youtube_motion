@@ -32,6 +32,10 @@ export const Mm: React.FC<P> = ({e, t, pop, BLUE, RED}) => {
         const ke = e.instant && cur.s <= e.s ? 1 : t >= cur.s ? pop(cur.s) : 0;
         return <div style={{display: 'flex', justifyContent: 'center', marginTop: 24}}><Emo n={cur.n} z={cur.z ?? e.emoji.z ?? 170} k={ke}
         style={{transform: `scale(${Math.min(1.15, ke * 1.15)}) rotate(${Math.sin(t * 4) * 8}deg)`}} /></div>; })() : null}
+      {e.card && t >= e.card.s ? (() => { const kc = pop(e.card.s);
+        return <div style={{display: 'flex', justifyContent: 'center', marginTop: 34, opacity: Math.min(1, kc * 1.5), transform: `translateY(${(1 - kc) * 30}px)`}}>
+          <div style={{...card, boxShadow: 'none', padding: '26px 40px', fontFamily: 'Georgia, "Times New Roman", serif', fontSize: e.card.fs ?? 46, color: '#2A2A2A', whiteSpace: 'nowrap'}}>
+            {e.card.pre}<span style={{display: 'inline-block', minWidth: 230, borderBottom: '3px solid #2A2A2A', lineHeight: 1.05, backgroundImage: 'linear-gradient(transparent 8%, #FFE58A 8%, #FFE58A 100%)', backgroundRepeat: 'no-repeat', backgroundSize: `${cl((t - e.card.h) / 0.5) * 100}% 100%`}}>{'\u00A0'}</span>{e.card.post}</div></div>; })() : null}
     </div>);
   }
 
