@@ -1,6 +1,6 @@
 """rp23 timeline: 빈칸 1분컷 (real voice)."""
 import json, wave
-_w = wave.open('voice.wav'); TOT = round(_w.getnframes() / _w.getframerate(), 3)
+_w = wave.open('voice_full.wav'); TOT = round(_w.getnframes() / _w.getframerate(), 3)
 E=[];add=lambda **k:E.append(k)
 RED='#E0473E'
 P=lambda t,on=None:dict(k='p',t=t,on=on)
