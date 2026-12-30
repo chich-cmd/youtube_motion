@@ -477,11 +477,11 @@ export const Mm: React.FC<P> = ({e, t, pop, BLUE, RED}) => {
     const seg = (g: any, i: number): React.ReactNode => {
       if (g.k === 'u') return <span key={i} style={{color: col({on: g.s}), backgroundImage: `linear-gradient(transparent 88%, ${BLUE} 88%, ${BLUE} 100%)`, backgroundRepeat: 'no-repeat', backgroundSize: wipe(g.s, 0.8)}}>{g.c.map((x: any, j: number) => seg(x, j))}</span>;
       if (g.k === 'b') { const kb = t >= g.s ? pop(g.s) : 0, cc = g.c === 'b' ? BLUE : RED;
-        return <span key={i} style={{position: 'relative', whiteSpace: 'nowrap', borderRadius: 8, padding: '0 4px', fontWeight: kb > 0.5 ? 700 : 400, color: kb > 0.5 ? cc : col(g), boxShadow: `inset 0 0 0 ${4 * Math.min(1, kb * 1.3)}px ${cc}`}}>{g.t}
+        return <span key={i} style={{position: 'relative', whiteSpace: 'nowrap', borderRadius: 8, padding: '0 4px', color: kb > 0.5 ? '#2A2A2A' : col(g), boxShadow: `inset 0 0 0 ${4 * Math.min(1, kb * 1.3)}px ${cc}`}}>{g.t}
           {g.tag && t >= g.tag.s ? (() => { const kt = pop(g.tag.s); return <span style={{position: 'absolute', left: '50%', bottom: '100%', transform: `translate(-50%, ${(1 - kt) * 10 - 2}px) scale(${0.6 + 0.4 * kt})`, opacity: Math.min(1, kt * 1.5), background: cc, color: '#fff', fontFamily: G, fontWeight: 800, fontSize: 24, lineHeight: 1.15, borderRadius: 8, padding: '1px 10px', whiteSpace: 'nowrap'}}>{g.tag.t}</span>; })() : null}</span>; }
       if (g.k === 'h') return <span key={i} style={{padding: '0 2px', backgroundImage: 'linear-gradient(transparent 15%, #FFE58A 15%, #FFE58A 90%, transparent 90%)', backgroundRepeat: 'no-repeat', backgroundSize: wipe(g.s), color: t >= g.s ? '#111' : col(g)}}>{g.t}</span>;
       if (g.k === 'blank') { const ka = e.ans && t >= e.ans.s ? pop(e.ans.s) : 0;
-        return <span key={i} style={{display: 'inline-block', minWidth: 190, textAlign: 'center', borderBottom: `3px solid ${ka ? RED : '#2A2A2A'}`, lineHeight: 1.1, color: RED, fontWeight: 700}}>
+        return <span key={i} style={{display: 'inline-block', minWidth: 190, textAlign: 'center', borderBottom: `3px solid ${ka ? RED : '#2A2A2A'}`, lineHeight: 1.1, color: '#2A2A2A'}}>
           <span style={{display: 'inline-block', opacity: Math.min(1, ka * 1.5), transform: `scale(${0.6 + 0.4 * ka})`}}>{ka ? e.ans.t : '\u00A0'}</span></span>; }
       return <span key={i} style={{color: col(g)}}>{g.t}</span>;
     };
