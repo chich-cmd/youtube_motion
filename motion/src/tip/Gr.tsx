@@ -142,7 +142,7 @@ export const Gr: React.FC<GrProps> = ({theme = DEF, top, step: step0, head: head
           const [cx0, cy0, cx1, cy1] = e.crop, sc = e.w / (cx1 - cx0), H = (cy1 - cy0) * sc, X = (1080 - e.w) / 2;
           const fo = (e.focus ?? []).filter((q) => t >= q.s && (q.e == null || t < q.e)).pop();
           const fa = e.dimAll ? 1 : fo ? Math.min(1, (t - fo.s) / 0.35) : 0;
-          const C = (e as any).collapse, cp = C ? 1 - Math.pow(1 - cl01((t - C.s) / 0.7), 3) : 0, sh = C ? (C.y1 - C.y0) * sc * cp : 0;
+          const C = (e as any).collapse, p1 = C ? cl01((t - C.s) / 0.35) : 0, cp = C ? 1 - Math.pow(1 - cl01((t - C.s - 0.35) / 0.6), 3) : 0, sh = C ? (C.y1 - C.y0) * sc * cp : 0, zm = 1 + (C?.z ?? 0.12) * p1;
           const R = (r: number[]) => ({left: (r[0] - cx0) * sc, top: (r[1] - cy0) * sc - (C && r[1] >= C.y1 ? sh : 0), width: (r[2] - r[0]) * sc, height: (r[3] - r[1]) * sc});
           const img = (r: number[], key: string | number) => <div key={key} style={{position: 'absolute', ...R(r), overflow: 'hidden', mixBlendMode: 'multiply'}}>
             <Img src={staticFile(e.src)} style={{position: 'absolute', left: -(r[0]) * sc, top: -(r[1]) * sc, width: undefined, height: undefined, transformOrigin: '0 0', transform: `scale(${sc})`}} /></div>;
@@ -151,8 +151,16 @@ export const Gr: React.FC<GrProps> = ({theme = DEF, top, step: step0, head: head
               {C ? <>
                 <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: (C.y0 - cy0) * sc, overflow: 'hidden'}}><Img src={staticFile(e.src)} style={{position: 'absolute', left: -cx0 * sc, top: -cy0 * sc, transformOrigin: '0 0', transform: `scale(${sc})`}} /></div>
                 <div style={{position: 'absolute', left: 0, right: 0, top: (C.y0 - cy0) * sc, height: (C.y1 - C.y0) * sc * (1 - cp), overflow: 'hidden', opacity: 1 - cp}}><Img src={staticFile(e.src)} style={{position: 'absolute', left: -cx0 * sc, top: -C.y0 * sc, transformOrigin: '0 0', transform: `scale(${sc})`}} /></div>
-                <div style={{position: 'absolute', left: 0, right: 0, top: (C.y1 - cy0) * sc - sh, height: (cy1 - C.y1) * sc, overflow: 'hidden'}}><Img src={staticFile(e.src)} style={{position: 'absolute', left: -cx0 * sc, top: -C.y1 * sc, transformOrigin: '0 0', transform: `scale(${sc})`}} /></div>
               </> : <Img src={staticFile(e.src)} style={{position: 'absolute', left: -cx0 * sc, top: -cy0 * sc, transformOrigin: '0 0', transform: `scale(${sc})`}} />}</div>
+            {C ? <>
+                <div style={{position: 'absolute', left: 0, right: 0, top: (C.y1 - cy0) * sc - sh, height: (cy1 - C.y1) * sc, overflow: 'visible', zIndex: 5, background: '#fff', borderRadius: 12, opacity: Math.max(p1, 1 - (1 - (e.dim ?? 0.22)) * fa), transform: `scale(${zm})`, transformOrigin: '50% 50%',
+                  boxShadow: `0 14px 40px rgba(20,30,60,${0.28 * p1})`, outline: `4px dashed rgba(224,71,62,${p1})`, outlineOffset: 6}}>
+                  <div style={{position: 'absolute', inset: 0, overflow: 'hidden', borderRadius: 12}}><Img src={staticFile(e.src)} style={{position: 'absolute', left: -cx0 * sc, top: -C.y1 * sc, transformOrigin: '0 0', transform: `scale(${sc})`}} /></div>
+                  {(e.marks ?? []).filter((q) => t >= q.s && q.r[1] >= C.y1).map((q, j) => { const km = Math.min(1, (t - q.s) / 0.35), c = q.c ?? BLUE, rr = {left: (q.r[0] - cx0) * sc, top: (q.r[1] - C.y1) * sc, width: (q.r[2] - q.r[0]) * sc, height: (q.r[3] - q.r[1]) * sc};
+                    return <svg key={`cm${j}`} style={{position: 'absolute', left: rr.left - 30, top: rr.top - 22, overflow: 'visible'}} width={rr.width + 60} height={rr.height + 44}>
+                      <ellipse cx={(rr.width + 60) / 2} cy={(rr.height + 44) / 2} rx={(rr.width + 50) / 2} ry={(rr.height + 34) / 2} fill="none" stroke={c} strokeWidth={6} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - km} strokeLinecap="round" /></svg>; })}
+                </div>
+            </> : null}
             {(e.hls ?? []).filter((h) => t >= h.s).map((h, j) => {
               const p = Math.min(1, (t - h.s) / Math.max(0.05, h.d)), tot = h.r.reduce((a, r) => a + r[2] - r[0], 0);
               let acc = 0;
@@ -164,7 +172,7 @@ export const Gr: React.FC<GrProps> = ({theme = DEF, top, step: step0, head: head
             {(e.hls ?? []).filter((h) => t >= h.s && h.keep).map((h, j) => h.r.map((r, m) => img([r[0] - 4, r[1] - 6, r[2] + 4, r[3] + 8], `k${j}-${m}`)))}
             {(e.boxes ?? []).filter((q) => t >= q.s && (q.e == null || t < q.e)).map((q, j) => { const kb = pop(q.s), rr = R([q.r[0] - 10, q.r[1] - 8, q.r[2] + 10, q.r[3] + 12]);
               return <div key={`b${j}`} style={{position: 'absolute', ...rr, border: `5px solid ${q.c ?? PAL.red.bd}`, borderRadius: 12, opacity: Math.min(1, kb * 1.5), transform: `scale(${1.08 - 0.08 * kb})`}} />; })}
-            {(e.marks ?? []).filter((q) => t >= q.s).map((q, j) => { const km = Math.min(1, (t - q.s) / 0.35), rr = R(q.r), c = q.c ?? (q.kind === 'ring' ? BLUE : PAL.red.bd);
+            {(e.marks ?? []).filter((q) => t >= q.s && !(C && q.r[1] >= C.y1)).map((q, j) => { const km = Math.min(1, (t - q.s) / 0.35), rr = R(q.r), c = q.c ?? (q.kind === 'ring' ? BLUE : PAL.red.bd);
               if (q.kind === 'ring') return <svg key={`m${j}`} style={{position: 'absolute', left: rr.left - 30, top: rr.top - 22, overflow: 'visible'}} width={rr.width + 60} height={rr.height + 44}>
                 <ellipse cx={(rr.width + 60) / 2} cy={(rr.height + 44) / 2} rx={(rr.width + 50) / 2} ry={(rr.height + 34) / 2} fill="none" stroke={c} strokeWidth={6} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - km} strokeLinecap="round" /></svg>;
               return <div key={`m${j}`} style={{position: 'absolute', left: rr.left - 8, top: rr.top + rr.height / 2 - 4, width: (rr.width + 16) * km, height: 8, background: c, borderRadius: 4}} />; })}
