@@ -44,6 +44,7 @@ const rows = (t: string, key: string) => t.split('\n').map((r, i) => (
   <div key={i}>{r.split(/(\{[^}]+\})/).filter(Boolean).map((p, j) => p.startsWith('{') ? <span key={j} style={{color: key}}>{p.slice(1, -1)}</span> : <React.Fragment key={j}>{p}</React.Fragment>)}</div>));
 const em = (s: string) => [...s.replace(/[{}]/g, '')].reduce((a, c) => a + (/[ -~]/.test(c) ? 0.55 : 1), 0);
 
+const cl01 = (x: number) => Math.max(0, Math.min(1, x));
 export const Gr: React.FC<GrProps> = ({theme = DEF, top, step: step0, head: head0, heads, audio, zooms = [], els, lines, capTop = 1470, stageY = 60, dimOld = false, capLs}) => {
   const BLUE = theme.main;
   const PAL = {red: {bd: theme.sub, bg: theme.subBg, ink: theme.sub}, blue: {bd: theme.main, bg: theme.mainBg, ink: theme.main}, gray: {bd: '#9AA3B5', bg: '#F1F3F7', ink: '#4A5468'}};
@@ -141,12 +142,17 @@ export const Gr: React.FC<GrProps> = ({theme = DEF, top, step: step0, head: head
           const [cx0, cy0, cx1, cy1] = e.crop, sc = e.w / (cx1 - cx0), H = (cy1 - cy0) * sc, X = (1080 - e.w) / 2;
           const fo = (e.focus ?? []).filter((q) => t >= q.s && (q.e == null || t < q.e)).pop();
           const fa = e.dimAll ? 1 : fo ? Math.min(1, (t - fo.s) / 0.35) : 0;
-          const R = (r: number[]) => ({left: (r[0] - cx0) * sc, top: (r[1] - cy0) * sc, width: (r[2] - r[0]) * sc, height: (r[3] - r[1]) * sc});
+          const C = (e as any).collapse, cp = C ? 1 - Math.pow(1 - cl01((t - C.s) / 0.7), 3) : 0, sh = C ? (C.y1 - C.y0) * sc * cp : 0;
+          const R = (r: number[]) => ({left: (r[0] - cx0) * sc, top: (r[1] - cy0) * sc - (C && r[1] >= C.y1 ? sh : 0), width: (r[2] - r[0]) * sc, height: (r[3] - r[1]) * sc});
           const img = (r: number[], key: string | number) => <div key={key} style={{position: 'absolute', ...R(r), overflow: 'hidden', mixBlendMode: 'multiply'}}>
             <Img src={staticFile(e.src)} style={{position: 'absolute', left: -(r[0]) * sc, top: -(r[1]) * sc, width: undefined, height: undefined, transformOrigin: '0 0', transform: `scale(${sc})`}} /></div>;
-          return <div key={i} style={{position: 'absolute', left: X, top: e.y, width: e.w, height: H, opacity: Math.min(1, k * 1.4), background: '#fff', borderRadius: 18, boxShadow: '0 10px 40px rgba(20,30,60,0.10)', outline: '3px solid #E4E8F0', outlineOffset: 14}}>
+          return <div key={i} style={{position: 'absolute', left: X, top: e.y, width: e.w, height: H - sh, opacity: Math.min(1, k * 1.4), background: '#fff', borderRadius: 18, boxShadow: '0 10px 40px rgba(20,30,60,0.10)', outline: '3px solid #E4E8F0', outlineOffset: 14}}>
             <div style={{position: 'absolute', inset: 0, overflow: 'hidden', opacity: 1 - (1 - (e.dim ?? 0.22)) * fa}}>
-              <Img src={staticFile(e.src)} style={{position: 'absolute', left: -cx0 * sc, top: -cy0 * sc, transformOrigin: '0 0', transform: `scale(${sc})`}} /></div>
+              {C ? <>
+                <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: (C.y0 - cy0) * sc, overflow: 'hidden'}}><Img src={staticFile(e.src)} style={{position: 'absolute', left: -cx0 * sc, top: -cy0 * sc, transformOrigin: '0 0', transform: `scale(${sc})`}} /></div>
+                <div style={{position: 'absolute', left: 0, right: 0, top: (C.y0 - cy0) * sc, height: (C.y1 - C.y0) * sc * (1 - cp), overflow: 'hidden', opacity: 1 - cp}}><Img src={staticFile(e.src)} style={{position: 'absolute', left: -cx0 * sc, top: -C.y0 * sc, transformOrigin: '0 0', transform: `scale(${sc})`}} /></div>
+                <div style={{position: 'absolute', left: 0, right: 0, top: (C.y1 - cy0) * sc - sh, height: (cy1 - C.y1) * sc, overflow: 'hidden'}}><Img src={staticFile(e.src)} style={{position: 'absolute', left: -cx0 * sc, top: -C.y1 * sc, transformOrigin: '0 0', transform: `scale(${sc})`}} /></div>
+              </> : <Img src={staticFile(e.src)} style={{position: 'absolute', left: -cx0 * sc, top: -cy0 * sc, transformOrigin: '0 0', transform: `scale(${sc})`}} />}</div>
             {(e.hls ?? []).filter((h) => t >= h.s).map((h, j) => {
               const p = Math.min(1, (t - h.s) / Math.max(0.05, h.d)), tot = h.r.reduce((a, r) => a + r[2] - r[0], 0);
               let acc = 0;
