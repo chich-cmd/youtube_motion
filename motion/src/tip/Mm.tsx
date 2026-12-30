@@ -483,6 +483,10 @@ export const Mm: React.FC<P> = ({e, t, pop, BLUE, RED}) => {
       if (g.k === 'blank') { const ka = e.ans && t >= e.ans.s ? pop(e.ans.s) : 0;
         return <span key={i} style={{display: 'inline-block', minWidth: 190, textAlign: 'center', borderBottom: `3px solid ${ka ? RED : '#2A2A2A'}`, lineHeight: 1.1, color: '#2A2A2A'}}>
           <span style={{display: 'inline-block', opacity: Math.min(1, ka * 1.5), transform: `scale(${0.6 + 0.4 * ka})`}}>{ka ? e.ans.t : '\u00A0'}</span></span>; }
+      if (g.k === 'note') { const it = g.items.find((q: any) => t >= q.s && t < q.e); if (!it) return null;
+        const kn = pop(it.s), ko = cl((it.e - t) / 0.25), k2 = Math.min(1, kn * 1.3) * ko;
+        return <div key={i} style={{height: 92 * k2, overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: G, fontWeight: 800, fontSize: it.fs ?? 48, color: INK, letterSpacing: 1, whiteSpace: 'nowrap', opacity: k2}}>
+          <span style={{background: '#F1F4FB', border: `3px solid ${BLUE}`, borderRadius: 16, padding: '4px 22px', lineHeight: 1.3}}>{it.pre}<span style={{padding: '0 8px', backgroundImage: 'linear-gradient(transparent 55%, #FFE58A 55%, #FFE58A 92%, transparent 92%)', backgroundRepeat: 'no-repeat', backgroundSize: wipe(it.s + 0.2, 0.5)}}>{it.key}</span>{it.post ?? ''}</span></div>; }
       return <span key={i} style={{color: col(g)}}>{g.t}</span>;
     };
     const cur = [...(e.steps ?? [])].reverse().find((q: any) => t >= q.s);
@@ -496,10 +500,10 @@ export const Mm: React.FC<P> = ({e, t, pop, BLUE, RED}) => {
               {isA && ko ? <span style={{position: 'absolute', left: -14, top: -4, right: -14, bottom: -4, border: `4px solid ${RED}`, borderRadius: 999, transform: `scale(${0.7 + 0.3 * ko})`, opacity: Math.min(1, ko * 1.5)}} /> : null}</span>; })}
         </div> : null}
       </div>
-      <div style={{height: 110, marginTop: 26, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+      {e.steps ? <div style={{height: 110, marginTop: 26, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
         {cur ? <div key={cur.s} style={{fontFamily: G, fontWeight: 800, fontSize: cur.fs ?? 60, color: INK, letterSpacing: 2, whiteSpace: 'nowrap', opacity: Math.min(1, kc * 1.4), transform: `translateY(${(1 - kc) * 20}px)`}}>
           {cur.pre}<span style={{padding: '0 12px', backgroundImage: 'linear-gradient(transparent 55%, #FFE58A 55%, #FFE58A 92%, transparent 92%)', backgroundRepeat: 'no-repeat', backgroundSize: wipe(cur.s + 0.2, 0.5)}}>{cur.key}</span>{cur.post ?? ''}</div> : null}
-      </div>
+      </div> : null}
     </div>);
   }
 
